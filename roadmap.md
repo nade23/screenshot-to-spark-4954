@@ -1,7 +1,7 @@
 # Homepage refinements
 
-- [ ] Prepare inclusive campaign image placements without changing the existing design or product photography.
-- [ ] Verify phone and desktop layouts, existing product links, and hero playback.
+- [x] Prepare inclusive campaign image placements without changing the existing design or product photography.
+- [x] Verify phone and desktop layouts, existing product links, and hero playback.
 - [ ] Replace campaign placeholders with approved photographs — waiting for approved images.
 
 - [x] Add optimized cinematic desktop/mobile hero videos with posters, error fallback, and reduced-motion support.
