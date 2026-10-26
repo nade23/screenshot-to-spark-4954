@@ -25,3 +25,35 @@ Approved new photographs have not been supplied. The previously generated review
 - Deun Ivory's professional portfolio includes beauty/skincare campaigns and centers Black women: http://deunivory.co/ . Commission or license only with written usage and release confirmation; existing brand campaigns are not automatically available for PURETÉ reuse.
 - McKenzie Thompson's professional beauty portfolio: https://www.apostrophe.is/photographers/mckenzie-thompson/beauty . Specific frames, retouching, model releases, and commercial rights remain unverified.
 - These are sourcing leads, not approved or acquired images. No purchase, download for website use, replacement, or publication has been made.
+
+## Uploaded placement guide — 26 October 2026
+
+`IMG_2832.png` is a composite visual reference, not an individual campaign asset or license document. Its submission does not verify photographic origin, commercial rights, model release coverage, or approval of standalone files. Do not embed the guide, crop its panels for website use, or recreate them with AI. Existing website images and placeholders remain unchanged.
+
+### Individual assets needed
+
+| Placement | Required approved asset | Current action |
+| --- | --- | --- |
+| Homepage hero | None; retain current serum video and still fallbacks | Keep unchanged |
+| Homepage / Our Philosophy | Young Black woman portrait with natural skin texture | Retain placeholder |
+| Homepage / The Ritual | Diverse group portrait, prioritizing Black women | Retain placeholder |
+| Homepage / Hydration | Skincare application photograph | Keep existing text-only pillar unchanged |
+| Homepage / Radiance | Natural skincare editorial photograph | Keep existing text-only pillar unchanged |
+| Homepage / Even Tone | Natural skincare editorial photograph; the same approved editorial may serve both if explicitly approved | Keep existing text-only pillar unchanged |
+| Our Story | One large natural beauty editorial portrait alongside the brand philosophy | Retain current portrait and layout |
+| Face collection | Facial skincare photograph suitable for a wide banner | Keep existing collection unchanged |
+| Body collection | Body skincare application photograph suitable for a wide banner | Keep existing collection unchanged |
+| Product pages | Individually approved secondary lifestyle photographs for each of the eight products | Keep existing packaging primary and pages unchanged |
+
+The guide also offers optional Cleanse, Treat, and Nourish imagery. These are not permission to add sections or change the existing ritual layout; individual approved assets would be needed before considering these placements.
+
+For secondary product imagery, supply a matched file for each product: Exfoliating Peeling Oil; Dark Spot Correcting Hand & Body Serum; Even Tone Complex Cream; Brightening Body Wash; Radiance Body Lotion; Balancing Facial Toner; Hydrating Radiance Facial Mist; Renewal Night Cream. Application photographs must not be presented as verified product-specific directions or benefits when those facts are unavailable.
+
+### Rights evidence needed with each file
+
+- Original individual image file and its photographer/source or stock asset identifier.
+- License certificate or written permission covering PURETÉ's commercial website use, including cropping/resizing, duration, territory, and any attribution requirements.
+- Confirmation that applicable model releases cover commercial skincare use; identify any restrictions or editorial-only designation.
+- User approval of the specific file and intended placement.
+
+No individual files or rights evidence accompanied this guide. Authenticity and commercial usage rights therefore remain unverified. No website image replacement, banner addition, layout change, or publication is authorized by this reference alone.
