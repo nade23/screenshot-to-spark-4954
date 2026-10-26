@@ -6,7 +6,7 @@ Approved new photographs have not been supplied. The previously generated review
 - Homepage serum hero: current still images and video, unchanged.
 - Collection cards and product detail pages: current packaging images, unchanged.
 - Texture section: existing serum and cream texture, unchanged.
-- Existing white model portrait: reused in the philosophy section's desktop inset; its Our Story page use remains unchanged.
+- Former white model portrait (story.jpg): removed from the site 26 October 2026 at the owner's request — the philosophy desktop inset was deleted and the Our Story page now uses a placeholder; the asset file itself remains in src/assets but is no longer referenced by any page.
 
 ## Photographs awaiting approval
 1. **Homepage / Our Philosophy / main portrait** — a sophisticated Black woman approximately 25–35 with a deep skin tone, photographed in soft natural light with visible pores and natural skin texture. Portrait 4:5; face comfortably inside the crop on phones. This is the main image alongside “Care that celebrates your skin,” not a footer image.
