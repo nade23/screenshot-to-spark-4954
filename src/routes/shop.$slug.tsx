@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { getProduct, PENDING } from "@/lib/products";
 import { useBag } from "@/lib/bag";
+import { ProductHelper } from "@/components/ProductHelper";
 
 export const Route = createFileRoute("/shop/$slug")({
   loader: ({ params }) => {
@@ -95,6 +96,8 @@ function ProductPage() {
           <Detail label="Ingredients" value={product.ingredients} />
           <Detail label="Directions" value={product.directions} />
         </div>
+
+        <ProductHelper key={product.slug} slug={product.slug} name={product.name} />
       </div>
     </section>
   );
