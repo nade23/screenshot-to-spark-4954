@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Product facts live only in src/lib/products.ts; the AI product helper reads them server-side and must never invent product details.
+- Owner access is via the admin role in user_roles (first signup becomes admin); shopper questions are written server-side only.
