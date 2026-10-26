@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import heroWide from "@/assets/hero-wide.jpg";
-import heroPortrait from "@/assets/hero-portrait.jpg";
 import texture from "@/assets/texture.jpg";
 import ritual from "@/assets/ritual.jpg";
 import story from "@/assets/story.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
+import { HeroMedia } from "@/components/HeroMedia";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,16 +32,7 @@ function Index() {
     <>
       {/* HERO */}
       <section className="relative" aria-label="PURETÉ skincare">
-        <picture>
-          <source media="(min-width: 768px)" srcSet={heroWide} />
-          <img
-            src={heroPortrait}
-            alt="PURETÉ serum on travertine stone in soft morning light"
-            width={1088}
-            height={1360}
-            className="h-[min(510px,calc(100svh-140px))] min-h-[460px] w-full object-cover object-top md:h-[min(75svh,820px)] md:min-h-[560px] md:object-center"
-          />
-        </picture>
+        <HeroMedia />
         <div className="absolute inset-0 px-6 pb-5 pt-6 text-center md:inset-y-0 md:right-auto md:flex md:w-[46%] md:items-center md:px-0 md:pb-0 md:pl-[6vw] md:pt-0 md:text-left">
           <div className="flex h-full flex-col justify-between fade-up md:block md:h-auto">
             <div>
