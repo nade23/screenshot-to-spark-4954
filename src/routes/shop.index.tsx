@@ -1,0 +1,15 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { products } from "@/lib/products";
+import { Collection } from "@/components/ProductCard";
+
+export const Route = createFileRoute("/shop/")({
+  head: () => ({
+    meta: [
+      { title: "The Collection — PURETÉ" },
+      { name: "description", content: "The complete PURETÉ assortment of face and body care." },
+      { property: "og:title", content: "The Collection — PURETÉ" },
+      { property: "og:description", content: "The complete PURETÉ assortment of face and body care." },
+    ],
+  }),
+  component: () => <Collection eyebrow="Shop" title="The Collection" items={products} />,
+});
