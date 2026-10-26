@@ -11,3 +11,4 @@
 
 - Product facts live only in src/lib/products.ts; the AI product helper reads them server-side and must never invent product details.
 - Owner access is via the admin role in user_roles (first signup becomes admin); shopper questions are written server-side only.
+- Homepage and collections render the shared product catalog rather than separate product lists, so records and product links remain consistent across shopping views.
