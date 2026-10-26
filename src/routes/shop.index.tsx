@@ -11,5 +11,5 @@ export const Route = createFileRoute("/shop/")({
       { property: "og:description", content: "The complete PURETÉ assortment of face and body care." },
     ],
   }),
-  component: () => <Collection eyebrow="Shop" title="The Collection" items={products} />,
+  component: () => <Collection eyebrow="Shop" title="The Collection" intro="Considered essentials for hydrated, radiant, even-looking skin." items={products} />,
 });
