@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BodyRouteImport } from './routes/body'
 import { Route as FaceRouteImport } from './routes/face'
 import { Route as InboxRouteImport } from './routes/inbox'
+import { Route as ReturnsRouteImport } from './routes/returns'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
@@ -37,6 +38,11 @@ const InboxRoute = InboxRouteImport.update({
   path: '/inbox',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/body': typeof BodyRoute
   '/face': typeof FaceRoute
   '/inbox': typeof InboxRoute
+  '/returns': typeof ReturnsRoute
   '/story': typeof StoryRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/body': typeof BodyRoute
   '/face': typeof FaceRoute
   '/inbox': typeof InboxRoute
+  '/returns': typeof ReturnsRoute
   '/story': typeof StoryRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop': typeof ShopIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/body': typeof BodyRoute
   '/face': typeof FaceRoute
   '/inbox': typeof InboxRoute
+  '/returns': typeof ReturnsRoute
   '/story': typeof StoryRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
@@ -84,15 +93,31 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/body' | '/face' | '/inbox' | '/story' | '/shop/$slug' | '/shop/'
+    | '/'
+    | '/body'
+    | '/face'
+    | '/inbox'
+    | '/returns'
+    | '/story'
+    | '/shop/$slug'
+    | '/shop/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/body' | '/face' | '/inbox' | '/story' | '/shop/$slug' | '/shop'
+  to:
+    | '/'
+    | '/body'
+    | '/face'
+    | '/inbox'
+    | '/returns'
+    | '/story'
+    | '/shop/$slug'
+    | '/shop'
   id:
     | '__root__'
     | '/'
     | '/body'
     | '/face'
     | '/inbox'
+    | '/returns'
     | '/story'
     | '/shop/$slug'
     | '/shop/'
@@ -103,6 +128,7 @@ export interface RootRouteChildren {
   BodyRoute: typeof BodyRoute
   FaceRoute: typeof FaceRoute
   InboxRoute: typeof InboxRoute
+  ReturnsRoute: typeof ReturnsRoute
   StoryRoute: typeof StoryRoute
   ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
@@ -138,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InboxRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/story': {
       id: '/story'
       path: '/story'
@@ -167,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   BodyRoute: BodyRoute,
   FaceRoute: FaceRoute,
   InboxRoute: InboxRoute,
+  ReturnsRoute: ReturnsRoute,
   StoryRoute: StoryRoute,
   ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
