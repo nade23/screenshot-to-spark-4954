@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import story from "@/assets/story.jpg";
+import { CampaignImagePlaceholder } from "@/components/CampaignImagePlaceholder";
 
 export const Route = createFileRoute("/story")({
   head: () => ({
@@ -23,7 +23,7 @@ function Story() {
         <h1 className="mt-6 text-5xl leading-[1.05] md:text-7xl fade-up">Care that celebrates <em className="italic text-primary">your skin.</em></h1>
       </section>
       <section className="mx-auto max-w-6xl px-5 md:px-10">
-        <img src={story} alt="Portrait with luminous skin in soft window light" width={1024} height={1280} className="aspect-[4/5] w-full object-cover md:aspect-[16/9]" />
+        <CampaignImagePlaceholder label="Our Story portrait" casting="One large natural beauty editorial portrait alongside the brand philosophy" className="aspect-[4/5] w-full md:aspect-[16/9]" />
       </section>
       <section className="mx-auto max-w-2xl space-y-8 px-5 py-24 text-lg text-foreground/80 md:py-32">
         <p>PURETÉ believes skincare should celebrate your natural beauty.</p>
