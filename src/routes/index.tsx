@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import texture from "@/assets/texture.jpg";
-import ritual from "@/assets/ritual.jpg";
 import story from "@/assets/story.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
+import { CampaignImagePlaceholder } from "@/components/CampaignImagePlaceholder";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -104,8 +104,8 @@ function Index() {
       {/* STORY */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-14 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-12 md:py-36">
         <div className="relative">
-          <img src={story} alt="Portrait with luminous, hydrated skin in soft light" loading="lazy" width={1024} height={1280} className="aspect-[4/5] w-full object-cover" />
-          <img src={ritual} alt="A drop of serum falling into an open palm" loading="lazy" width={1024} height={1280} className="absolute -bottom-10 -right-2 hidden aspect-[4/5] w-[42%] border-[10px] border-background object-cover md:block" />
+          <CampaignImagePlaceholder label="Our Philosophy portrait" casting="A Black woman with deep skin tones and natural skin texture" className="aspect-[4/5] w-full" />
+          <img src={story} alt="Existing campaign portrait of a woman in soft natural light" loading="lazy" width={1024} height={1280} className="absolute -bottom-10 -right-2 hidden aspect-[4/5] w-[42%] border-[10px] border-background object-cover md:block" />
         </div>
         <div className="max-w-md md:pl-6">
           <p className="eyebrow text-gold">Our Philosophy</p>
@@ -123,7 +123,7 @@ function Index() {
 
       {/* RITUAL */}
       <section className="bg-primary text-primary-foreground md:grid md:grid-cols-2">
-        <img src={ritual} alt="A drop of serum falling into an open palm" loading="lazy" width={1024} height={1280} className="aspect-[4/5] w-full object-cover md:aspect-auto md:h-full" />
+        <CampaignImagePlaceholder label="The Ritual campaign" casting="Women with medium and lighter brown skin tones, across generations" className="aspect-[4/5] w-full md:aspect-auto md:h-full" />
         <div className="flex items-center px-6 py-20 md:px-20">
           <div className="max-w-md">
             <p className="eyebrow text-gold">The Ritual</p>
