@@ -8,6 +8,8 @@ export const Route = createFileRoute("/story")({
       { name: "description", content: "Care that celebrates your skin. The philosophy behind PURETÉ." },
       { property: "og:title", content: "Our Story — PURETÉ" },
       { property: "og:description", content: "Care that celebrates your skin. The philosophy behind PURETÉ." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Story,

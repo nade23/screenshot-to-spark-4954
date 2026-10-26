@@ -6,6 +6,7 @@ import ritual from "@/assets/ritual.jpg";
 import story from "@/assets/story.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Luxury skincare for hydrated, radiant, even-looking skin." },
       { property: "og:title", content: "PURETÉ — Beauty, in its purest form" },
       { property: "og:description", content: "Luxury skincare for hydrated, radiant, even-looking skin." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -29,7 +32,7 @@ function Index() {
   return (
     <>
       {/* HERO */}
-      <section className="relative">
+      <section className="relative" aria-label="PURETÉ skincare">
         <picture>
           <source media="(min-width: 768px)" srcSet={heroWide} />
           <img
@@ -37,22 +40,24 @@ function Index() {
             alt="PURETÉ serum on travertine stone in soft morning light"
             width={1088}
             height={1360}
-            className="aspect-[4/5] w-full object-cover md:aspect-auto md:h-[calc(100vh-110px)] md:min-h-[620px]"
+            className="h-[min(510px,calc(100svh-140px))] min-h-[460px] w-full object-cover object-top md:h-[min(75svh,820px)] md:min-h-[560px] md:object-center"
           />
         </picture>
-        <div className="px-6 pb-16 pt-10 text-center md:absolute md:inset-y-0 md:left-0 md:flex md:w-[46%] md:items-center md:px-0 md:pb-0 md:pl-[6vw] md:pt-0 md:text-left">
-          <div className="fade-up">
-            <p className="eyebrow text-gold">Maison de soin</p>
-            <h1 className="mt-5 text-[2.85rem] leading-[1] md:text-[5.2rem]">
-              Beauty, in its <br className="hidden md:block" />
+        <div className="absolute inset-0 px-6 pb-5 pt-6 text-center md:inset-y-0 md:right-auto md:flex md:w-[46%] md:items-center md:px-0 md:pb-0 md:pl-[6vw] md:pt-0 md:text-left">
+          <div className="flex h-full flex-col justify-between fade-up md:block md:h-auto">
+            <div>
+            <p className="eyebrow text-primary md:text-gold">Maison de soin</p>
+            <h1 className="mt-3 text-[2.25rem] leading-[1] md:mt-5 md:text-[5.2rem]">
+              Beauty, in its <br />
               <em className="italic">purest</em> form.
             </h1>
-            <p className="mx-auto mt-6 max-w-[19rem] text-[0.95rem] leading-relaxed text-foreground/75 md:mx-0 md:max-w-sm md:text-base">
+            <p className="mx-auto mt-3 max-w-[19rem] text-[0.875rem] leading-snug text-foreground/75 md:mx-0 md:mt-6 md:max-w-sm md:text-base md:leading-relaxed">
               Thoughtfully refined skincare for hydrated, radiant-looking skin.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
-              <Link to="/shop" className="btn-lux">Discover the collection</Link>
-              <Link to="/story" className="btn-ghost-lux">Our philosophy</Link>
+            </div>
+            <div className="flex flex-col gap-2 md:mt-9 md:items-start md:gap-3 xl:flex-row">
+              <Button asChild variant="luxury" size="luxury"><Link to="/shop">Shop the Collection</Link></Button>
+              <Button asChild variant="luxuryOutline" size="luxury" className="bg-background/90 md:bg-transparent"><Link to="/story">Our Philosophy</Link></Button>
             </div>
           </div>
         </div>
@@ -72,21 +77,26 @@ function Index() {
       </section>
 
       {/* COLLECTION */}
-      <section className="py-24 md:py-36">
+      <section className="py-16 md:py-28" aria-label="The PURETÉ collection">
         <div className="mx-auto max-w-[1440px] px-6 text-center md:px-12">
           <p className="eyebrow text-gold">The Collection</p>
           <h2 className="mt-5 text-[2.4rem] leading-tight md:text-6xl">Curated essentials</h2>
           <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">The complete PURETÉ collection for face and body.</p>
+          <nav aria-label="Product categories" className="mt-8 flex items-center justify-center gap-8 eyebrow">
+            <Link to="/shop" className="link-lux border-b border-gold pb-2 text-primary">Shop All</Link>
+            <Link to="/face" className="link-lux pb-2">Face</Link>
+            <Link to="/body" className="link-lux pb-2">Body</Link>
+          </nav>
         </div>
-        <div className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1440px] md:grid-cols-4 md:gap-y-16 md:gap-8 md:overflow-visible md:px-12">
+        <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">
           {products.map((p, i) => (
-            <div key={p.slug} className="w-[72%] shrink-0 snap-start md:w-auto">
+            <div key={p.slug} className="min-w-0">
               <ProductCard product={p} index={i} />
             </div>
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link to="/shop" className="btn-ghost-lux">View the full collection</Link>
+          <Button asChild variant="luxuryOutline" size="luxury"><Link to="/shop">View the full collection</Link></Button>
         </div>
       </section>
 

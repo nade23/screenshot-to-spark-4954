@@ -4,7 +4,7 @@ import { Search, ShoppingBag, X } from "lucide-react";
 import { useBag } from "@/lib/bag";
 
 const nav = [
-  { to: "/shop", label: "Shop" },
+  { to: "/shop", label: "Shop All" },
   { to: "/face", label: "Face" },
   { to: "/body", label: "Body" },
   { to: "/story", label: "Our Story" },
