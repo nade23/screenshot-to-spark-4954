@@ -76,10 +76,10 @@ function Index() {
         <div className="mx-auto max-w-[1440px] px-6 text-center md:px-12">
           <p className="eyebrow text-gold">The Collection</p>
           <h2 className="mt-5 text-[2.4rem] leading-tight md:text-6xl">Curated essentials</h2>
-          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">Four considered formulas, designed to work beautifully alone or together.</p>
+          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">The complete PURETÉ collection for face and body.</p>
         </div>
-        <div className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1440px] md:grid-cols-4 md:gap-8 md:overflow-visible md:px-12">
-          {products.slice(0, 4).map((p, i) => (
+        <div className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1440px] md:grid-cols-4 md:gap-y-16 md:gap-8 md:overflow-visible md:px-12">
+          {products.map((p, i) => (
             <div key={p.slug} className="w-[72%] shrink-0 snap-start md:w-auto">
               <ProductCard product={p} index={i} />
             </div>

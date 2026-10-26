@@ -1,7 +1,11 @@
 import serum from "@/assets/serum.jpg";
 import cream from "@/assets/cream.jpg";
-import cleanser from "@/assets/cleanser.jpg";
+import bodyWash from "@/assets/cleanser.jpg";
 import body from "@/assets/body.jpg";
+import peelingOil from "@/assets/peeling-oil.jpg";
+import toner from "@/assets/toner.jpg";
+import mist from "@/assets/mist.jpg";
+import nightCream from "@/assets/night-cream.jpg";
 
 export type Product = {
   slug: string;
@@ -15,14 +19,24 @@ export type Product = {
   description: string | null;
   ingredients: string | null;
   directions: string | null;
+  /** Purchasable only once real price and details are confirmed. */
   available: boolean;
+  comingSoon: boolean;
 };
 
+const pending = { size: null, price: null, description: null, ingredients: null, directions: null, available: false, comingSoon: true };
+
+// The complete planned PURETÉ catalog (8 products). All are "coming soon"
+// until the brand supplies prices, sizes, formulas and directions.
 export const products: Product[] = [
-  { slug: "hydrating-serum", name: "Hydrating Serum", category: "face", tagline: "For hydrated, radiant-looking skin", image: serum, size: null, price: null, description: null, ingredients: null, directions: null, available: true },
-  { slug: "radiance-cream", name: "Radiance Cream", category: "face", tagline: "A soft, luminous finish", image: cream, size: null, price: null, description: null, ingredients: null, directions: null, available: true },
-  { slug: "gentle-cleanser", name: "Gentle Cleanser", category: "face", tagline: "A considered first step", image: cleanser, size: null, price: null, description: null, ingredients: null, directions: null, available: true },
-  { slug: "body-lotion", name: "Body Lotion", category: "body", tagline: "Softness, from shoulder to toe", image: body, size: null, price: null, description: null, ingredients: null, directions: null, available: true },
+  { slug: "exfoliating-peeling-oil", name: "Exfoliating Peeling Oil", category: "face", tagline: "Face care", image: peelingOil, ...pending },
+  { slug: "dark-spot-correcting-hand-body-serum", name: "Dark Spot Correcting Hand & Body Serum", category: "body", tagline: "Hand & body care", image: serum, ...pending },
+  { slug: "even-tone-complex-cream", name: "Even Tone Complex Cream", category: "face", tagline: "Face care", image: cream, ...pending },
+  { slug: "brightening-body-wash", name: "Brightening Body Wash", category: "body", tagline: "Body care", image: bodyWash, ...pending },
+  { slug: "radiance-body-lotion", name: "Radiance Body Lotion", category: "body", tagline: "Body care", image: body, ...pending },
+  { slug: "balancing-facial-toner", name: "Balancing Facial Toner", category: "face", tagline: "Face care", image: toner, ...pending },
+  { slug: "hydrating-radiance-facial-mist", name: "Hydrating Radiance Facial Mist", category: "face", tagline: "Face care", image: mist, ...pending },
+  { slug: "renewal-night-cream", name: "Renewal Night Cream", category: "face", tagline: "Face care", image: nightCream, ...pending },
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);

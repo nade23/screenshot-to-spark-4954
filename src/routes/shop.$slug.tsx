@@ -59,7 +59,7 @@ function ProductPage() {
   const [added, setAdded] = useState(false);
   const [active, setActive] = useState(0);
   const gallery = [product.image, texture, ritual];
-  const others = products.filter((p) => p.slug !== slug).slice(0, 3);
+  const others = products.filter((p) => p.slug !== slug).filter((p) => p.category === product.category).slice(0, 3);
 
   function addToBag() {
     add(product.slug, qty);
@@ -111,12 +111,12 @@ function ProductPage() {
           <div className="mt-10 hidden gap-3 md:flex">
             <Qty qty={qty} setQty={setQty} />
             <button disabled={!product.available} className="btn-lux flex-1 disabled:opacity-40" onClick={addToBag}>
-              {added ? "Added to your bag" : "Add to bag"}
+              {product.comingSoon ? "Coming soon" : added ? "Added to your bag" : "Add to bag"}
             </button>
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${product.available ? "bg-primary" : "bg-muted-foreground"}`} />
-            {product.available ? "In stock" : "Currently unavailable"}
+            {product.available ? "In stock" : product.comingSoon ? "Coming soon" : "Currently unavailable"}
           </p>
 
           <div className="mt-12 border-t border-border">
@@ -149,7 +149,7 @@ function ProductPage() {
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
         <button disabled={!product.available} className="btn-lux px-6 py-3.5 disabled:opacity-40" onClick={addToBag}>
-          {added ? "Added" : "Add to bag"}
+          {product.comingSoon ? "Coming soon" : added ? "Added" : "Add to bag"}
         </button>
       </div>
     </>
