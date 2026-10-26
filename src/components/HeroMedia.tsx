@@ -5,6 +5,8 @@ import heroWide from "@/assets/hero-wide.jpg";
 import heroPortrait from "@/assets/hero-portrait.jpg";
 import desktopVideo from "@/assets/videos/hero-desktop.mp4.asset.json";
 import mobileVideo from "@/assets/videos/hero-mobile.mp4.asset.json";
+import desktopWebm from "@/assets/videos/hero-desktop.webm.asset.json";
+import mobileWebm from "@/assets/videos/hero-mobile.webm.asset.json";
 
 export function HeroMedia() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -17,12 +19,13 @@ export function HeroMedia() {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const desktop = window.matchMedia("(min-width: 768px)");
     const update = () => {
+      const supportsMp4 = document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "";
       setReady(false);
       setFailed(false);
       setPaused(false);
       setSource(motion.matches ? null : desktop.matches
-        ? { url: desktopVideo.url, poster: heroWide }
-        : { url: mobileVideo.url, poster: heroPortrait });
+        ? { url: supportsMp4 ? desktopVideo.url : desktopWebm.url, poster: heroWide }
+        : { url: supportsMp4 ? mobileVideo.url : mobileWebm.url, poster: heroPortrait });
     };
     update();
     motion.addEventListener("change", update);
