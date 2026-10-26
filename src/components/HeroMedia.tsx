@@ -65,7 +65,7 @@ export function HeroMedia() {
         <Button variant="ghost" size="icon" onClick={togglePlayback}
           aria-label={paused ? "Play campaign video" : "Pause campaign video"}
           title={paused ? "Play campaign video" : "Pause campaign video"}
-          className="absolute bottom-2 left-2 z-10 h-7 w-7 bg-background/90 text-foreground md:bottom-5 md:left-auto md:right-5 md:h-9 md:w-9">
+          className="absolute top-2 right-2 z-10 h-7 w-7 bg-background/90 text-foreground md:top-auto md:bottom-5 md:right-5 md:h-9 md:w-9">
           {paused ? <Play strokeWidth={1.4} /> : <Pause strokeWidth={1.4} />}
         </Button>
       )}
