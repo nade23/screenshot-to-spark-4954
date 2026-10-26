@@ -102,6 +102,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3">
             <span className="eyebrow mb-2 text-gold">The House</span>
             <p className="text-sm opacity-70">Care that celebrates your skin.</p>
+            <Link to="/returns" className="w-fit text-sm opacity-80 link-lux">Return &amp; Refund Policy</Link>
           </div>
         </div>
         <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] opacity-[0.08] md:text-[15vw]">PURETÉ</p>
