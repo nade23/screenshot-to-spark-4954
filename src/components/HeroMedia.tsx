@@ -54,7 +54,7 @@ export function HeroMedia() {
       {source && !failed && (
         <video key={source.url} ref={videoRef} src={source.url} poster={source.poster}
           autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-top md:object-center ${ready ? "opacity-100" : "opacity-0"}`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_25%] md:object-center ${ready ? "opacity-100" : "opacity-0"}`}
           onCanPlay={() => videoRef.current?.play().catch(() => setFailed(true))}
           onPlaying={() => { setReady(true); setPaused(false); }}
           onPause={() => setPaused(true)} onError={() => setFailed(true)} />
