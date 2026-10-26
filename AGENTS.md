@@ -13,3 +13,4 @@
 - Owner access is via the admin role in user_roles (first signup becomes admin); shopper questions are written server-side only.
 - Homepage and collections render the shared product catalog rather than separate product lists, so records and product links remain consistent across shopping views.
 - HeroMedia owns client-only video selection and playback; keep its static picture rendered during SSR, reduced motion, loading, and playback failures, and serve videos through asset pointers to avoid large repository binaries.
+- Stale code-chunk failures ("Importing a module script failed") are recovered by a one-time reload per URL (src/lib/chunk-reload.ts, wired in __root head + error boundary); keep the sessionStorage guard so it can never loop.
