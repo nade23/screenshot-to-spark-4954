@@ -45,7 +45,7 @@ function Index() {
               Thoughtfully refined skincare for hydrated, radiant-looking skin.
             </p>
             </div>
-            <div className="flex flex-col gap-2 md:mt-9 md:items-start md:gap-3 xl:flex-row">
+            <div className="flex flex-col items-center gap-2 md:mt-9 md:items-start md:gap-3 xl:flex-row">
               <Button asChild variant="luxury" size="luxury"><Link to="/shop">Shop the Collection</Link></Button>
               <Button asChild variant="luxuryOutline" size="luxury" className="bg-background/90 md:bg-transparent"><Link to="/story">Our Philosophy</Link></Button>
             </div>
