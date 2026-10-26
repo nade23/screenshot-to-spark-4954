@@ -40,18 +40,18 @@ function Index() {
             alt="PURETÉ serum on travertine stone in soft morning light"
             width={1088}
             height={1360}
-            className="h-[min(510px,calc(100svh-140px))] min-h-[460px] w-full object-cover object-bottom md:h-[min(75svh,820px)] md:min-h-[560px] md:object-center"
+            className="h-[min(510px,calc(100svh-140px))] min-h-[460px] w-full object-cover object-top md:h-[min(75svh,820px)] md:min-h-[560px] md:object-center"
           />
         </picture>
         <div className="absolute inset-0 px-6 pb-5 pt-6 text-center md:inset-y-0 md:right-auto md:flex md:w-[46%] md:items-center md:px-0 md:pb-0 md:pl-[6vw] md:pt-0 md:text-left">
           <div className="flex h-full flex-col justify-between fade-up md:block md:h-auto">
             <div>
             <p className="eyebrow text-primary md:text-gold">Maison de soin</p>
-            <h1 className="mt-3 text-[2.5rem] leading-[1] md:mt-5 md:text-[5.2rem]">
+            <h1 className="mt-3 text-[2.25rem] leading-[1] md:mt-5 md:text-[5.2rem]">
               Beauty, in its <br />
               <em className="italic">purest</em> form.
             </h1>
-            <p className="mx-auto mt-3 max-w-[19rem] text-[0.9rem] leading-relaxed text-foreground/75 md:mx-0 md:mt-6 md:max-w-sm md:text-base">
+            <p className="mx-auto mt-3 max-w-[19rem] text-[0.875rem] leading-snug text-foreground/75 md:mx-0 md:mt-6 md:max-w-sm md:text-base md:leading-relaxed">
               Thoughtfully refined skincare for hydrated, radiant-looking skin.
             </p>
             </div>

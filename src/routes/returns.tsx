@@ -7,6 +7,8 @@ export const Route = createFileRoute("/returns")({
       { name: "description", content: "PURETÉ skincare is final sale. How to report a damaged, defective, incorrect, or delayed order." },
       { property: "og:title", content: "Return & Refund Policy — PURETÉ" },
       { property: "og:description", content: "PURETÉ skincare is final sale. How to report an order issue within 48 hours of delivery." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Returns,

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/inbox")({
       { name: "description", content: "Private inbox for shopper questions." },
       { property: "og:title", content: "Questions Inbox — PURETÉ" },
       { property: "og:description", content: "Private inbox for shopper questions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
     ],
   }),
