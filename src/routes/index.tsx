@@ -103,9 +103,8 @@ function Index() {
 
       {/* STORY */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-14 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-12 md:py-36">
-        <div className="relative">
+        <div>
           <CampaignImagePlaceholder label="Our Philosophy portrait" casting="A Black woman with deep skin tones and natural skin texture" className="aspect-[4/5] w-full" />
-          <img src={story} alt="Existing campaign portrait of a woman in soft natural light" loading="lazy" width={1024} height={1280} className="absolute -bottom-10 -right-2 hidden aspect-[4/5] w-[42%] border-[10px] border-background object-cover md:block" />
         </div>
         <div className="max-w-md md:pl-6">
           <p className="eyebrow text-gold">Our Philosophy</p>
