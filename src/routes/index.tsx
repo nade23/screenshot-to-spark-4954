@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import texture from "@/assets/texture.jpg";
-import story from "@/assets/story.jpg";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
