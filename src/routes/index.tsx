@@ -73,8 +73,6 @@ function Index() {
           <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">The complete PURETÉ collection for face and body.</p>
           <nav aria-label="Product categories" className="mt-8 flex items-center justify-center gap-8 eyebrow">
             <Link to="/shop" className="link-lux border-b border-gold pb-2 text-primary">Shop All</Link>
-            <Link to="/face" className="link-lux pb-2">Face</Link>
-            <Link to="/body" className="link-lux pb-2">Body</Link>
           </nav>
         </div>
         <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">

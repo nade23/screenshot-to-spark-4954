@@ -5,8 +5,6 @@ import { useBag } from "@/lib/bag";
 
 const nav = [
   { to: "/shop", label: "Shop All" },
-  { to: "/face", label: "Face" },
-  { to: "/body", label: "Body" },
   { to: "/story", label: "Our Story" },
 ] as const;
 
