@@ -19,3 +19,9 @@ Approved new photographs have not been supplied. The previously generated review
 - Supply actual photographs for approval before replacing the placeholders. If verified authentic photography is unavailable, keep website images unchanged and present this brief instead. Optimize approved mobile versions and retain explicit dimensions to avoid shifting the page.
 - Replace only the two homepage placements, not shared original files. Keep product packaging photographs separate from campaign portraits.
 - The site's existing layout, text, palette, typography, shopping links, product catalog, and hero video remain unchanged. Do not publish without a separate request.
+
+## Genuine photography sourcing leads
+- Stocksy explicitly prohibits AI-generated content and generative AI editing: https://support.stocksy.com/hc/en-us/articles/8631710866708-Does-Stocksy-accept-AI-generated-content . Commercial licensing is available: https://www.stocksy.com/legal/contentlicense . Individual photographs must still be reviewed for this brief and rights/release coverage verified before use.
+- Deun Ivory's professional portfolio includes beauty/skincare campaigns and centers Black women: http://deunivory.co/ . Commission or license only with written usage and release confirmation; existing brand campaigns are not automatically available for PURETÉ reuse.
+- McKenzie Thompson's professional beauty portfolio: https://www.apostrophe.is/photographers/mckenzie-thompson/beauty . Specific frames, retouching, model releases, and commercial rights remain unverified.
+- These are sourcing leads, not approved or acquired images. No purchase, download for website use, replacement, or publication has been made.
