@@ -7,8 +7,7 @@ import { getProduct, products, canPurchase } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
-import texture from "@/assets/texture.jpg";
-import ritual from "@/assets/ritual.jpg";
+import { ProductComingSoon } from "@/components/ProductComingSoon";
 
 export const Route = createFileRoute("/shop/$slug")({
   staticData: { sitemap: true },
@@ -65,9 +64,7 @@ function ProductPage() {
   const { add } = useBag();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
-  const [active, setActive] = useState(0);
   if (!product) return null;
-  const gallery = [product.image, texture, ritual];
   const others = products.filter((p) => p.slug !== slug).filter((p) => p.category === product.category).slice(0, 3);
 
   function addToBag() {
@@ -80,25 +77,9 @@ function ProductPage() {
   return (
     <>
       <section className="mx-auto grid max-w-[1440px] md:grid-cols-[1.25fr_1fr] md:gap-16 md:px-12 md:pt-10">
-        {/* Gallery */}
+        {/* Real product photography awaits approval. */}
         <div>
-          <div className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] md:hidden" onScroll={(e) => setActive(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
-            {gallery.map((src, i) => (
-              <img key={i} src={src} alt={`PURETÉ ${product.name}, view ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} width={896} height={1152} className="aspect-[4/5] w-full shrink-0 snap-center object-cover" />
-            ))}
-          </div>
-          <div className="flex justify-center gap-2 py-4 md:hidden">
-            {gallery.map((_, i) => (
-              <span key={i} className={`h-px transition-all duration-500 ${i === active ? "w-8 bg-foreground" : "w-4 bg-border"}`} />
-            ))}
-          </div>
-          <div className="hidden gap-4 md:grid">
-            <img src={product.image} alt={`PURETÉ ${product.name}`} width={896} height={1152} className="aspect-[4/5] w-full object-cover" />
-            <div className="grid grid-cols-2 gap-4">
-              <img src={texture} alt="Serum and cream texture" loading="lazy" width={1600} height={1008} className="aspect-[4/5] w-full object-cover" />
-              <img src={ritual} alt="Serum ritual" loading="lazy" width={1024} height={1280} className="aspect-[4/5] w-full object-cover" />
-            </div>
-          </div>
+          <ProductComingSoon />
         </div>
 
         {/* Info */}

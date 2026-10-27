@@ -1,6 +1,5 @@
 import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import texture from "@/assets/texture.jpg";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
 import radiantTrio from "@/assets/radiant-trio.png.asset.json";
 import { products } from "@/lib/products";
@@ -93,13 +92,12 @@ function Index() {
         </div>
       </section>
 
-      {/* TEXTURE */}
-      <section className="relative">
-        <img src={texture} alt="Golden serum drop and ivory cream texture" loading="lazy" width={1600} height={1008} className="h-[70vh] min-h-[440px] w-full object-cover" />
+      {/* PRELAUNCH — no unapproved formula imagery */}
+      <section className="relative h-[70vh] min-h-[440px] bg-paper">
         <div className="absolute inset-0 flex items-end justify-center pb-14 md:items-center md:pb-0">
           <div className="mx-6 max-w-lg bg-background/90 px-8 py-10 text-center backdrop-blur-sm md:px-14 md:py-14">
-            <p className="eyebrow text-gold">The Texture</p>
-            <p className="mt-4 font-serif text-[1.9rem] leading-tight md:text-[2.6rem]">Weightless to the touch. Luminous by nature.</p>
+            <p className="eyebrow text-gold">The Collection</p>
+            <p className="mt-4 font-serif text-[1.9rem] leading-tight md:text-[2.6rem]">Coming Soon</p>
           </div>
         </div>
       </section>

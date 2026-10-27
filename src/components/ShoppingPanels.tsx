@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { searchProducts } from "@/lib/products";
 import { useBag } from "@/lib/bag";
+import { ProductComingSoon } from "@/components/ProductComingSoon";
 
 export function ShoppingPanels() {
   const [query, setQuery] = useState("");
@@ -20,7 +21,7 @@ export function ShoppingPanels() {
         <input id="product-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search serum, cream, mist…" className="mt-2 min-h-11 w-full border border-input bg-paper px-3 text-base placeholder:text-muted-foreground" />
         <p role="status" className="mt-5 text-sm text-muted-foreground">{results.length ? `${results.length} products${query.trim() ? " found" : " in the collection"}` : "No products found. Try serum, cream, or mist."}</p>
         <ul className="mt-3 divide-y divide-border">
-          {results.map((product) => <li key={product.slug}><SheetClose asChild><Link to="/shop/$slug" params={{ slug: product.slug }} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-4 py-4"><img src={product.image} alt="" width={64} height={80} className="aspect-[4/5] w-16 object-cover" /><span className="min-w-0"><span className="block font-serif text-xl leading-snug">{product.name}</span><span className="mt-1 block text-sm text-muted-foreground">Coming Soon · Not available to purchase</span></span></Link></SheetClose></li>)}
+          {results.map((product) => <li key={product.slug}><SheetClose asChild><Link to="/shop/$slug" params={{ slug: product.slug }} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-4 py-4"><span aria-hidden="true"><ProductComingSoon compact /></span><span className="min-w-0"><span className="block font-serif text-xl leading-snug">{product.name}</span><span className="mt-1 block text-sm text-muted-foreground">Coming Soon · Not available to purchase</span></span></Link></SheetClose></li>)}
         </ul>
       </SheetContent>
     </Sheet>
