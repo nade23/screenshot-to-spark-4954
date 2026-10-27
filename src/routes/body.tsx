@@ -1,10 +1,14 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { products } from "@/lib/products";
 import { Collection } from "@/components/ProductCard";
 
 export const Route = createFileRoute("/body")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/body") }],
     meta: [
+      { property: "og:url", content: pageURL("/body") },
       { title: "Body — PURETÉ" },
       { name: "description", content: "PURETÉ body care for soft, cared-for skin." },
       { property: "og:title", content: "Body — PURETÉ" },

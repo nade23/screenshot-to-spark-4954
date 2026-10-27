@@ -1,9 +1,13 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { CampaignImagePlaceholder } from "@/components/CampaignImagePlaceholder";
 
 export const Route = createFileRoute("/story")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/story") }],
     meta: [
+      { property: "og:url", content: pageURL("/story") },
       { title: "Our Story — PURETÉ" },
       { name: "description", content: "Care that celebrates your skin. The philosophy behind PURETÉ." },
       { property: "og:title", content: "Our Story — PURETÉ" },

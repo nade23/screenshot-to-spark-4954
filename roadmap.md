@@ -1,5 +1,10 @@
 # Homepage refinements
 
+## Safe launch improvements
+- [x] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
+- [x] Correct policy readiness, factual metadata and router-derived sitemap.
+- [x] Verify shopping controls and routes on desktop/mobile without publishing.
+
 - [x] Prepare inclusive campaign image placements without changing the existing design or product photography.
 - [x] Verify phone and desktop layouts, existing product links, and hero playback.
 - [ ] Replace campaign placeholders with approved authentic photographs — waiting for user approval of genuine licensed photography; previous AI portraits rejected.

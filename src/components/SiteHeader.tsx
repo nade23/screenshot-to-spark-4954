@@ -1,7 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Search, ShoppingBag, X } from "lucide-react";
-import { useBag } from "@/lib/bag";
+import { useState } from "react";
+import { Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import { ShoppingPanels } from "@/components/ShoppingPanels";
 
 const nav = [
   { to: "/shop", label: "Shop All" },
@@ -9,76 +11,34 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
-  const { count } = useBag();
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
-
-  return (
-    <>
-      <div className="bg-primary py-2.5 text-center text-primary-foreground">
-        <p className="eyebrow text-[0.6rem] opacity-90">Skincare for radiant, even-looking skin</p>
-      </div>
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur">
-        <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:h-[76px] md:px-12">
-          <div className="flex items-center gap-10">
-            <button className="flex flex-col gap-[5px] md:hidden" aria-label="Open menu" onClick={() => setOpen(true)}>
-              <span className="block h-px w-6 bg-foreground" />
-              <span className="block h-px w-4 bg-foreground" />
-            </button>
-            <nav className="hidden items-center gap-9 md:flex">
-              {nav.map((n) => (
-                <Link key={n.to} to={n.to} className="eyebrow link-lux" activeProps={{ className: "text-primary" }}>
-                  {n.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-          <Link to="/" className="font-serif text-[1.55rem] leading-none tracking-[0.32em] md:text-[1.9rem]" aria-label="PURETÉ home">
-            PURETÉ
-          </Link>
-          <div className="flex items-center justify-end gap-6">
-            <button aria-label="Search" className="hidden transition-opacity hover:opacity-60 md:block">
-              <Search className="h-[17px] w-[17px]" strokeWidth={1.1} />
-            </button>
-            <button aria-label="Shopping bag" className="relative flex items-center gap-2 transition-opacity hover:opacity-60">
-              <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.1} />
-              <span className="eyebrow hidden md:inline">Bag</span>
-              {count > 0 && <span className="eyebrow text-gold">({count})</span>}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {open && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-background fade-in md:hidden">
-          <div className="grid h-16 grid-cols-[1fr_auto_1fr] items-center px-5">
-            <button aria-label="Close menu" onClick={() => setOpen(false)}>
-              <X className="h-5 w-5" strokeWidth={1} />
-            </button>
-            <span className="font-serif text-[1.55rem] tracking-[0.32em]">PURETÉ</span>
-            <span />
-          </div>
-          <nav className="flex flex-1 flex-col justify-center px-8">
-            {nav.map((n, i) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className="flex items-baseline justify-between border-b border-border py-6 font-serif text-[2.4rem] leading-none fade-up"
-                style={{ animationDelay: `${i * 70}ms` }}
-              >
-                {n.label}
-                <span className="eyebrow text-gold">0{i + 1}</span>
-              </Link>
-            ))}
+  return <>
+    <div className="bg-primary py-2.5 text-center text-primary-foreground">
+      <p className="eyebrow text-[0.6rem]">Skincare for radiant, even-looking skin</p>
+    </div>
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur">
+      <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-3 md:h-[76px] md:px-12">
+        <div className="min-w-0">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 md:hidden" aria-label="Open menu"><Menu strokeWidth={1} /></Button></SheetTrigger>
+            <SheetContent side="left" className="flex w-full flex-col sm:max-w-none">
+              <SheetTitle className="pr-12 font-serif text-[1.55rem] font-normal tracking-[0.32em]">PURETÉ</SheetTitle>
+              <SheetDescription className="sr-only">Main navigation</SheetDescription>
+              <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center px-2">
+                {nav.map((n, i) => <SheetClose asChild key={n.to}><Link to={n.to} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-border py-6 font-serif text-[2.4rem] leading-tight">{n.label}<span className="eyebrow text-primary">0{i + 1}</span></Link></SheetClose>)}
+              </nav>
+              <p className="pb-6 font-serif text-lg italic text-muted-foreground">Beauty, in its purest form.</p>
+            </SheetContent>
+          </Sheet>
+          <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
+            {nav.map((n) => <Link key={n.to} to={n.to} className="eyebrow link-lux inline-flex min-h-11 items-center" activeProps={{ className: "text-primary" }}>{n.label}</Link>)}
           </nav>
-          <p className="px-8 pb-10 font-serif text-lg italic text-muted-foreground">Beauty, in its purest form.</p>
         </div>
-      )}
-    </>
-  );
+        <Link to="/" className="font-serif text-[1.55rem] leading-none tracking-[0.32em] md:text-[1.9rem]" aria-label="PURETÉ home">PURETÉ</Link>
+        <div className="flex min-w-0 items-center justify-end gap-0 md:gap-2"><ShoppingPanels /></div>
+      </div>
+    </header>
+  </>;
 }
 
 export function SiteFooter() {
@@ -94,19 +54,19 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3">
             <span className="eyebrow mb-2 text-gold">Explore</span>
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="w-fit text-sm opacity-80 link-lux">{n.label}</Link>
+              <Link key={n.to} to={n.to} className="w-fit min-h-11 inline-flex items-center text-sm link-lux">{n.label}</Link>
             ))}
           </div>
           <div className="flex flex-col gap-3">
             <span className="eyebrow mb-2 text-gold">The House</span>
             <p className="text-sm opacity-70">Care that celebrates your skin.</p>
-            <Link to="/faq" className="w-fit text-sm opacity-80 link-lux">FAQ</Link>
-            <Link to="/contact" className="w-fit text-sm opacity-80 link-lux">Contact</Link>
-            <Link to="/shipping" className="w-fit text-sm opacity-80 link-lux">Shipping Policy</Link>
-            <Link to="/returns" className="w-fit text-sm opacity-80 link-lux">Return &amp; Refund Policy</Link>
-            <Link to="/privacy" className="w-fit text-sm opacity-80 link-lux">Privacy Policy</Link>
-            <Link to="/terms" className="w-fit text-sm opacity-80 link-lux">Terms of Service</Link>
-            <Link to="/disclaimer" className="w-fit text-sm opacity-80 link-lux">Product Disclaimer</Link>
+            <Link to="/faq" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">FAQ</Link>
+            <Link to="/contact" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Contact</Link>
+            <Link to="/shipping" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Shipping Policy</Link>
+            <Link to="/returns" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Return &amp; Refund Policy</Link>
+            <Link to="/privacy" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Privacy Policy</Link>
+            <Link to="/terms" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Terms of Service</Link>
+            <Link to="/disclaimer" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Product Disclaimer</Link>
           </div>
         </div>
         <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] opacity-[0.08] md:text-[15vw]">PURETÉ</p>

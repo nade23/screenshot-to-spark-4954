@@ -1,3 +1,4 @@
+import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import texture from "@/assets/texture.jpg";
 import { products } from "@/lib/products";
@@ -7,8 +8,12 @@ import { HeroMedia } from "@/components/HeroMedia";
 import { CampaignImagePlaceholder } from "@/components/CampaignImagePlaceholder";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(websiteSchema) }],
+    links: [{ rel: "canonical", href: pageURL("/") }],
     meta: [
+      { property: "og:url", content: pageURL("/") },
       { title: "PURETÉ — Beauty, in its purest form" },
       { name: "description", content: "Luxury skincare for hydrated, radiant, even-looking skin." },
       { property: "og:title", content: "PURETÉ — Beauty, in its purest form" },

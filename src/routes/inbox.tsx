@@ -1,3 +1,4 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -7,8 +8,11 @@ import { checkIsAdmin } from "@/lib/helper.functions";
 import { getProduct } from "@/lib/products";
 
 export const Route = createFileRoute("/inbox")({
+  staticData: { sitemap: "exclude-subtree" },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/inbox") }],
     meta: [
+      { property: "og:url", content: pageURL("/inbox") },
       { title: "Questions Inbox — PURETÉ" },
       { name: "description", content: "Private inbox for shopper questions." },
       { property: "og:title", content: "Questions Inbox — PURETÉ" },
@@ -59,8 +63,8 @@ function SignIn() {
   }
   return (
     <form onSubmit={go} className="mt-10 max-w-sm space-y-4">
-      <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-input bg-paper px-4 py-3 outline-none focus:border-gold" />
-      <input type="password" required minLength={6} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border border-input bg-paper px-4 py-3 outline-none focus:border-gold" />
+      <input aria-label="Email address" type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-input bg-paper px-4 py-3 outline-none focus:border-gold" />
+      <input aria-label="Password" type="password" required minLength={6} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border border-input bg-paper px-4 py-3 outline-none focus:border-gold" />
       <button className="btn-lux w-full">{mode === "in" ? "Sign in" : "Create account"}</button>
       <button type="button" onClick={() => setMode(mode === "in" ? "up" : "in")} className="eyebrow link-lux text-muted-foreground">
         {mode === "in" ? "Create the owner account" : "I already have an account"}

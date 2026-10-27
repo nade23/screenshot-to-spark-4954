@@ -21,7 +21,7 @@ export function ProductCard({ product, index }: { product: Product; index?: numb
         </span>
       </div>
       <div className="mt-5 text-center">
-        <h3 className="font-serif text-[1.35rem] leading-tight md:text-2xl">{product.name}</h3>
+        <h2 className="font-serif text-[1.35rem] leading-tight md:text-2xl">{product.name}</h2>
         <p className="mt-1.5 text-[0.8rem] text-muted-foreground">{product.tagline}</p>
         {product.comingSoon ? <p className="mt-2 eyebrow text-[0.6rem] text-gold">Coming soon</p> : product.price && <p className="mt-2 text-sm">{product.price}</p>}
       </div>

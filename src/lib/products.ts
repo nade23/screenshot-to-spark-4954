@@ -40,4 +40,10 @@ export const products: Product[] = [
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const canPurchase = (product: Product | undefined): product is Product =>
+  Boolean(product && !product.comingSoon && product.available && product.price && product.size && product.description && product.ingredients && product.directions);
+export const searchProducts = (query: string) => {
+  const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  return products.filter((product) => terms.every((term) => product.name.toLocaleLowerCase().includes(term)));
+};
 export const PENDING = "Details forthcoming";
