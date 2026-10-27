@@ -61,9 +61,9 @@ export function SiteFooter() {
             <span className="eyebrow mb-2 text-gold">The House</span>
             <p className="text-sm opacity-70">Care that celebrates your skin.</p>
             <Link to="/faq" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">FAQ</Link>
-            <Link to="/contact" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Contact</Link>
+            <Link to="/contact" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Contact Us</Link>
             <Link to="/shipping" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Shipping Policy</Link>
-            <Link to="/returns" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Return &amp; Refund Policy</Link>
+            <Link to="/returns" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Returns &amp; Refunds</Link>
             <Link to="/privacy" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Privacy Policy</Link>
             <Link to="/terms" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Terms of Service</Link>
             <Link to="/disclaimer" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Product Disclaimer</Link>

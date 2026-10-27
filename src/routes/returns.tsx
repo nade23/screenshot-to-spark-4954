@@ -7,10 +7,10 @@ export const Route = createFileRoute("/returns")({
     links: [{ rel: "canonical", href: pageURL("/returns") }],
     meta: [
       { property: "og:url", content: pageURL("/returns") },
-      { title: "Return & Refund Policy — PURETÉ" },
-      { name: "description", content: "PURETÉ final-sale policy for future purchases; checkout and sales are not yet available." },
-      { property: "og:title", content: "Return & Refund Policy — PURETÉ" },
-      { property: "og:description", content: "PURETÉ future final-sale policy, including a 48-hour issue window and applicable legal rights." },
+      { title: "Returns & Refunds — PURETÉ" },
+      { name: "description", content: "PURETÉ purchasing is disabled. Final return, cancellation and refund policies will be posted before orders open." },
+      { property: "og:title", content: "Returns & Refunds — PURETÉ" },
+      { property: "og:description", content: "PURETÉ purchasing is disabled. Final return, cancellation and refund policies will be posted before orders open." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,23 +19,21 @@ export const Route = createFileRoute("/returns")({
 });
 
 const sections = [
-  { t: "All sales are final", d: "Due to the personal-care nature of skincare and for hygiene reasons, when sales open, all PURETÉ purchases will be final sale, subject to applicable legal rights." },
-  { t: "No returns or exchanges", d: "When purchasing becomes available, skincare orders will not be eligible for returns or exchanges except where applicable law requires otherwise." },
-  { t: "Review before checkout", d: "Purchasing and checkout are not implemented. Before sales open, checkout must include an unchecked, required final-sale acknowledgment recorded with each order." },
-  { t: "Reporting an issue", d: "If your order arrives damaged, defective, incorrect, or has a shipping issue, the owner’s policy requires reporting within 48 hours of delivery. Include your order number and photographs when available. OWNER TO CONFIRM — a working support contact before sales open. This policy does not prevent you from reporting issues or exercising applicable legal rights." },
-  { t: "Our review", d: "PURETÉ will review every reported issue with care and determine an appropriate resolution." },
-  { t: "Your legal rights", d: "This policy does not waive any rights or remedies you may have under applicable law." },
+  { t: "Purchases are not open", d: "All eight PURETÉ products are Coming Soon. Purchasing, checkout and payments are disabled, so orders cannot currently be placed through this website." },
+  { t: "Final policy before orders open", d: "The final return, cancellation and refund policy will be published before orders open. Policy details to be confirmed before launch. This draft does not establish return eligibility, a final-sale rule, an exchange offer or a cancellation entitlement for future purchases." },
+  { t: "Windows, process & refund timing", d: "No specific return window, issue-reporting deadline, refund method or refund timeline is promised here. Any applicable requirements and the process for contacting PURETÉ about an order will be described in the approved policy before sales begin." },
+  { t: "Questions & applicable rights", d: "Please contact us if you have questions about these draft terms. Nothing in this draft is intended to limit rights or remedies that cannot lawfully be limited. The approved policy will reflect the law applicable to the business and its customers." },
 ];
 
 function Returns() {
   return (
     <section className="mx-auto max-w-2xl px-6 pb-28 pt-16 md:pt-28">
       <p className="eyebrow text-center text-gold">Client Care</p>
-      <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Return &amp; Refund Policy</h1>
+      <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Returns &amp; Refunds</h1>
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
-        Final-sale terms for future purchases.
+        Clear policies, before purchases begin.
       </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Pre-launch draft. Purchases are not currently enabled. Policy details to be confirmed before launch.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
@@ -47,6 +45,8 @@ function Returns() {
           </li>
         ))}
       </ol>
+      <h2 className="mt-10 text-2xl">Contact us</h2>
+      <a href="mailto:support@pureteskin.com" className="mt-3 inline-flex min-h-11 items-center break-all text-[0.95rem] underline underline-offset-4">support@pureteskin.com</a>
     </section>
   );
 }

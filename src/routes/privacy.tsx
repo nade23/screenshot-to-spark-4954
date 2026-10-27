@@ -8,9 +8,9 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { property: "og:url", content: pageURL("/privacy") },
       { title: "Privacy Policy — PURETÉ" },
-      { name: "description", content: "PURETÉ prelaunch privacy information and practices awaiting owner confirmation." },
+      { name: "description", content: "PURETÉ draft privacy information for browsing and product enquiries before launch." },
       { property: "og:title", content: "Privacy Policy — PURETÉ" },
-      { property: "og:description", content: "PURETÉ prelaunch privacy information and practices awaiting owner confirmation." },
+      { property: "og:description", content: "PURETÉ draft privacy information for browsing and product enquiries before launch." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,12 +19,15 @@ export const Route = createFileRoute("/privacy")({
 });
 
 const sections = [
-  { t: "Information we collect", d: "The product Concierge accepts questions and, if you choose to send an unanswered question, stores that question, the product reference, and your email for the owner. The private owner inbox uses account sign-in. Checkout does not collect payment, shipping, or order details because purchasing is not available. OWNER TO CONFIRM — the complete data inventory, analytics, cookies, and browser storage." },
-  { t: "How we use it", d: "Questions are processed by the AI product Concierge; submitted unanswered questions and email addresses appear in the private owner inbox for review. Order fulfilment and order-update emails are not implemented. OWNER TO CONFIRM — all approved purposes and any marketing practices." },
-  { t: "Sharing", d: "OWNER TO CONFIRM — providers involved in website hosting, account access, question storage, and AI question processing; their data handling and any sharing or sale practices. Payment and shipping integrations are not implemented." },
-  { t: "Your choices", d: "OWNER TO CONFIRM — how to request access to, correction of, or deletion of your personal information, and the contact for privacy requests." },
-  { t: "Data retention & security", d: "OWNER TO CONFIRM — how long information is kept and the safeguards in place." },
-  { t: "Changes to this policy", d: "This policy may be updated as PURETÉ's practices are confirmed. The latest version will always appear on this page." },
+  { t: "Information you provide", d: "You may provide your email address, questions and other information when contacting PURETÉ. The product Concierge processes product questions using AI. If you choose to send an unanswered question to the owner, the question, product reference and email address are stored for private review. Please do not include payment details, sensitive health information or other unnecessary personal information. Purchasing is disabled, so checkout does not collect order, payment or shipping details." },
+  { t: "Purposes", d: "Enquiry information is used to process product questions and allow owner review of questions you submit. Information supplied by email may be used to respond to that enquiry. This draft does not establish a marketing subscription or consent to marketing. Additional purposes, if introduced, will be described before launch." },
+  { t: "Browser information, cookies & analytics", d: "Web services may process technical information such as IP address, browser type and request data to deliver the site. Browser storage may support site operation and owner sign-in. If cookies or analytics are used, their purposes and available choices will be described in the approved policy. The complete storage, cookie and analytics inventory remains under review; this draft does not claim that advertising tracking or a particular analytics service is in use." },
+  { t: "Service providers", d: "The website and Concierge rely on services for hosting, AI question processing, account access and question storage. Information needed for those features may be processed by those services. Provider identities, contractual safeguards, processing locations and any other sharing practices require confirmation before launch. No payment or shipping service is being offered through checkout." },
+  { t: "Retention", d: "Retention periods for enquiries, submitted questions and account-related information have not been finalized. Policy details to be confirmed before launch. Please contact us about a specific record rather than relying on a promised deletion schedule." },
+  { t: "Security", d: "No internet transmission or storage system can be guaranteed completely secure. Avoid sending sensitive information through product questions or email. This draft does not promise a particular security certification or absolute protection; the final policy will describe confirmed safeguards." },
+  { t: "Your choices & privacy requests", d: "You can browse without submitting a question, choose not to send an unanswered question, and manage browser storage through your browser settings; doing so may affect site features. Contact us to request access, correction or deletion of information you provided, or to ask about other privacy choices. Any legal rights and applicable exceptions depend on the law that applies to you; the final policy will explain the confirmed request process without limiting applicable rights." },
+  { t: "Children’s privacy", d: "Please do not submit personal information about children through the Concierge or email. If you believe a child’s information has been submitted, contact us so the concern can be reviewed. The intended age audience, applicable age thresholds and handling procedures require confirmation before launch." },
+  { t: "Policy updates", d: "This is a pre-launch draft, not a statement that all future practices have been finalized. It may change as the website and services develop. The approved policy and its effective date will be posted here before launch, with notice of material changes where required by applicable law." },
 ];
 
 function Privacy() {
@@ -35,7 +38,7 @@ function Privacy() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         Your information, treated with care.
       </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Pre-launch draft. All eight products are Coming Soon and purchasing is disabled. Policy details to be confirmed before launch.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
@@ -47,6 +50,8 @@ function Privacy() {
           </li>
         ))}
       </ol>
+      <h2 className="mt-10 text-2xl">Contact for privacy questions</h2>
+      <p className="mt-3 text-[0.95rem] leading-relaxed">Email <a href="mailto:support@pureteskin.com" className="inline-flex min-h-11 items-center break-all underline underline-offset-4">support@pureteskin.com</a> with privacy questions or requests.</p>
     </section>
   );
 }

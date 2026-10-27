@@ -8,9 +8,9 @@ export const Route = createFileRoute("/shipping")({
     meta: [
       { property: "og:url", content: pageURL("/shipping") },
       { title: "Shipping Policy — PURETÉ" },
-      { name: "description", content: "PURETÉ prelaunch shipping policy with owner confirmation required before sales open." },
+      { name: "description", content: "PURETÉ is not accepting orders. Shipping methods, costs, destinations and estimates will be posted before launch." },
       { property: "og:title", content: "Shipping Policy — PURETÉ" },
-      { property: "og:description", content: "PURETÉ prelaunch shipping policy with owner confirmation required before sales open." },
+      { property: "og:description", content: "PURETÉ is not accepting orders. Shipping methods, costs, destinations and estimates will be posted before launch." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,12 +19,10 @@ export const Route = createFileRoute("/shipping")({
 });
 
 const sections = [
-  { t: "Processing time", d: "OWNER TO CONFIRM — order processing time to be added (for example, the number of business days before an order ships)." },
-  { t: "Shipping regions", d: "OWNER TO CONFIRM — the countries or regions PURETÉ ships to are being finalized." },
-  { t: "Shipping rates", d: "OWNER TO CONFIRM — shipping rates and any free-shipping threshold to be added." },
-  { t: "Delivery estimates", d: "OWNER TO CONFIRM — typical delivery timeframes per region to be added. Delivery estimates are not guarantees." },
-  { t: "Order tracking", d: "Checkout, shipping services, order tracking, and shipping confirmation emails are not implemented. OWNER TO CONFIRM — the fulfilment and tracking process before sales open." },
-  { t: "Damaged or lost orders", d: "For future sales, damaged, defective, incorrect, or shipping issues should be reported within 48 hours of delivery under the owner’s final-sale policy, subject to applicable legal rights. OWNER TO CONFIRM — support contact and lost-parcel process." },
+  { t: "Current availability", d: "No PURETÉ products are currently available to purchase. All eight products are Coming Soon, and checkout and payments are disabled. There are no current orders to process or ship through this website." },
+  { t: "Methods, costs & destinations", d: "Shipping methods, costs and supported destinations will be posted before launch. No carrier, shipping rate, free-shipping offer or delivery region is confirmed by this draft. Policy details to be confirmed before launch." },
+  { t: "Processing & delivery estimates", d: "Order processing information and delivery estimates will be published before purchasing becomes available. This page does not promise a dispatch date or delivery timeline." },
+  { t: "Tracking & delivery issues", d: "Order tracking and shipping notifications are not currently available. The final policy will explain any tracking options and how delivery issues are handled before orders open. No lost-parcel, replacement or refund outcome is promised by this draft." },
 ];
 
 function Shipping() {
@@ -35,7 +33,7 @@ function Shipping() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         Shipping is not yet available.
       </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Pre-launch draft. No products are currently available to purchase. Policy details to be confirmed before launch.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
@@ -47,6 +45,8 @@ function Shipping() {
           </li>
         ))}
       </ol>
+      <h2 className="mt-10 text-2xl">Shipping questions</h2>
+      <a href="mailto:support@pureteskin.com" className="mt-3 inline-flex min-h-11 items-center break-all text-[0.95rem] underline underline-offset-4">support@pureteskin.com</a>
     </section>
   );
 }
