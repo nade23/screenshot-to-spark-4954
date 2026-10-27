@@ -1,13 +1,14 @@
 # Homepage refinements
 
 ## Safe launch improvements
+- [x] Replace only Our Philosophy with the exact owner-supplied trio image and verify desktop and 375px mobile; do not publish.
 - [x] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
 - [x] Correct policy readiness, factual metadata and router-derived sitemap.
 - [x] Verify shopping controls and routes on desktop/mobile without publishing.
 
 - [x] Prepare inclusive campaign image placements without changing the existing design or product photography.
 - [x] Verify phone and desktop layouts, existing product links, and hero playback.
-- [ ] Replace campaign placeholders with approved authentic photographs — homepage Our Philosophy now uses the owner-supplied portrait (origin/licence unverified); The Ritual and the Our Story portrait still await approved photography.
+- [ ] Replace campaign placeholders with approved authentic photographs — homepage Our Philosophy now uses the owner-supplied trio image (origin/licence unverified); The Ritual and the Our Story portrait still await approved photography.
 - [x] Record rejection of AI portraits and requirements for genuine professional photography; preserve website and do not publish.
 - [x] Identify genuine photography sourcing leads and document updated requirements; no specific photo is acquired or approved, and website images remain unchanged.
 
