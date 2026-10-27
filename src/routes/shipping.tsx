@@ -1,12 +1,16 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/shipping")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/shipping") }],
     meta: [
+      { property: "og:url", content: pageURL("/shipping") },
       { title: "Shipping Policy — PURETÉ" },
-      { name: "description", content: "PURETÉ shipping regions, processing times, rates, and delivery information." },
+      { name: "description", content: "PURETÉ prelaunch shipping policy with owner confirmation required before sales open." },
       { property: "og:title", content: "Shipping Policy — PURETÉ" },
-      { property: "og:description", content: "PURETÉ shipping regions, processing times, rates, and delivery information." },
+      { property: "og:description", content: "PURETÉ prelaunch shipping policy with owner confirmation required before sales open." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,8 +23,8 @@ const sections = [
   { t: "Shipping regions", d: "OWNER TO CONFIRM — the countries or regions PURETÉ ships to are being finalized." },
   { t: "Shipping rates", d: "OWNER TO CONFIRM — shipping rates and any free-shipping threshold to be added." },
   { t: "Delivery estimates", d: "OWNER TO CONFIRM — typical delivery timeframes per region to be added. Delivery estimates are not guarantees." },
-  { t: "Order tracking", d: "Once your order ships, you will receive a shipping confirmation email. You can track your order using your order number and email address." },
-  { t: "Damaged or lost orders", d: "If your order arrives damaged, defective, or incorrect, please contact us within 48 hours of delivery. See our Return & Refund Policy for details." },
+  { t: "Order tracking", d: "Checkout, shipping services, order tracking, and shipping confirmation emails are not implemented. OWNER TO CONFIRM — the fulfilment and tracking process before sales open." },
+  { t: "Damaged or lost orders", d: "For future sales, damaged, defective, incorrect, or shipping issues should be reported within 48 hours of delivery under the owner’s final-sale policy, subject to applicable legal rights. OWNER TO CONFIRM — support contact and lost-parcel process." },
 ];
 
 function Shipping() {
@@ -29,8 +33,9 @@ function Shipping() {
       <p className="eyebrow text-center text-gold">Client Care</p>
       <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Shipping Policy</h1>
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
-        How your order reaches you.
+        Shipping is not yet available.
       </p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

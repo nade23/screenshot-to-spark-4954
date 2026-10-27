@@ -1,3 +1,4 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,7 @@ import texture from "@/assets/texture.jpg";
 import ritual from "@/assets/ritual.jpg";
 
 export const Route = createFileRoute("/shop/$slug")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
@@ -20,8 +22,11 @@ export const Route = createFileRoute("/shop/$slug")({
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
     const desc = p ? `${p.name}. ${p.tagline}. Coming Soon; not available to purchase.` : "This product could not be found.";
     return {
+      links: p ? [{ rel: "canonical", href: pageURL(`/shop/${p.slug}`) }] : [],
+      scripts: p ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "The Collection", item: pageURL("/shop") }, { "@type": "ListItem", position: 2, name: p.name, item: pageURL(`/shop/${p.slug}`) }] }) }] : [],
       meta: [
         { title },
+        ...(p ? [{ property: "og:url", content: pageURL(`/shop/${p.slug}`) }] : []),
         { name: "description", content: desc },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },

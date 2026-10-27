@@ -1,12 +1,16 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/terms")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/terms") }],
     meta: [
+      { property: "og:url", content: pageURL("/terms") },
       { title: "Terms of Service — PURETÉ" },
-      { name: "description", content: "The terms that govern use of the PURETÉ website and purchases of PURETÉ products." },
+      { name: "description", content: "PURETÉ prelaunch website terms and purchase terms awaiting owner confirmation." },
       { property: "og:title", content: "Terms of Service — PURETÉ" },
-      { property: "og:description", content: "The terms that govern use of the PURETÉ website and purchases of PURETÉ products." },
+      { property: "og:description", content: "PURETÉ prelaunch website terms and purchase terms awaiting owner confirmation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -15,10 +19,10 @@ export const Route = createFileRoute("/terms")({
 });
 
 const sections = [
-  { t: "Use of this site", d: "By using the PURETÉ website you agree to these terms. The site and its content are provided for personal, non-commercial use." },
-  { t: "Products & availability", d: "Products marked “Coming soon” are not yet available for purchase. Product details, pricing, and availability are confirmed at the time of launch." },
-  { t: "Orders & final sale", d: "All PURETÉ purchases are final sale. Please review your order carefully before checkout, and see our Return & Refund Policy for how to report an issue within 48 hours of delivery." },
-  { t: "Intellectual property", d: "All content on this site — including the PURETÉ name, imagery, and text — belongs to PURETÉ and may not be reproduced without permission." },
+  { t: "Use of this site", d: "This website currently presents the planned PURETÉ collection and accepts product enquiries. OWNER TO CONFIRM — complete website-use terms and legal business identity before launch." },
+  { t: "Products & availability", d: "Products marked “Coming soon” are not yet available for purchase. Approved product details, pricing, and real inventory are required before sales open." },
+  { t: "Orders & final sale", d: "Checkout and purchasing are not implemented. When sales open, the owner’s final-sale policy will apply, subject to applicable legal rights, including a 48-hour window to report delivery issues. The required final-sale checkout acknowledgment and order recording are not implemented." },
+  { t: "Intellectual property", d: "OWNER TO CONFIRM — ownership and usage rights for the brand, text, and every image or video before launch. Campaign photography is pending approval; the visual placement guide is not a licensed standalone asset." },
   { t: "Limitation of liability", d: "OWNER TO CONFIRM — to be reviewed with legal counsel before launch. Nothing in these terms excludes rights you have under applicable law." },
   { t: "Governing law", d: "OWNER TO CONFIRM — governing jurisdiction to be added." },
 ];
@@ -31,6 +35,7 @@ function Terms() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         The terms of our maison.
       </p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

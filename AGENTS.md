@@ -15,3 +15,7 @@
 - HeroMedia owns client-only video selection and playback; keep its static picture rendered during SSR, reduced motion, loading, and playback failures, and serve videos through asset pointers to avoid large repository binaries.
 - Stale code-chunk failures ("Importing a module script failed") are recovered by a one-time reload per URL (src/lib/chunk-reload.ts, wired in __root head + error boundary); keep the sessionStorage guard so it can never loop.
 - Homepage-only campaign placements use CampaignImagePlaceholder until approved media is available; replace those placements rather than shared originals to avoid changing other pages or product images.
+
+- Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
+- Every bag addition must pass the shared canPurchase guard; Coming Soon or incomplete products cannot enter the bag.
+- Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.

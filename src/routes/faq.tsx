@@ -1,12 +1,16 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/faq")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/faq") }],
     meta: [
+      { property: "og:url", content: pageURL("/faq") },
       { title: "FAQ — PURETÉ" },
-      { name: "description", content: "Answers to common questions about PURETÉ skincare, orders, and shipping." },
+      { name: "description", content: "Answers about the PURETÉ Coming Soon collection and prelaunch status." },
       { property: "og:title", content: "FAQ — PURETÉ" },
-      { property: "og:description", content: "Answers to common questions about PURETÉ skincare, orders, and shipping." },
+      { property: "og:description", content: "Answers about the PURETÉ Coming Soon collection and prelaunch status." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -15,11 +19,11 @@ export const Route = createFileRoute("/faq")({
 });
 
 const sections = [
-  { t: "When will products be available?", d: "PURETÉ products are currently marked “Coming soon” while final details are confirmed. Join us on the Contact page to be notified." },
-  { t: "Are all sales final?", d: "Yes. Due to the personal-care nature of skincare, all purchases are final sale. Please see our Return & Refund Policy for how to report a damaged, defective, or incorrect order within 48 hours of delivery." },
+  { t: "When will products be available?", d: "All 8 PURETÉ products are Coming Soon and cannot be purchased. Approved product details and real inventory are required before sales open. A launch-notification signup is not available." },
+  { t: "Are all sales final?", d: "When sales open, purchases will be final sale, subject to applicable legal rights. Our Return & Refund Policy includes the owner’s 48-hour issue-reporting window. Checkout is not currently available." },
   { t: "Where do you ship?", d: "OWNER TO CONFIRM — shipping regions and rates are being finalized. See the Shipping Policy page for the latest information." },
   { t: "How long does delivery take?", d: "OWNER TO CONFIRM — processing and delivery timeframes are being finalized." },
-  { t: "How do I track my order?", d: "Once checkout is available, you will be able to track an order using your order number and email address." },
+  { t: "How do I track my order?", d: "Order tracking is not implemented. Checkout, order processing, and order or shipping confirmation emails are also not available." },
   { t: "Are PURETÉ products suitable for my skin?", d: "Every skin is unique. Please review the ingredient list for each product when published, patch test before first use, and consult a dermatologist with any concerns. See our Product Disclaimer for details." },
 ];
 

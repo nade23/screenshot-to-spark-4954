@@ -1,12 +1,16 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/contact") }],
     meta: [
+      { property: "og:url", content: pageURL("/contact") },
       { title: "Contact — PURETÉ" },
-      { name: "description", content: "Reach the PURETÉ client care team with questions about products or orders." },
+      { name: "description", content: "PURETÉ product enquiry options and support details awaiting owner confirmation." },
       { property: "og:title", content: "Contact — PURETÉ" },
-      { property: "og:description", content: "Reach the PURETÉ client care team with questions about products or orders." },
+      { property: "og:description", content: "PURETÉ product enquiry options and support details awaiting owner confirmation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -16,7 +20,7 @@ export const Route = createFileRoute("/contact")({
 
 const sections = [
   { t: "Email", d: "OWNER TO CONFIRM — support email address to be added. In the meantime, product questions can be asked through the PURETÉ Concierge on any product page." },
-  { t: "Order issues", d: "If your order arrives damaged, defective, or incorrect, please contact us within 48 hours of delivery with your order number and photographs. See our Return & Refund Policy." },
+  { t: "Order issues", d: "Purchasing is not currently available. For future sales, the owner’s policy asks that damaged, defective, incorrect, or shipping issues be reported within 48 hours of delivery. OWNER TO CONFIRM — a working support contact must be supplied before sales open." },
   { t: "Response time", d: "OWNER TO CONFIRM — typical response time to be added." },
 ];
 
@@ -26,8 +30,9 @@ function Contact() {
       <p className="eyebrow text-center text-gold">Client Care</p>
       <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Contact</h1>
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
-        We are here to help.
+        Product enquiries, before launch.
       </p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch contact page — support email and response times need owner confirmation. No newsletter signup or order-support form is available.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

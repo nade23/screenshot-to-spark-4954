@@ -1,12 +1,16 @@
+import { pageURL } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/disclaimer")({
+  staticData: { sitemap: true },
   head: () => ({
+    links: [{ rel: "canonical", href: pageURL("/disclaimer") }],
     meta: [
+      { property: "og:url", content: pageURL("/disclaimer") },
       { title: "Product Disclaimer — PURETÉ" },
-      { name: "description", content: "Important information about using PURETÉ skincare products safely." },
+      { name: "description", content: "PURETÉ general skincare information; product-specific safety guidance awaits owner approval." },
       { property: "og:title", content: "Product Disclaimer — PURETÉ" },
-      { property: "og:description", content: "Important information about using PURETÉ skincare products safely." },
+      { property: "og:description", content: "PURETÉ general skincare information; product-specific safety guidance awaits owner approval." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -15,12 +19,12 @@ export const Route = createFileRoute("/disclaimer")({
 });
 
 const sections = [
-  { t: "Cosmetic products", d: "PURETÉ products are cosmetics. They are not intended to diagnose, treat, cure, or prevent any disease or medical condition." },
-  { t: "Patch test", d: "Always perform a patch test before first use. Apply a small amount to a discreet area of skin and wait 24 hours. Discontinue use if irritation occurs." },
+  { t: "Cosmetic products", d: "The planned collection is skincare, not medical advice. No medical treatment claims are made. OWNER TO CONFIRM — approved product classification and compliant label wording for each formula." },
+  { t: "Patch test", d: "OWNER TO CONFIRM — product-specific patch-test method and timing with the approved formula and safety guidance. Do not use products without their approved directions; stop use if irritation occurs and seek professional advice." },
   { t: "Individual results", d: "Every skin is unique. Individual results may vary, and no specific outcome is guaranteed." },
   { t: "Ingredients & sensitivities", d: "Please review the full ingredient list for each product before use, particularly if you have known allergies or sensitivities. Consult a dermatologist or physician with any concerns, including use during pregnancy or alongside prescription skincare." },
-  { t: "External use only", d: "PURETÉ products are for external use only. Avoid contact with eyes; if contact occurs, rinse thoroughly with water. Keep out of reach of children." },
-  { t: "Storage", d: "OWNER TO CONFIRM — storage guidance (for example, store in a cool, dry place away from direct sunlight) and shelf life after opening to be added per product." },
+  { t: "External use only", d: "OWNER TO CONFIRM — approved external-use, eye-contact, child-safety, and other warnings for each product. The current catalog has no confirmed usage directions." },
+  { t: "Storage", d: "OWNER TO CONFIRM — formula-specific storage requirements and shelf life after opening; no storage directions or duration are confirmed." },
 ];
 
 function Disclaimer() {
@@ -31,6 +35,7 @@ function Disclaimer() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         Using your skincare with care.
       </p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
