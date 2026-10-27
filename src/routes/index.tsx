@@ -1,7 +1,7 @@
 import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import texture from "@/assets/texture.jpg";
-import philosophyPortrait from "@/assets/radiant-trio.png.asset.json";
+import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
 import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
@@ -109,9 +109,9 @@ function Index() {
         <div>
           <img
             src={philosophyPortrait.url}
-            alt="Three women with diverse skin tones and naturally radiant skin featured in the PURETÉ inclusive skincare campaign."
-            width={1536}
-            height={1024}
+            alt="Woman with naturally radiant skin resting her hand against her cheek in warm natural sunlight."
+            width={1208}
+            height={1302}
             loading="lazy"
             decoding="async"
             className="h-auto w-full object-cover object-center"
