@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, ArrowUp, X } from "lucide-react";
+import { ArrowRight, ArrowUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { askProductHelper, submitShopperQuestion } from "@/lib/helper.functions";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -27,11 +29,6 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    if (open) inputRef.current?.focus();
-    return () => { document.body.style.overflow = ""; };
-  }, [open]);
   useEffect(() => { if (!busy && open) inputRef.current?.focus(); }, [busy, open]);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy, handoff, sent]);
 
@@ -63,31 +60,28 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
   }
 
   return (
-    <>
-      <button onClick={() => setOpen(true)} className="group mt-10 flex w-full items-center gap-4 border border-border bg-paper p-5 text-left transition-colors duration-500 hover:border-gold">
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild><Button variant="ghost" className="group mt-10 flex h-auto w-full items-center gap-4 whitespace-normal border border-border bg-paper p-5 text-left transition-colors duration-500 hover:border-gold">
         <Monogram />
-        <span className="flex-1">
+        <span className="min-w-0 flex-1">
           <span className="block eyebrow text-[0.6rem] text-gold">The PURETÉ Concierge</span>
           <span className="mt-1 block font-serif text-xl leading-tight">Questions about {name}?</span>
         </span>
         <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1} />
-      </button>
+      </Button></SheetTrigger>
 
-      {open && (
-        <div className="fixed inset-0 z-50 flex items-end justify-end md:items-stretch">
-          <button aria-label="Close concierge" className="absolute inset-0 bg-foreground/30 fade-in" onClick={() => setOpen(false)} />
-          <div className="relative flex h-[88dvh] w-full flex-col bg-background sheet-up md:h-full md:max-w-md md:fade-in">
+      <SheetContent onOpenAutoFocus={(event) => { event.preventDefault(); inputRef.current?.focus(); }} className="flex w-full flex-col p-0 sm:max-w-md">
+            <SheetDescription className="sr-only">Ask questions about this product; unanswered questions can be sent to the owner.</SheetDescription>
             <div className="mx-auto mt-3 h-1 w-10 rounded-full bg-border md:hidden" />
             <div className="flex items-center gap-4 border-b border-border px-6 py-5">
               <Monogram size="sm" />
-              <div className="flex-1">
+              <div className="min-w-0 flex-1 pr-12">
                 <p className="eyebrow text-[0.6rem] text-gold">The PURETÉ Concierge</p>
-                <p className="font-serif text-lg leading-tight">{name}</p>
+                <SheetTitle className="font-serif text-lg font-normal leading-snug">{name}</SheetTitle>
               </div>
-              <button aria-label="Close" onClick={() => setOpen(false)}><X className="h-5 w-5" strokeWidth={1} /></button>
             </div>
 
-            <div className="flex-1 space-y-6 overflow-y-auto px-6 py-8">
+            <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-6 py-8" aria-live="polite">
               {messages.length === 0 && (
                 <div className="fade-up">
                   <p className="font-serif text-[1.7rem] leading-snug">Good day. How may we help you with {name}?</p>
@@ -96,10 +90,10 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
                   </p>
                   <div className="mt-8 flex flex-col">
                     {suggestions.map((s) => (
-                      <button key={s} onClick={() => void send(s)} className="flex items-center justify-between border-t border-border py-4 text-left text-sm last:border-b hover:text-primary">
+                      <Button variant="ghost" key={s} onClick={() => void send(s)} className="flex h-auto min-h-11 items-center justify-between whitespace-normal border-t border-border py-4 text-left text-sm last:border-b hover:text-primary">
                         {s}
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1} />
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </div>
@@ -125,18 +119,19 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
               {handoff && (
                 <form onSubmit={sendHandoff} className="border border-border bg-paper p-5 fade-up">
                   <p className="eyebrow text-[0.6rem] text-gold">A personal reply</p>
-                  <p className="mt-2 text-sm text-muted-foreground">Leave your email and a member of our team will respond.</p>
-                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="mt-4 w-full border-b border-input bg-transparent py-2.5 text-sm outline-none focus:border-gold" />
-                  <button className="mt-5 w-full btn-lux py-3.5">Send to the team</button>
+                  <p className="mt-2 text-sm text-muted-foreground">Leave your email to send your question to the owner. Response times are not yet confirmed.</p>
+                  <input aria-label="Email address for your question" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" className="mt-4 min-h-11 w-full border-b border-input bg-transparent py-2.5 text-base placeholder:text-muted-foreground outline-none focus:border-gold" />
+                  <Button variant="luxury" size="luxury" className="mt-5 w-full py-3.5">Send to the team</Button>
                 </form>
               )}
-              {sent && <p className="text-center font-serif text-lg italic text-primary fade-up">Thank you. We'll be in touch shortly.</p>}
+              {sent && <p className="text-center font-serif text-lg italic text-primary fade-up">Thank you. Your question has been sent to the owner.</p>}
               <div ref={endRef} />
             </div>
 
             <div className="border-t border-border px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
               <div className="flex items-end gap-2 border border-border bg-paper px-3 py-2 focus-within:border-gold">
                 <textarea
+                  aria-label="Your product question"
                   ref={inputRef}
                   rows={1}
                   value={input}
@@ -145,14 +140,12 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
                   placeholder="Write your question…"
                   className="max-h-28 flex-1 resize-none bg-transparent py-2 text-[16px] outline-none md:text-sm"
                 />
-                <button aria-label="Send question" disabled={busy || !input.trim()} onClick={() => void send()} className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary text-primary-foreground transition-opacity disabled:opacity-30">
+                <Button aria-label="Send question" disabled={busy || !input.trim()} onClick={() => void send()} className="flex h-11 w-11 shrink-0 items-center justify-center bg-primary text-primary-foreground transition-opacity">
                   <ArrowUp className="h-4 w-4" strokeWidth={1.25} />
-                </button>
+                </Button>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-    </>
+      </SheetContent>
+    </Sheet>
   );
 }
