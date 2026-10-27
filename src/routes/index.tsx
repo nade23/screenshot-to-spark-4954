@@ -134,9 +134,9 @@ function Index() {
 
       {/* RITUAL */}
       <section className="bg-primary text-primary-foreground md:grid md:grid-cols-2">
-        <div className="self-center md:px-12 md:py-20">
+        <div className="self-center px-6 py-14 md:px-12 md:py-20">
           <div className="relative">
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-4 hidden border border-gold/40 md:block" />
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-3 border border-gold/40 md:-inset-4" />
             <img
               src={radiantTrio.url}
               alt="Three women with diverse skin tones featured in the PURETÉ inclusive skincare campaign."
@@ -144,7 +144,7 @@ function Index() {
               height={1024}
               loading="lazy"
               decoding="async"
-              className="h-auto w-full object-contain"
+              className="relative h-auto w-full object-contain shadow-xl"
             />
           </div>
         </div>
