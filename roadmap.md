@@ -1,6 +1,7 @@
 # Homepage refinements
 
 ## Safe launch improvements
+- [ ] Hide fictional packaging across hero, catalog, search and product pages; verify desktop/mobile and preserve approved portraits without publishing.
 - [x] The Ritual trio photograph: inset with side padding and a champagne-gold hairline frame on phone and desktop, so it reads as a framed editorial image rather than an edge-to-edge banner. Do not publish.
 - [x] Our Philosophy image: the trio replacement was reverted at the owner's request; the original owner-supplied portrait is in place again. Do not publish.
 - [x] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
