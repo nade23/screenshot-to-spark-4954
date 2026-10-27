@@ -1,6 +1,7 @@
 # Homepage refinements
 
 ## Safe launch improvements
+- [ ] Replace only Our Philosophy with the exact owner-supplied trio image and verify desktop and 375px mobile; do not publish.
 - [x] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
 - [x] Correct policy readiness, factual metadata and router-derived sitemap.
 - [x] Verify shopping controls and routes on desktop/mobile without publishing.
