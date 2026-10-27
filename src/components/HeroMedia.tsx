@@ -1,56 +1,11 @@
-// ============= Full file contents =============
-
-import { useEffect, useRef, useState } from "react";
-import heroWide from "@/assets/hero-wide.jpg";
-import heroPortrait from "@/assets/hero-portrait.jpg";
-import desktopVideo from "@/assets/videos/hero-desktop.mp4.asset.json";
-import mobileVideo from "@/assets/videos/hero-mobile.mp4.asset.json";
-import desktopWebm from "@/assets/videos/hero-desktop.webm.asset.json";
-import mobileWebm from "@/assets/videos/hero-mobile.webm.asset.json";
-
 export function HeroMedia() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [source, setSource] = useState<{ url: string; poster: string } | null>(null);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const update = () => {
-      const supportsMp4 = document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "";
-      setReady(false);
-      setFailed(false);
-      setSource(motion.matches ? null : desktop.matches
-        ? { url: supportsMp4 ? desktopVideo.url : desktopWebm.url, poster: heroWide }
-        : { url: supportsMp4 ? mobileVideo.url : mobileWebm.url, poster: heroPortrait });
-    };
-    update();
-    motion.addEventListener("change", update);
-    desktop.addEventListener("change", update);
-    return () => {
-      motion.removeEventListener("change", update);
-      desktop.removeEventListener("change", update);
-    };
-  }, []);
-
   return (
-    <>
-      <picture>
-        <source media="(min-width: 768px)" srcSet={heroWide} />
-        <img src={heroPortrait} alt="PURETÉ serum on travertine stone in soft morning light"
-          width={1088} height={1360} fetchPriority="high"
-          className="h-[min(600px,calc(100svh-96px))] min-h-[470px] w-full object-cover object-top md:h-[min(75svh,820px)] md:min-h-[560px] md:object-center" />
-      </picture>
-      {source && !failed && (
-        <video key={source.url} ref={videoRef} src={source.url} poster={source.poster}
-          autoPlay muted loop playsInline preload="metadata" aria-hidden="true" tabIndex={-1}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_40%] md:object-center ${ready ? "opacity-100" : "opacity-0"}`}
-          onCanPlay={() => videoRef.current?.play().catch(() => setFailed(true))}
-          onPlaying={() => setReady(true)} onError={() => setFailed(true)} />
-      )}
-      <div aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-[linear-gradient(to_top,var(--color-paper)_4%,color-mix(in_srgb,var(--color-paper)_70%,transparent)_36%,transparent_80%)] md:hidden" />
-    </>
+    <div className="h-[min(600px,calc(100svh-96px))] min-h-[470px] w-full bg-background md:h-[min(75svh,820px)] md:min-h-[560px]">
+      <div className="absolute inset-x-6 bottom-44 flex flex-col items-center gap-4 text-primary md:inset-y-16 md:left-[55%] md:right-[6vw] md:justify-center md:border-l md:border-gold/40">
+        <p className="font-serif text-4xl md:text-6xl">PURETÉ</p>
+        <span aria-hidden="true" className="h-px w-12 bg-gold" />
+        <p className="eyebrow">Coming Soon</p>
+      </div>
+    </div>
   );
 }
