@@ -106,7 +106,8 @@ function Index() {
 
       {/* STORY */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-14 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-12 md:py-36">
-        <div>
+        <div className="relative">
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-3 border border-gold/40 md:-inset-5" />
           <img
             src={philosophyPortrait.url}
             alt="Woman with naturally radiant skin resting her hand against her cheek in warm natural sunlight."
@@ -114,7 +115,7 @@ function Index() {
             height={1302}
             loading="lazy"
             decoding="async"
-            className="h-auto w-full object-cover object-center"
+            className="relative h-auto w-full object-cover object-center shadow-xl"
           />
         </div>
         <div className="max-w-md md:pl-6">
