@@ -1,7 +1,8 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
-import { getProduct, products } from "@/lib/products";
+import { getProduct, products, canPurchase } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
-    const desc = p ? `${p.name}. ${p.tagline}.` : "This product could not be found.";
+    const desc = p ? `${p.name}. ${p.tagline}. Coming Soon; not available to purchase.` : "This product could not be found.";
     return {
       meta: [
         { title },
@@ -55,15 +56,17 @@ function Detail({ label, value, open }: { label: string; value: string | null; o
 
 function ProductPage() {
   const { slug } = Route.useLoaderData();
-  const product = getProduct(slug)!;
+  const product = getProduct(slug);
   const { add } = useBag();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   const [active, setActive] = useState(0);
+  if (!product) return null;
   const gallery = [product.image, texture, ritual];
   const others = products.filter((p) => p.slug !== slug).filter((p) => p.category === product.category).slice(0, 3);
 
   function addToBag() {
+    if (!canPurchase(product)) return;
     add(product.slug, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);
@@ -76,7 +79,7 @@ function ProductPage() {
         <div>
           <div className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] md:hidden" onScroll={(e) => setActive(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
             {gallery.map((src, i) => (
-              <img key={i} src={src} alt={`PURETÉ ${product.name}, view ${i + 1}`} width={896} height={1152} className="aspect-[4/5] w-full shrink-0 snap-center object-cover" />
+              <img key={i} src={src} alt={`PURETÉ ${product.name}, view ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} width={896} height={1152} className="aspect-[4/5] w-full shrink-0 snap-center object-cover" />
             ))}
           </div>
           <div className="flex justify-center gap-2 py-4 md:hidden">
@@ -100,7 +103,7 @@ function ProductPage() {
             <span className="mx-2">/</span>
             <span>{product.category === "face" ? "Face" : "Body"}</span>
           </nav>
-          <h1 className="mt-6 text-[2.6rem] leading-[1] md:text-[3.8rem]">{product.name}</h1>
+          <h1 className="mt-6 break-words text-[2.6rem] leading-[1.1] md:text-[3.8rem]">{product.name}</h1>
           <p className="mt-4 font-serif text-xl italic text-muted-foreground">{product.tagline}</p>
 
           {(product.price || product.size) && (
@@ -111,10 +114,10 @@ function ProductPage() {
           )}
 
           <div className="mt-10 hidden gap-3 md:flex">
-            <Qty qty={qty} setQty={setQty} />
-            <button disabled={!product.available} className="btn-lux flex-1 disabled:opacity-40" onClick={addToBag}>
+            {canPurchase(product) && <Qty qty={qty} setQty={setQty} />}
+            <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="flex-1 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
               {product.comingSoon ? "Coming soon" : added ? "Added to your bag" : "Add to bag"}
-            </button>
+            </Button>
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${product.available ? "bg-primary" : "bg-muted-foreground"}`} />
@@ -145,14 +148,14 @@ function ProductPage() {
       </section>
 
       {/* Mobile sticky purchase bar */}
-      <div className="sticky bottom-0 z-30 flex items-center gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur md:hidden">
+      <div className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         <div className="min-w-0 flex-1">
-          <p className="truncate font-serif text-lg leading-tight">{product.name}</p>
+          <p className="break-words font-serif text-base leading-snug">{product.name}</p>
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
-        <button disabled={!product.available} className="btn-lux px-6 py-3.5 disabled:opacity-40" onClick={addToBag}>
+        <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
           {product.comingSoon ? "Coming soon" : added ? "Added" : "Add to bag"}
-        </button>
+        </Button>
       </div>
     </>
   );
@@ -161,13 +164,13 @@ function ProductPage() {
 function Qty({ qty, setQty }: { qty: number; setQty: (fn: (q: number) => number) => void }) {
   return (
     <div className="flex items-center border border-border">
-      <button aria-label="Decrease quantity" className="px-4 py-4" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+      <Button variant="ghost" aria-label="Decrease quantity" className="min-h-11 min-w-11 px-4 py-4" onClick={() => setQty((q) => Math.max(1, q - 1))}>
         <Minus className="h-3 w-3" strokeWidth={1} />
-      </button>
+      </Button>
       <span className="w-6 text-center text-sm">{qty}</span>
-      <button aria-label="Increase quantity" className="px-4 py-4" onClick={() => setQty((q) => q + 1)}>
+      <Button variant="ghost" aria-label="Increase quantity" className="min-h-11 min-w-11 px-4 py-4" onClick={() => setQty((q) => q + 1)}>
         <Plus className="h-3 w-3" strokeWidth={1} />
-      </button>
+      </Button>
     </div>
   );
 }
