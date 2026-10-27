@@ -1,9 +1,9 @@
 # Homepage refinements
 
 ## Safe launch improvements
-- [ ] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
-- [ ] Correct policy readiness, factual metadata and router-derived sitemap.
-- [ ] Verify shopping controls and routes on desktop/mobile without publishing.
+- [x] Add accessible bag/search/menu controls and enforce Coming Soon restrictions.
+- [x] Correct policy readiness, factual metadata and router-derived sitemap.
+- [x] Verify shopping controls and routes on desktop/mobile without publishing.
 
 - [x] Prepare inclusive campaign image placements without changing the existing design or product photography.
 - [x] Verify phone and desktop layouts, existing product links, and hero playback.
