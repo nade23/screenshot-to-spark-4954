@@ -7,7 +7,7 @@
 
 - [x] Prepare inclusive campaign image placements without changing the existing design or product photography.
 - [x] Verify phone and desktop layouts, existing product links, and hero playback.
-- [ ] Replace campaign placeholders with approved authentic photographs — waiting for user approval of genuine licensed photography; previous AI portraits rejected.
+- [ ] Replace campaign placeholders with approved authentic photographs — homepage Our Philosophy now uses the owner-supplied portrait (origin/licence unverified); The Ritual and the Our Story portrait still await approved photography.
 - [x] Record rejection of AI portraits and requirements for genuine professional photography; preserve website and do not publish.
 - [x] Identify genuine photography sourcing leads and document updated requirements; no specific photo is acquired or approved, and website images remain unchanged.
 
