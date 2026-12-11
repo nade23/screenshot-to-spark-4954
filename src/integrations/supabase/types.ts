@@ -23,6 +23,7 @@ export type Database = {
           product_slug: string
           question: string
         }
+        ComputedFields: never
         Insert: {
           answered?: boolean
           created_at?: string
@@ -47,6 +48,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
