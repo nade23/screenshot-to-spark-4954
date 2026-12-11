@@ -32,3 +32,4 @@
 - [x] Confirm all 28 original WebP files and save permanent local copies with unchanged filenames.
 - [x] Replace the visible catalog and update shared shopping imagery and galleries.
 - [x] Verify all eight galleries (28 images) on phone and desktop, thumbnail/keyboard selection, native mobile scrolling, search links, categories (4 face / 3 body / 1 supplement), homepage cards, disabled purchasing, and original file hashes; no missing files or runtime errors. Nothing published.
+- [x] Publish the owner's three own-store customer reviews verbatim in the rotating homepage section (first name + city, no portraits because the supplied links are stock photos); desktop/phone rotation, dots, pause/play, reduced motion, no overflow and no images verified; 14 tests pass; nothing published.
