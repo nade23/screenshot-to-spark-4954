@@ -37,21 +37,20 @@ function Index() {
       {/* HERO */}
       <section className="relative" aria-label="PURETÉ skincare">
         <HeroMedia />
-        <div className="absolute inset-0 px-6 pb-5 pt-6 text-center md:inset-y-0 md:right-auto md:flex md:w-[46%] md:items-center md:px-0 md:pb-0 md:pl-[6vw] md:pt-0 md:text-left">
-          <div className="flex h-full flex-col justify-between fade-up md:block md:h-auto">
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 text-center text-primary-foreground md:pb-16">
+          <div className="mx-auto flex max-w-2xl flex-col items-center fade-up">
             <div>
-            <p className="eyebrow text-primary md:text-gold">Maison de soin</p>
-            <h1 className="mt-3 text-[2.25rem] leading-[1] md:mt-5 md:text-[5.2rem]">
-              Beauty, in its <br />
-              <em className="italic">purest</em> form.
+            <p className="eyebrow text-gold">Maison de soin</p>
+            <h1 className="mt-3 text-[2.25rem] leading-[1] text-primary-foreground md:mt-4 md:text-[4.5rem]">
+              Beauty, in its <em className="italic">purest</em> form.
             </h1>
-            <p className="mx-auto mt-3 max-w-[19rem] text-[0.875rem] leading-snug text-foreground/75 md:mx-0 md:mt-6 md:max-w-sm md:text-base md:leading-relaxed">
+            <p className="mx-auto mt-3 max-w-[19rem] text-[0.875rem] leading-snug text-primary-foreground/85 md:mt-5 md:max-w-md md:text-base md:leading-relaxed">
               Thoughtfully refined skincare for hydrated, radiant-looking skin.
             </p>
             </div>
-            <div className="flex flex-col items-center gap-2 md:mt-9 md:items-start md:gap-3 xl:flex-row">
+            <div className="mt-6 flex flex-col items-center gap-2 sm:flex-row sm:justify-center md:gap-3">
               <Button asChild variant="luxury" size="luxury"><Link to="/shop">Shop the Collection</Link></Button>
-              <Button asChild variant="luxuryOutline" size="luxury" className="bg-background/90 md:bg-transparent"><Link to="/story">Our Philosophy</Link></Button>
+              <Button asChild variant="luxuryOutline" size="luxury" className="border-primary-foreground/70 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary"><Link to="/story">Our Philosophy</Link></Button>
             </div>
           </div>
         </div>
