@@ -57,7 +57,7 @@ function Index() {
         </div>
       </section>
 
-      {/* FEATURED — floating Coming Soon cards over the hero's lower edge */}
+      {/* FEATURED — floating product cards over the hero's lower edge */}
       <section aria-label="Featured products" className="relative z-10 -mt-6 md:-mt-12">
         <ul className="mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
           {featuredProducts.map((p) => (
@@ -66,7 +66,6 @@ function Index() {
                 <span aria-hidden="true"><ProductImage product={p} compact /></span>
                 <span className="min-w-0">
                   <span className="block font-serif text-lg leading-snug">{p.name}</span>
-                  <span className="mt-1 block eyebrow text-[0.6rem] text-gold">Coming soon</span>
                   <span className="mt-1 block text-xs underline underline-offset-4">Discover</span>
                 </span>
               </Link>
@@ -93,15 +92,15 @@ function Index() {
         <div className="mx-auto max-w-[1440px] px-6 text-center md:px-12">
           <p className="eyebrow text-gold">The Collection</p>
           <h2 className="mt-5 text-[2.4rem] leading-tight md:text-6xl">Curated essentials</h2>
-          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">Explore all eight PURETÉ products. Coming Soon.</p>
+          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">Explore all eight PURETÉ products.</p>
           <nav aria-label="Product categories" className="mt-8 flex items-center justify-center gap-8 eyebrow">
             <Link to="/shop" className="link-lux border-b border-gold pb-2 text-primary">Shop All</Link>
           </nav>
         </div>
         <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">
-          {products.map((p, i) => (
+          {products.map((p) => (
             <div key={p.slug} className="min-w-0">
-              <ProductCard product={p} index={i} />
+              <ProductCard product={p} />
             </div>
           ))}
         </div>
@@ -117,7 +116,7 @@ function Index() {
         <div className="absolute inset-0 flex items-end justify-center pb-14 md:items-center md:pb-0">
           <div className="mx-6 max-w-lg bg-background/90 px-8 py-10 text-center backdrop-blur-sm md:px-14 md:py-14">
             <p className="eyebrow text-gold">The Collection</p>
-            <p className="mt-4 font-serif text-[1.9rem] leading-tight md:text-[2.6rem]">Coming Soon</p>
+            <p className="mt-4 font-serif text-[1.9rem] leading-tight md:text-[2.6rem]">Eight essentials</p>
           </div>
         </div>
       </section>

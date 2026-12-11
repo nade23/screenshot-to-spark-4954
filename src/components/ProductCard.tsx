@@ -2,21 +2,18 @@ import { Link } from "@tanstack/react-router";
 import type { Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 
-export function ProductCard({ product, index }: { product: Product; index?: number }) {
+export function ProductCard({ product }: { product: Product }) {
   return (
     <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
       <div className="relative overflow-hidden bg-muted">
         <ProductImage product={product} />
-        {index !== undefined && (
-          <span className="absolute left-4 top-4 eyebrow text-[0.6rem] text-muted-foreground">N° 0{index + 1}</span>
-        )}
         <span className="absolute inset-x-4 bottom-4 hidden translate-y-2 bg-background/95 py-3 text-center eyebrow opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100 md:block">
           Discover
         </span>
       </div>
       <div className="mt-5 text-center">
         <h2 className="font-serif text-[1.35rem] leading-tight md:text-2xl">{product.name}</h2>
-        {product.comingSoon ? <p className="mt-2 eyebrow text-[0.6rem] text-gold">Coming soon</p> : product.price && <p className="mt-2 text-sm">{product.price}</p>}
+        {product.price && <p className="mt-2 text-sm">{product.price}</p>}
       </div>
     </Link>
   );
@@ -36,7 +33,7 @@ export function Collection({ title, eyebrow, intro, items }: { title: string; ey
           <span>Curated by PURETÉ</span>
         </div>
         <div className="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-20 lg:grid-cols-4">
-          {items.map((p, i) => <ProductCard key={p.slug} product={p} index={i} />)}
+          {items.map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
       </section>
     </>

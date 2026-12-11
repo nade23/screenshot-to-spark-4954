@@ -8,9 +8,9 @@ export const Route = createFileRoute("/faq")({
     meta: [
       { property: "og:url", content: pageURL("/faq") },
       { title: "FAQ — PURETÉ" },
-      { name: "description", content: "Answers about the PURETÉ Coming Soon collection and prelaunch status." },
+      { name: "description", content: "Answers about the PURETÉ collection and prelaunch status." },
       { property: "og:title", content: "FAQ — PURETÉ" },
-      { property: "og:description", content: "Answers about the PURETÉ Coming Soon collection and prelaunch status." },
+      { property: "og:description", content: "Answers about the PURETÉ collection and prelaunch status." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/faq")({
 });
 
 const sections = [
-  { t: "When will products be available?", d: "All 8 PURETÉ products are Coming Soon and cannot be purchased. Approved product details and real inventory are required before sales open. A launch-notification signup is not available." },
+  { t: "When will products be available?", d: "PURETÉ products cannot be purchased yet. Approved product details and real inventory are required before sales open. A launch-notification signup is not available." },
   { t: "Are all sales final?", d: "When sales open, purchases will be final sale, subject to applicable legal rights. Our Return & Refund Policy includes the owner’s 48-hour issue-reporting window. Checkout is not currently available." },
   { t: "Where do you ship?", d: "OWNER TO CONFIRM — shipping regions and rates are being finalized. See the Shipping Policy page for the latest information." },
   { t: "How long does delivery take?", d: "OWNER TO CONFIRM — processing and delivery timeframes are being finalized." },

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { property: "og:url", content: pageURL("/terms") },
       { title: "Terms of Service — PURETÉ" },
-      { name: "description", content: "Draft terms for using the PURETÉ website. All products are Coming Soon and purchasing is disabled." },
+      { name: "description", content: "Draft terms for using the PURETÉ website. Purchasing is disabled." },
       { property: "og:title", content: "Terms of Service — PURETÉ" },
-      { property: "og:description", content: "Draft terms for using the PURETÉ website. All products are Coming Soon and purchasing is disabled." },
+      { property: "og:description", content: "Draft terms for using the PURETÉ website. Purchasing is disabled." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/terms")({
 
 const sections = [
   { t: "Using the website", d: "This site presents the planned PURETÉ collection and accepts product enquiries. Please use it lawfully, provide only information you are entitled to share, and do not interfere with site operation, attempt unauthorized access or misuse enquiry features." },
-  { t: "Coming Soon & availability", d: "All eight products are Coming Soon. Purchasing and checkout are disabled; browsing a product page does not place an order, reserve stock or create a purchase agreement. Product names identify the planned collection, not a promise of launch date or availability." },
+  { t: "Availability", d: "Purchasing and checkout are disabled; browsing a product page does not place an order, reserve stock or create a purchase agreement. Product names identify the planned collection, not a promise of launch date or availability." },
   { t: "Product information", d: "Approved product descriptions, ingredients, directions, sizes and prices will be shared when confirmed. Do not rely on incomplete product pages as instructions or efficacy guarantees. Product information may be corrected or updated before launch; no fictional packshot represents an approved product." },
   { t: "Future purchase terms", d: "Shipping, cancellation, return and refund terms will be published before orders open. This pre-launch draft does not establish final sales terms or enable a transaction. Policy details to be confirmed before launch." },
   { t: "Intellectual property", d: "The PURETÉ name and website materials may be protected by intellectual property law. Viewing the site does not grant permission to reproduce its branding, text or images for commercial use. Contact us about permissions. Ownership and licence details will be confirmed before launch; this draft does not claim exclusive ownership of every third-party asset." },

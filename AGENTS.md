@@ -20,5 +20,5 @@
 - ProductHighlights is an editorial carousel sourced from the shared catalog, never a testimonial; visible pause and dot selection stop rotation, and reduced motion prevents automatic playback.
 
 - Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
-- Every bag addition must pass the shared canPurchase guard; Coming Soon or incomplete products cannot enter the bag.
+- Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.

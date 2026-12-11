@@ -48,7 +48,6 @@ export function ProductHighlights() {
               {product.size}
               {product.ingredients && <><br />{product.ingredients}</>}
             </p>
-            <p className="mt-3 eyebrow text-gold">Coming Soon</p>
             <Link to="/shop/$slug" params={{ slug: product.slug }} className="mt-5 inline-block text-sm underline underline-offset-4">Explore this product</Link>
           </div>
         </div>

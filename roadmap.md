@@ -27,6 +27,7 @@
 - [ ] Apply approved individual imagery across homepage, Our Story, collections, and secondary product images — waiting for standalone approved files and verifiable commercial rights/model-release coverage; preserve the existing website and do not publish.
 
 ## Approved product collection update
+- [x] Remove visible Coming Soon text and product numbers 01–08; desktop/phone checks cover catalog, all eight product pages, shopping panels and six policy/support pages. Purchasing stays disabled; 15 tests pass; nothing published.
 - [x] Add the uploaded rotating layout as factual product highlights; phone/desktop rotation, pause, dots, keyboard, reduced motion, image loading and product navigation verified. All 15 tests pass; no borrowed testimonials or publishing.
 - [x] Confirm all 28 original WebP files and save permanent local copies with unchanged filenames.
 - [x] Replace the visible catalog and update shared shopping imagery and galleries.

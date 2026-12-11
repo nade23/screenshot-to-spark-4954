@@ -19,7 +19,7 @@ export const Route = createFileRoute("/shipping")({
 });
 
 const sections = [
-  { t: "Current availability", d: "No PURETÉ products are currently available to purchase. All eight products are Coming Soon, and checkout and payments are disabled. There are no current orders to process or ship through this website." },
+  { t: "Current availability", d: "No PURETÉ products are currently available to purchase. Checkout and payments are disabled. There are no current orders to process or ship through this website." },
   { t: "Methods, costs & destinations", d: "Shipping methods, costs and supported destinations will be posted before launch. No carrier, shipping rate, free-shipping offer or delivery region is confirmed by this draft. Policy details to be confirmed before launch." },
   { t: "Processing & delivery estimates", d: "Order processing information and delivery estimates will be published before purchasing becomes available. This page does not promise a dispatch date or delivery timeline." },
   { t: "Tracking & delivery issues", d: "Order tracking and shipping notifications are not currently available. The final policy will explain any tracking options and how delivery issues are handled before orders open. No lost-parcel, replacement or refund outcome is promised by this draft." },

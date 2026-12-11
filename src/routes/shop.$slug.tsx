@@ -19,7 +19,7 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
-    const desc = p ? `${p.name}. ${p.size ?? ""}. Coming Soon; not available to purchase.` : "This product could not be found.";
+    const desc = p ? `${p.name}. ${p.size ?? ""}. Not available to purchase yet.` : "This product could not be found.";
     return {
       links: p ? [{ rel: "canonical", href: pageURL(`/shop/${p.slug}`) }] : [],
       scripts: p ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "The Collection", item: pageURL("/shop") }, { "@type": "ListItem", position: 2, name: p.name, item: pageURL(`/shop/${p.slug}`) }] }) }] : [],
@@ -87,7 +87,7 @@ function ProductPage() {
             <span>{product.category === "face" ? "Face" : product.category === "body" ? "Body" : "Supplement"}</span>
           </nav>
           <h1 className="mt-6 break-words text-[2.6rem] leading-[1.1] md:text-[3.8rem]">{product.name}</h1>
-          <p className="mt-4 font-serif text-xl italic text-muted-foreground">{product.tagline}</p>
+          {product.tagline && <p className="mt-4 font-serif text-xl italic text-muted-foreground">{product.tagline}</p>}
 
           {(product.price || product.size) && (
             <div className="mt-8 flex items-baseline gap-4">
@@ -99,16 +99,16 @@ function ProductPage() {
           <div className="mt-10 hidden gap-3 md:flex">
             {canPurchase(product) && <Qty qty={qty} setQty={setQty} />}
             <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="flex-1 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
-              {product.comingSoon ? "Coming soon" : added ? "Added to your bag" : "Add to bag"}
+              {product.comingSoon ? "Not available yet" : added ? "Added to your bag" : "Add to bag"}
             </Button>
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${product.available ? "bg-primary" : "bg-muted-foreground"}`} />
-            {product.available ? "In stock" : product.comingSoon ? "Coming soon" : "Currently unavailable"}
+            {product.available ? "In stock" : "Not available to purchase yet"}
           </p>
 
           <div className="mt-12 border-t border-border">
-            <Detail label="Product details" value={product.description ?? "Coming Soon. Not currently available to purchase."} open />
+            <Detail label="Product details" value={product.description ?? "Not currently available to purchase."} open />
             {product.ingredients && <Detail label="Packaging highlights" value={`${product.ingredients}. Full ingredient list to be confirmed before launch.`} />}
           </div>
 
@@ -136,7 +136,7 @@ function ProductPage() {
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
         <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
-          {product.comingSoon ? "Coming soon" : added ? "Added" : "Add to bag"}
+          {product.comingSoon ? "Not available" : added ? "Added" : "Add to bag"}
         </Button>
       </div>
     </>

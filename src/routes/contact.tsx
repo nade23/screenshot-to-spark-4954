@@ -20,7 +20,7 @@ export const Route = createFileRoute("/contact")({
 
 const sections = [
   { t: "Questions are welcome", d: "We welcome questions about the planned collection, the website and our draft policies. Please email us without including payment details or sensitive health information." },
-  { t: "Preparing for launch", d: "All eight PURETÉ products are Coming Soon. Orders, checkout and payments are not available, and product launch dates have not been announced. Approved product information and final purchase policies will be shared before sales open." },
+  { t: "Preparing for launch", d: "PURETÉ products are not available to purchase yet. Orders, checkout and payments are not available, and product launch dates have not been announced. Approved product information and final purchase policies will be shared before sales open." },
   { t: "Product enquiries", d: "You can also ask the PURETÉ Concierge a question on a product page. The Concierge uses available product information and cannot confirm details that are still pending. Email us if you would prefer to contact the brand directly." },
 ];
 

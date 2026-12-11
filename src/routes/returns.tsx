@@ -19,7 +19,7 @@ export const Route = createFileRoute("/returns")({
 });
 
 const sections = [
-  { t: "Purchases are not open", d: "All eight PURETÉ products are Coming Soon. Purchasing, checkout and payments are disabled, so orders cannot currently be placed through this website." },
+  { t: "Purchases are not open", d: "Purchasing, checkout and payments are disabled, so orders cannot currently be placed through this website." },
   { t: "Final policy before orders open", d: "The final return, cancellation and refund policy will be published before orders open. Policy details to be confirmed before launch. This draft does not establish return eligibility, a final-sale rule, an exchange offer or a cancellation entitlement for future purchases." },
   { t: "Windows, process & refund timing", d: "No specific return window, issue-reporting deadline, refund method or refund timeline is promised here. Any applicable requirements and the process for contacting PURETÉ about an order will be described in the approved policy before sales begin." },
   { t: "Questions & applicable rights", d: "Please contact us if you have questions about these draft terms. Nothing in this draft is intended to limit rights or remedies that cannot lawfully be limited. The approved policy will reflect the law applicable to the business and its customers." },

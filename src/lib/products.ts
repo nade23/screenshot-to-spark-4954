@@ -24,7 +24,7 @@ export const products: Product[] = [
     slug: "exfoliating-peeling-oil",
     name: "Extra Exfoliating Peeling Oil",
     category: "body",
-    tagline: "Coming Soon",
+    tagline: "",
     image: "/products/purete-extra-exfoliating-peeling-oil-01-bottle.webp",
     images: [
       {
@@ -129,7 +129,7 @@ export const products: Product[] = [
     slug: "strong-dark-knuckle-serum",
     name: "Strong Dark Knuckle Serum",
     category: "body",
-    tagline: "Coming Soon",
+    tagline: "",
     image: "/products/purete-strong-dark-knuckle-serum-01-bottle.webp",
     images: [
       {
@@ -172,7 +172,7 @@ export const products: Product[] = [
     slug: "blue-nila-face-scrub",
     name: "Blue Nila Face Scrub",
     category: "face",
-    tagline: "Coming Soon",
+    tagline: "",
     image: "/products/purete-blue-nila-face-scrub-01-jar.webp",
     images: [
       {
@@ -203,7 +203,7 @@ export const products: Product[] = [
     slug: "radiant-day-cream",
     name: "Radiant Day Cream",
     category: "face",
-    tagline: "Coming Soon",
+    tagline: "",
     image: "/products/purete-radiant-day-cream-01-jar.webp",
     images: [
       {
@@ -234,7 +234,7 @@ export const products: Product[] = [
     slug: "night-renewal-cream",
     name: "Night Renewal Cream",
     category: "face",
-    tagline: "Coming Soon",
+    tagline: "",
     image: "/products/purete-night-renewal-cream-01-jar.webp",
     images: [
       {
