@@ -6,6 +6,7 @@ import { products } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
+import { ProductComingSoon } from "@/components/ProductComingSoon";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -37,7 +38,7 @@ function Index() {
       {/* HERO */}
       <section className="relative" aria-label="PURETÉ skincare">
         <HeroMedia />
-        <div className="absolute inset-x-0 bottom-0 px-6 pb-10 text-center text-primary-foreground md:pb-16">
+        <div className="absolute inset-x-0 bottom-0 px-6 pb-14 text-center text-primary-foreground md:pb-24">
           <div className="mx-auto flex max-w-2xl flex-col items-center fade-up">
             <div>
             <p className="eyebrow text-gold">Maison de soin</p>
@@ -56,8 +57,26 @@ function Index() {
         </div>
       </section>
 
+      {/* FEATURED — floating Coming Soon cards over the hero's lower edge */}
+      <section aria-label="Featured products" className="relative z-10 -mt-6 md:-mt-12">
+        <ul className="mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
+          {products.slice(0, 3).map((p) => (
+            <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
+                <span aria-hidden="true"><ProductComingSoon compact /></span>
+                <span className="min-w-0">
+                  <span className="block font-serif text-lg leading-snug">{p.name}</span>
+                  <span className="mt-1 block eyebrow text-[0.6rem] text-gold">Coming soon</span>
+                  <span className="mt-1 block text-xs underline underline-offset-4">Discover</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* PILLARS */}
-      <section className="border-y border-border bg-paper">
+      <section className="mt-10 border-y border-border bg-paper md:mt-16">
         <div className="mx-auto grid max-w-[1440px] divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
           {pillars.map((p) => (
             <div key={p.n} className="px-8 py-12 text-center md:px-12 md:py-16">
