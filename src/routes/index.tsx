@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
 import { ProductImage } from "@/components/ProductImage";
+import { ProductHighlights } from "@/components/ProductHighlights";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -108,6 +109,8 @@ function Index() {
           <Button asChild variant="luxuryOutline" size="luxury"><Link to="/shop">View the full collection</Link></Button>
         </div>
       </section>
+
+      <ProductHighlights />
 
       {/* PRELAUNCH — no unapproved formula imagery */}
       <section className="relative h-[70vh] min-h-[440px] bg-paper">

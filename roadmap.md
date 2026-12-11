@@ -27,6 +27,7 @@
 - [ ] Apply approved individual imagery across homepage, Our Story, collections, and secondary product images — waiting for standalone approved files and verifiable commercial rights/model-release coverage; preserve the existing website and do not publish.
 
 ## Approved product collection update
+- [x] Add the uploaded rotating layout as factual product highlights; phone/desktop rotation, pause, dots, keyboard, reduced motion, image loading and product navigation verified. All 15 tests pass; no borrowed testimonials or publishing.
 - [x] Confirm all 28 original WebP files and save permanent local copies with unchanged filenames.
 - [x] Replace the visible catalog and update shared shopping imagery and galleries.
 - [x] Verify all eight galleries (28 images) on phone and desktop, thumbnail/keyboard selection, native mobile scrolling, search links, categories (4 face / 3 body / 1 supplement), homepage cards, disabled purchasing, and original file hashes; no missing files or runtime errors. Nothing published.
