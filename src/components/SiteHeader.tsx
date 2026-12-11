@@ -22,7 +22,7 @@ export function SiteHeader() {
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 md:hidden" aria-label="Open menu"><Menu strokeWidth={1} /></Button></SheetTrigger>
             <SheetContent side="left" className="flex w-full flex-col sm:max-w-none">
-              <SheetTitle className="pr-12 font-serif text-[1.55rem] font-normal tracking-[0.32em] text-gold">PURETÉ</SheetTitle>
+              <SheetTitle className="pr-12 font-serif text-[1.55rem] font-normal tracking-[0.32em] wordmark-gold">PURETÉ</SheetTitle>
               <SheetDescription className="sr-only">Main navigation</SheetDescription>
               <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center px-2">
                 {nav.map((n, i) => <SheetClose asChild key={n.to}><Link to={n.to} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4 border-b border-border py-6 font-serif text-[2.4rem] leading-tight">{n.label}<span className="eyebrow text-primary">0{i + 1}</span></Link></SheetClose>)}
@@ -34,7 +34,7 @@ export function SiteHeader() {
             {nav.map((n) => <Link key={n.to} to={n.to} className="eyebrow link-lux inline-flex min-h-11 items-center" activeProps={{ className: "text-primary" }}>{n.label}</Link>)}
           </nav>
         </div>
-        <Link to="/" className="font-serif text-[1.55rem] leading-none tracking-[0.32em] text-gold md:text-[1.9rem]" aria-label="PURETÉ home">PURETÉ</Link>
+        <Link to="/" className="font-serif text-[1.55rem] leading-none tracking-[0.32em] wordmark-gold md:text-[1.9rem]" aria-label="PURETÉ home">PURETÉ</Link>
         <div className="flex min-w-0 items-center justify-end gap-0 md:gap-2"><ShoppingPanels /></div>
       </div>
     </header>
@@ -69,7 +69,7 @@ export function SiteFooter() {
             <Link to="/disclaimer" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Product Disclaimer</Link>
           </div>
         </div>
-        <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] text-gold md:text-[15vw]">PURETÉ</p>
+        <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] wordmark-gold md:text-[15vw]">PURETÉ</p>
         <div className="mt-8 flex justify-between border-t border-primary-foreground/15 pt-6 eyebrow text-[0.6rem] opacity-60">
           <span>© PURETÉ</span>
           <span>Maison de soin</span>

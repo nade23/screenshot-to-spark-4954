@@ -1,49 +1,317 @@
-import serum from "@/assets/serum.jpg";
-import cream from "@/assets/cream.jpg";
-import bodyWash from "@/assets/cleanser.jpg";
-import body from "@/assets/body.jpg";
-import peelingOil from "@/assets/peeling-oil.jpg";
-import toner from "@/assets/toner.jpg";
-import mist from "@/assets/mist.jpg";
-import nightCream from "@/assets/night-cream.jpg";
+export type ProductImage = { src: string; alt: string; width: number; height: number };
 
 export type Product = {
   slug: string;
   name: string;
-  category: "face" | "body";
+  category: "face" | "body" | "supplement";
   tagline: string;
   image: string;
-  // Real values to be supplied by the brand — never invented.
+  images: ProductImage[];
   size: string | null;
   price: string | null;
   description: string | null;
   ingredients: string | null;
   directions: string | null;
-  /** Purchasable only once real price and details are confirmed. */
   available: boolean;
   comingSoon: boolean;
 };
 
-const pending = { size: null, price: null, description: null, ingredients: null, directions: null, available: false, comingSoon: true };
-
-// The complete planned PURETÉ catalog (8 products). All are "coming soon"
-// until the brand supplies prices, sizes, formulas and directions.
+// Owner-approved packaging facts only; photography does not enable purchasing.
+const pending = { price: null, directions: null, available: false, comingSoon: true };
 export const products: Product[] = [
-  { slug: "exfoliating-peeling-oil", name: "Exfoliating Peeling Oil", category: "face", tagline: "Face care", image: peelingOil, ...pending },
-  { slug: "dark-spot-correcting-hand-body-serum", name: "Dark Spot Correcting Hand & Body Serum", category: "body", tagline: "Hand & body care", image: serum, ...pending },
-  { slug: "even-tone-complex-cream", name: "Even Tone Complex Cream", category: "face", tagline: "Face care", image: cream, ...pending },
-  { slug: "brightening-body-wash", name: "Brightening Body Wash", category: "body", tagline: "Body care", image: bodyWash, ...pending },
-  { slug: "radiance-body-lotion", name: "Radiance Body Lotion", category: "body", tagline: "Body care", image: body, ...pending },
-  { slug: "balancing-facial-toner", name: "Balancing Facial Toner", category: "face", tagline: "Face care", image: toner, ...pending },
-  { slug: "hydrating-radiance-facial-mist", name: "Hydrating Radiance Facial Mist", category: "face", tagline: "Face care", image: mist, ...pending },
-  { slug: "renewal-night-cream", name: "Renewal Night Cream", category: "face", tagline: "Face care", image: nightCream, ...pending },
+  {
+    ...pending,
+    slug: "exfoliating-peeling-oil",
+    name: "Extra Exfoliating Peeling Oil",
+    category: "body",
+    tagline: "Coming Soon",
+    image: "/products/purete-extra-exfoliating-peeling-oil-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-extra-exfoliating-peeling-oil-01-bottle.webp",
+        alt: "Extra Exfoliating Peeling Oil bottle with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-extra-exfoliating-peeling-oil-02-lifestyle.webp",
+        alt: "Woman holding Extra Exfoliating Peeling Oil in warm sunlight",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-extra-exfoliating-peeling-oil-03-texture.webp",
+        alt: "Extra Exfoliating Peeling Oil texture and packaging",
+        width: 1122,
+        height: 1402,
+      },
+    ],
+    size: "8 fl oz / 236 mL",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "night-repair-facial-oil",
+    name: "Night Repair Facial Oil",
+    category: "face",
+    tagline: "Blue tansy + retinol",
+    image: "/products/purete-night-repair-facial-oil-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-night-repair-facial-oil-01-bottle.webp",
+        alt: "Night Repair Facial Oil bottle with PURET\u00c9 label",
+        width: 1012,
+        height: 1554,
+      },
+      {
+        src: "/products/purete-night-repair-facial-oil-02-application.webp",
+        alt: "Woman applying Night Repair Facial Oil to her cheek",
+        width: 1024,
+        height: 1536,
+      },
+      {
+        src: "/products/purete-night-repair-facial-oil-03-bedside.webp",
+        alt: "Night Repair Facial Oil bottle on a bedside table",
+        width: 1012,
+        height: 1555,
+      },
+      {
+        src: "/products/purete-night-repair-facial-oil-04-vanity.webp",
+        alt: "Night Repair Facial Oil bottle on a vanity",
+        width: 1012,
+        height: 1555,
+      },
+      {
+        src: "/products/purete-night-repair-facial-oil-05-sunlight.webp",
+        alt: "Night Repair Facial Oil bottle in sunlight",
+        width: 1199,
+        height: 1312,
+      },
+    ],
+    size: "4 fl oz",
+    description: null,
+    ingredients: "Blue tansy + retinol",
+  },
+  {
+    ...pending,
+    slug: "baobab-body-oil",
+    name: "Baobab Body Oil",
+    category: "body",
+    tagline: "Vitamin E + hyaluronic acid",
+    image: "/products/purete-baobab-body-oil-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-baobab-body-oil-01-bottle.webp",
+        alt: "Baobab Body Oil bottle with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-baobab-body-oil-02-application.webp",
+        alt: "Woman applying Baobab Body Oil to her arm",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-baobab-body-oil-03-bedside.webp",
+        alt: "Baobab Body Oil bottle on a bedside table",
+        width: 1012,
+        height: 1554,
+      },
+    ],
+    size: "4 fl oz",
+    description: null,
+    ingredients: "Vitamin E + hyaluronic acid",
+  },
+  {
+    ...pending,
+    slug: "strong-dark-knuckle-serum",
+    name: "Strong Dark Knuckle Serum",
+    category: "body",
+    tagline: "Coming Soon",
+    image: "/products/purete-strong-dark-knuckle-serum-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-01-bottle.webp",
+        alt: "Strong Dark Knuckle Serum bottle with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-02-application.webp",
+        alt: "Woman applying Strong Dark Knuckle Serum to the back of her hand",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-03-texture.webp",
+        alt: "Strong Dark Knuckle Serum texture and packaging",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-04-sunlight.webp",
+        alt: "Strong Dark Knuckle Serum bottle in sunlight",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-05-bedside.webp",
+        alt: "Strong Dark Knuckle Serum bottle on a bedside table",
+        width: 1012,
+        height: 1554,
+      },
+    ],
+    size: "4 fl oz",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "blue-nila-face-scrub",
+    name: "Blue Nila Face Scrub",
+    category: "face",
+    tagline: "Coming Soon",
+    image: "/products/purete-blue-nila-face-scrub-01-jar.webp",
+    images: [
+      {
+        src: "/products/purete-blue-nila-face-scrub-01-jar.webp",
+        alt: "Blue Nila Face Scrub jar with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-blue-nila-face-scrub-02-application.webp",
+        alt: "Woman applying Blue Nila Face Scrub to her cheek",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-blue-nila-face-scrub-03-texture.webp",
+        alt: "Blue Nila Face Scrub texture and packaging",
+        width: 1122,
+        height: 1402,
+      },
+    ],
+    size: "250 g",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "radiant-day-cream",
+    name: "Radiant Day Cream",
+    category: "face",
+    tagline: "Coming Soon",
+    image: "/products/purete-radiant-day-cream-01-jar.webp",
+    images: [
+      {
+        src: "/products/purete-radiant-day-cream-01-jar.webp",
+        alt: "Radiant Day Cream jar with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-radiant-day-cream-02-application.webp",
+        alt: "Woman applying Radiant Day Cream to her cheek",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-radiant-day-cream-03-texture.webp",
+        alt: "Radiant Day Cream texture and packaging",
+        width: 1122,
+        height: 1402,
+      },
+    ],
+    size: "50 g",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "night-renewal-cream",
+    name: "Night Renewal Cream",
+    category: "face",
+    tagline: "Coming Soon",
+    image: "/products/purete-night-renewal-cream-01-jar.webp",
+    images: [
+      {
+        src: "/products/purete-night-renewal-cream-01-jar.webp",
+        alt: "Night Renewal Cream jar with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-night-renewal-cream-02-application.webp",
+        alt: "Woman applying Night Renewal Cream to her cheek",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-night-renewal-cream-03-texture.webp",
+        alt: "Night Renewal Cream texture and packaging",
+        width: 1122,
+        height: 1402,
+      },
+    ],
+    size: "50 g",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "glutathione-gummies",
+    name: "Glutathione Gummies",
+    category: "supplement",
+    tagline: "Dietary supplement",
+    image: "/products/purete-glutathione-gummies-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-glutathione-gummies-01-bottle.webp",
+        alt: "Glutathione Gummies bottle with PURET\u00c9 label",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-glutathione-gummies-02-lifestyle.webp",
+        alt: "Woman holding a gummy beside the Glutathione Gummies bottle",
+        width: 1122,
+        height: 1402,
+      },
+      {
+        src: "/products/purete-glutathione-gummies-03-open-bottle.webp",
+        alt: "Glutathione Gummies open bottle with gummies",
+        width: 1122,
+        height: 1402,
+      },
+    ],
+    size: "60 gummies",
+    description: "Dietary supplement",
+    ingredients: null,
+  },
 ];
 
+export const featuredProducts = [products[0], products[1], products[3]].filter((p): p is Product =>
+  Boolean(p),
+);
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const canPurchase = (product: Product | undefined): product is Product =>
-  Boolean(product && !product.comingSoon && product.available && product.price && product.size && product.description && product.ingredients && product.directions);
+  Boolean(
+    product &&
+    !product.comingSoon &&
+    product.available &&
+    product.price &&
+    product.size &&
+    product.description &&
+    product.ingredients &&
+    product.directions,
+  );
 export const searchProducts = (query: string) => {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return products.filter((product) => terms.every((term) => product.name.toLocaleLowerCase().includes(term)));
+  return products.filter((product) =>
+    terms.every((term) => product.name.toLocaleLowerCase().includes(term)),
+  );
 };
 export const PENDING = "Details forthcoming";

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { Product } from "@/lib/products";
-import { ProductComingSoon } from "@/components/ProductComingSoon";
+import { ProductImage } from "@/components/ProductImage";
 
 export function ProductCard({ product, index }: { product: Product; index?: number }) {
   return (
     <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
       <div className="relative overflow-hidden bg-muted">
-        <ProductComingSoon />
+        <ProductImage product={product} />
         {index !== undefined && (
           <span className="absolute left-4 top-4 eyebrow text-[0.6rem] text-muted-foreground">N° 0{index + 1}</span>
         )}

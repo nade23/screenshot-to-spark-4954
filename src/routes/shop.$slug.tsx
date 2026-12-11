@@ -7,7 +7,7 @@ import { getProduct, products, canPurchase } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
-import { ProductComingSoon } from "@/components/ProductComingSoon";
+import { ProductGallery } from "@/components/ProductGallery";
 
 export const Route = createFileRoute("/shop/$slug")({
   staticData: { sitemap: true },
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
-    const desc = p ? `${p.name}. ${p.tagline}. Coming Soon; not available to purchase.` : "This product could not be found.";
+    const desc = p ? `${p.name}. ${p.size ?? ""}. Coming Soon; not available to purchase.` : "This product could not be found.";
     return {
       links: p ? [{ rel: "canonical", href: pageURL(`/shop/${p.slug}`) }] : [],
       scripts: p ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "The Collection", item: pageURL("/shop") }, { "@type": "ListItem", position: 2, name: p.name, item: pageURL(`/shop/${p.slug}`) }] }) }] : [],
@@ -65,7 +65,7 @@ function ProductPage() {
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   if (!product) return null;
-  const others = products.filter((p) => p.slug !== slug).filter((p) => p.category === product.category).slice(0, 3);
+  const others = [...products.filter((p) => p.slug !== slug && p.category === product.category), ...products.filter((p) => p.slug !== slug && p.category !== product.category)].slice(0, 3);
 
   function addToBag() {
     if (!canPurchase(product)) return;
@@ -77,17 +77,14 @@ function ProductPage() {
   return (
     <>
       <section className="mx-auto grid max-w-[1440px] md:grid-cols-[1.25fr_1fr] md:gap-16 md:px-12 md:pt-10">
-        {/* Real product photography awaits approval. */}
-        <div>
-          <ProductComingSoon />
-        </div>
+        <ProductGallery key={product.slug} product={product} />
 
         {/* Info */}
         <div className="px-6 pb-16 pt-6 md:sticky md:top-28 md:self-start md:px-0 md:pt-16">
           <nav className="eyebrow text-[0.6rem] text-muted-foreground">
             <Link to="/shop" className="link-lux">Collection</Link>
             <span className="mx-2">/</span>
-            <span>{product.category === "face" ? "Face" : "Body"}</span>
+            <span>{product.category === "face" ? "Face" : product.category === "body" ? "Body" : "Supplement"}</span>
           </nav>
           <h1 className="mt-6 break-words text-[2.6rem] leading-[1.1] md:text-[3.8rem]">{product.name}</h1>
           <p className="mt-4 font-serif text-xl italic text-muted-foreground">{product.tagline}</p>
@@ -111,9 +108,8 @@ function ProductPage() {
           </p>
 
           <div className="mt-12 border-t border-border">
-            <Detail label="Description" value={product.description} open />
-            <Detail label="Ingredients" value={product.ingredients} />
-            <Detail label="How to use" value={product.directions} />
+            <Detail label="Product details" value={product.description ?? "Coming Soon. Not currently available to purchase."} open />
+            {product.ingredients && <Detail label="Packaging highlights" value={`${product.ingredients}. Full ingredient list to be confirmed before launch.`} />}
           </div>
 
           <ProductHelper key={product.slug} slug={product.slug} name={product.name} />

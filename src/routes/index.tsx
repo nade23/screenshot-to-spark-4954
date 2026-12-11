@@ -1,12 +1,11 @@
 import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
-import radiantTrio from "@/assets/radiant-trio.png.asset.json";
-import { products } from "@/lib/products";
+import { products, featuredProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
-import { ProductComingSoon } from "@/components/ProductComingSoon";
+import { ProductImage } from "@/components/ProductImage";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -60,10 +59,10 @@ function Index() {
       {/* FEATURED — floating Coming Soon cards over the hero's lower edge */}
       <section aria-label="Featured products" className="relative z-10 -mt-6 md:-mt-12">
         <ul className="mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
-          {products.slice(0, 3).map((p) => (
+          {featuredProducts.map((p) => (
             <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
               <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
-                <span aria-hidden="true"><ProductComingSoon compact /></span>
+                <span aria-hidden="true"><ProductImage product={p} compact /></span>
                 <span className="min-w-0">
                   <span className="block font-serif text-lg leading-snug">{p.name}</span>
                   <span className="mt-1 block eyebrow text-[0.6rem] text-gold">Coming soon</span>
@@ -93,7 +92,7 @@ function Index() {
         <div className="mx-auto max-w-[1440px] px-6 text-center md:px-12">
           <p className="eyebrow text-gold">The Collection</p>
           <h2 className="mt-5 text-[2.4rem] leading-tight md:text-6xl">Curated essentials</h2>
-          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">The complete PURETÉ collection for face and body.</p>
+          <p className="mx-auto mt-5 max-w-sm text-[0.95rem] text-muted-foreground">Explore all eight PURETÉ products. Coming Soon.</p>
           <nav aria-label="Product categories" className="mt-8 flex items-center justify-center gap-8 eyebrow">
             <Link to="/shop" className="link-lux border-b border-gold pb-2 text-primary">Shop All</Link>
           </nav>
@@ -154,10 +153,10 @@ function Index() {
           <div className="relative">
             <div aria-hidden="true" className="pointer-events-none absolute -inset-3 border border-gold/40 md:-inset-4" />
             <img
-              src={radiantTrio.url}
-              alt="Three women with diverse skin tones featured in the PURETÉ inclusive skincare campaign."
-              width={1536}
-              height={1024}
+              src="/products/purete-baobab-body-oil-02-application.webp"
+              alt="Woman applying PURETÉ Baobab Body Oil to her arm."
+              width={1122}
+              height={1402}
               loading="lazy"
               decoding="async"
               className="relative h-auto w-full object-contain shadow-xl"

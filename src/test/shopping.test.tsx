@@ -23,7 +23,7 @@ describe("Prelaunch shopping", () => {
     expect(canPurchase({ ...product, available: true, price: "test", size: "test", description: "test", ingredients: "test", directions: "test", comingSoon: true })).toBe(false);
   });
   it("searches existing names without inventing results", () => {
-    expect(searchProducts("BODY serum").map((p) => p.slug)).toEqual(["dark-spot-correcting-hand-body-serum"]);
+    expect(searchProducts("knuckle serum").map((p) => p.slug)).toEqual(["strong-dark-knuckle-serum"]);
     expect(searchProducts("not-a-product")).toEqual([]);
     expect(searchProducts("  ")).toHaveLength(8);
   });

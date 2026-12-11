@@ -183,3 +183,19 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* Dark metallic yellow-gold on ivory; luminous gold on the forest footer. */
+@utility wordmark-gold {
+  color: #89620A;
+  font-weight: 500;
+  background-image: linear-gradient(110deg, #785400 0%, #A57812 38%, #85600A 62%, #9B6D06 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bg-primary .wordmark-gold {
+  color: #F0C95B;
+  background-image: linear-gradient(110deg, #D2AA3F 0%, #FFE18A 38%, #E8BD4D 62%, #F9D66E 100%);
+}
+@media (forced-colors: active) {
+  .wordmark-gold { background: none; color: CanvasText; -webkit-text-fill-color: currentColor; }
+}
