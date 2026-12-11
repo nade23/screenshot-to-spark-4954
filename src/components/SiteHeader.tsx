@@ -69,7 +69,7 @@ export function SiteFooter() {
             <Link to="/disclaimer" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Product Disclaimer</Link>
           </div>
         </div>
-        <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] opacity-[0.08] md:text-[15vw]">PURETÉ</p>
+        <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] text-gold md:text-[15vw]">PURETÉ</p>
         <div className="mt-8 flex justify-between border-t border-primary-foreground/15 pt-6 eyebrow text-[0.6rem] opacity-60">
           <span>© PURETÉ</span>
           <span>Maison de soin</span>
