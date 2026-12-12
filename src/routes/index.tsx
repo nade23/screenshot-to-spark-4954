@@ -85,11 +85,9 @@ function Index() {
             <Link to="/shop" className="link-lux border-b border-gold pb-2 text-primary">Shop All</Link>
           </nav>
         </div>
-        <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">
+        <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">
           {products.map((p) => (
-            <div key={p.slug} className="min-w-0">
-              <ProductCard product={p} />
-            </div>
+            <ProductCard key={p.slug} product={p} />
           ))}
         </div>
         <div className="mt-14 text-center">
