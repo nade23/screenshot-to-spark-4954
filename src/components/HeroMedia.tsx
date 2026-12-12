@@ -11,7 +11,7 @@ export function HeroMedia() {
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
       />
-      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-primary/80 via-primary/10 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-primary/95 via-primary/45 to-transparent md:from-primary/80 md:via-primary/10" />
     </div>
   );
 }

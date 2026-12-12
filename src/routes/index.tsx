@@ -46,7 +46,7 @@ function Index() {
         <div className="absolute inset-x-0 bottom-0 px-6 pb-14 text-center text-primary-foreground md:pb-24">
           <div className="mx-auto flex max-w-2xl flex-col items-center fade-up">
             <div>
-            <p className="eyebrow text-gold">Maison de soin</p>
+            <p className="eyebrow text-primary-foreground md:text-gold [text-shadow:0_1px_6px_rgb(0_0_0/0.55)]">Maison de soin</p>
             <h1 className="mt-3 text-[2.25rem] leading-[1] text-primary-foreground md:mt-4 md:text-[4.5rem]">
               Beauty, in its <em className="italic">purest</em> form.
             </h1>
@@ -56,7 +56,7 @@ function Index() {
             </div>
             <div className="mt-6 flex flex-col items-center gap-2 sm:flex-row sm:justify-center md:gap-3">
               <Button asChild variant="luxury" size="luxury"><Link to="/shop">Shop the Collection</Link></Button>
-              <Button asChild variant="luxuryOutline" size="luxury" className="border-primary-foreground/70 bg-transparent text-primary-foreground hover:bg-primary-foreground hover:text-primary"><Link to="/story">Our Philosophy</Link></Button>
+              <Button asChild variant="luxuryOutline" size="luxury" className="border-primary-foreground bg-primary/40 text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground hover:text-primary"><Link to="/story">Our Philosophy</Link></Button>
             </div>
           </div>
         </div>
