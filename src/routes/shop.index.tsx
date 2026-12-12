@@ -5,7 +5,7 @@ import { Collection } from "@/components/ProductCard";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: (search: Record<string, unknown>): { kit?: string } =>
-    typeof search.kit === "string" ? { kit: search.kit } : {},
+    typeof search["kit"] === "string" ? { kit: search["kit"] } : {},
   staticData: { sitemap: true },
   head: () => ({
     links: [{ rel: "canonical", href: pageURL("/shop") }],
