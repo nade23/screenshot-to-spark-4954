@@ -24,3 +24,4 @@
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.
 
 - The homepage featured product cards are overlaid as rounded cards along the bottom of the framed collection film after the full-collection link, sized large enough to read at a glance (owner asked for bigger card imagery), with the supplied facial-scrub photo directly beneath the film; keep HeroMedia and the shared catalog unchanged. CollectionFilm plays muted and looped only while visible, has a visible pause button, and stays still for reduced-motion visitors.
+- ShoppablePhoto adds three keyboard-accessible dots to the existing uncropped facial-scrub photo; each opens a collision-aware popover for a shared featured product with its approved cover and product link, so discovery stays consistent without implying application advice.

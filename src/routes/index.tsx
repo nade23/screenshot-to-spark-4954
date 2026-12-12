@@ -7,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
 import { ProductImage } from "@/components/ProductImage";
 import { CollectionFilm } from "@/components/CollectionFilm";
+import { ShoppablePhoto } from "@/components/ShoppablePhoto";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import collectionFilm from "@/assets/home/collection-film.mp4.asset.json";
-import facialScrubPortrait from "@/assets/home/facial-scrub-portrait.webp.asset.json";
 import collectionPoster from "@/assets/home/collection-film-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -115,15 +115,7 @@ function Index() {
         </ul>
         </CollectionFilm>
         </div>
-        <img
-          src={facialScrubPortrait.url}
-          alt="Smiling woman with a foaming facial scrub on her face."
-          width={1780}
-          height={738}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[1780/738] w-full object-cover"
-        />
+        <ShoppablePhoto />
       </section>
 
       <CustomerReviews />
