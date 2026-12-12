@@ -10,10 +10,10 @@ describe("PURETÉ catalog", () => {
       "Night Renewal Cream",
     ]);
   });
-  it("uses all 28 local originals, with matching sunlit covers and the rest in filename order", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 0]);
+  it("uses all 31 local originals, with matching sunlit covers and the rest in filename order", () => {
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
-    expect(new Set(photos).size).toBe(28);
+    expect(new Set(photos).size).toBe(31);
     const covers: Record<string, string> = {
       "night-repair-facial-oil": "-04-vanity.webp",
       "strong-dark-knuckle-serum": "-04-sunlight.webp",
@@ -65,10 +65,14 @@ describe("PURETÉ catalog", () => {
     expect(new Set(products.map((p) => p.slug)).size).toBe(9);
   });
 
-  it("keeps the new body wash photo-free without inventing product details", () => {
+  it("shows the three body wash photos and preserves pending product details", () => {
     const product = getProduct("papaya-glutathione-brightening-foam-body-wash");
-    expect(product?.images).toEqual([]);
-    expect(product?.image).toBe("");
+    expect(product?.images.map((photo) => photo.src)).toEqual([
+      "/products/purete-papaya-glutathione-brightening-foam-body-wash-01-bottle.webp",
+      "/products/purete-papaya-glutathione-brightening-foam-body-wash-02-application.webp",
+      "/products/purete-papaya-glutathione-brightening-foam-body-wash-03-papaya.webp",
+    ]);
+    expect(product?.image).toBe(product?.images[0]?.src);
     expect(product?.size).toBeNull();
     expect(product?.price).toBeNull();
     expect(product?.ingredients).toBeNull();
