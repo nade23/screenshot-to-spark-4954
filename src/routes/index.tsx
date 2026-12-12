@@ -100,7 +100,7 @@ function Index() {
       <section aria-label="Featured products" className="relative isolate bg-background">
         <div className="mx-auto max-w-[1440px] px-3 py-3 md:px-12 md:py-8">
         <CollectionFilm src={collectionFilm.url} poster={collectionPoster.url}>
-        <ul className="absolute inset-x-0 bottom-1 flex snap-x gap-2 overflow-x-auto px-3 md:bottom-3 md:justify-center md:gap-4">
+        <ul className="absolute inset-x-0 -bottom-2 flex snap-x gap-2 overflow-x-auto px-3 md:-bottom-3 md:justify-center md:gap-4">
           {featuredProducts.map((p) => (
             <li key={p.slug} className="w-44 shrink-0 snap-start md:w-56 lg:w-80">
               <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2.5 rounded-md bg-background/95 p-2.5 shadow-lg md:grid-cols-[4rem_minmax(0,1fr)] lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-3 lg:p-3">

@@ -46,8 +46,9 @@ export function CollectionFilm({ src, poster, children }: { src: string; poster:
   };
 
   return (
-    <div className="relative overflow-hidden rounded-lg">
-      <video
+    <div className="relative">
+      <div className="overflow-hidden rounded-lg">
+        <video
         ref={ref}
         aria-label="PURETÉ skincare film"
         muted
@@ -70,6 +71,7 @@ export function CollectionFilm({ src, poster, children }: { src: string; poster:
       >
         {playing ? "Pause video" : "Play video"}
       </button>
+      </div>
       {children}
     </div>
   );
