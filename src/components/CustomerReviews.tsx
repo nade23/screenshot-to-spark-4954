@@ -9,7 +9,7 @@ const reviews = [
   {
     name: "Marie T.",
     location: "Houston",
-    quote: "Lustra Face Cream is a glow-up in a jar. My skin tone evened out and feels baby-soft!",
+    quote: "Purete Face Cream is a glow-up in a jar. My skin tone evened out and feels baby-soft!",
   },
   {
     name: "Sasha B.",
@@ -58,11 +58,7 @@ export function CustomerReviews() {
         <p className="eyebrow text-gold">Reviews</p>
         <h2 className="mt-4 text-3xl md:text-5xl">What our customers say</h2>
         <div aria-live={playing ? "off" : "polite"} aria-atomic="true" className="mt-8">
-          <figure
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} of ${reviews.length}`}
-          >
+          <figure role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${reviews.length}`}>
             <span
               aria-hidden="true"
               className="mx-auto flex size-20 items-center justify-center rounded-full border border-gold/40 bg-background font-serif text-3xl text-primary"
@@ -104,9 +100,7 @@ export function CustomerReviews() {
         >
           {playing ? "Pause reviews" : "Play reviews"}
         </button>
-        <p className="mt-3 text-xs text-muted-foreground">
-          Individual customer experiences. Results may vary.
-        </p>
+        <p className="mt-3 text-xs text-muted-foreground">Individual customer experiences. Results may vary.</p>
       </div>
     </section>
   );
