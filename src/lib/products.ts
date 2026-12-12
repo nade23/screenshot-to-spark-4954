@@ -56,8 +56,14 @@ export const products: Product[] = [
     name: "Night Repair Facial Oil",
     category: "face",
     tagline: "Blue tansy + retinol",
-    image: "/products/purete-night-repair-facial-oil-01-bottle.webp",
+    image: "/products/purete-night-repair-facial-oil-04-vanity.webp",
     images: [
+      {
+        src: "/products/purete-night-repair-facial-oil-04-vanity.webp",
+        alt: "Night Repair Facial Oil bottle on a vanity",
+        width: 1012,
+        height: 1555,
+      },
       {
         src: "/products/purete-night-repair-facial-oil-01-bottle.webp",
         alt: "Night Repair Facial Oil bottle with PURET\u00c9 label",
@@ -73,12 +79,6 @@ export const products: Product[] = [
       {
         src: "/products/purete-night-repair-facial-oil-03-bedside.webp",
         alt: "Night Repair Facial Oil bottle on a bedside table",
-        width: 1012,
-        height: 1555,
-      },
-      {
-        src: "/products/purete-night-repair-facial-oil-04-vanity.webp",
-        alt: "Night Repair Facial Oil bottle on a vanity",
         width: 1012,
         height: 1555,
       },
@@ -130,8 +130,14 @@ export const products: Product[] = [
     name: "Strong Dark Knuckle Serum",
     category: "body",
     tagline: "",
-    image: "/products/purete-strong-dark-knuckle-serum-01-bottle.webp",
+    image: "/products/purete-strong-dark-knuckle-serum-04-sunlight.webp",
     images: [
+      {
+        src: "/products/purete-strong-dark-knuckle-serum-04-sunlight.webp",
+        alt: "Strong Dark Knuckle Serum bottle in sunlight",
+        width: 1122,
+        height: 1402,
+      },
       {
         src: "/products/purete-strong-dark-knuckle-serum-01-bottle.webp",
         alt: "Strong Dark Knuckle Serum bottle with PURET\u00c9 label",
@@ -147,12 +153,6 @@ export const products: Product[] = [
       {
         src: "/products/purete-strong-dark-knuckle-serum-03-texture.webp",
         alt: "Strong Dark Knuckle Serum texture and packaging",
-        width: 1122,
-        height: 1402,
-      },
-      {
-        src: "/products/purete-strong-dark-knuckle-serum-04-sunlight.webp",
-        alt: "Strong Dark Knuckle Serum bottle in sunlight",
         width: 1122,
         height: 1402,
       },

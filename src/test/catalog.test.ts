@@ -10,16 +10,21 @@ describe("PURETÉ catalog", () => {
       "Night Renewal Cream",
     ]);
   });
-  it("uses all 28 local originals in filename order with 01 covers", () => {
+  it("uses all 28 local originals, with matching sunlit covers and the rest in filename order", () => {
     expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 0]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
     expect(new Set(photos).size).toBe(28);
+    const covers: Record<string, string> = {
+      "night-repair-facial-oil": "-04-vanity.webp",
+      "strong-dark-knuckle-serum": "-04-sunlight.webp",
+    };
     for (const product of products.filter((p) => p.images.length > 0)) {
       expect(product.image).toBe(product.images[0]?.src);
-      expect(product.image).toMatch(/-01-(bottle|jar)\.webp$/);
-      expect(product.images.map((image) => image.src)).toEqual(
-        product.images.map((image) => image.src).sort(),
-      );
+      const cover = covers[product.slug];
+      if (cover) expect(product.image.endsWith(cover)).toBe(true);
+      else expect(product.image).toMatch(/-01-(bottle|jar)\.webp$/);
+      const rest = product.images.slice(1).map((image) => image.src);
+      expect(rest).toEqual([...rest].sort());
     }
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {

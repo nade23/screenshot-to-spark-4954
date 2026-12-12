@@ -19,7 +19,7 @@ export function ProductImage({
       height={cover.height}
       loading="lazy"
       decoding="async"
-      className="aspect-[4/5] w-full bg-background object-contain"
+      className="aspect-[4/5] w-full bg-background object-cover"
     />
   );
 }
