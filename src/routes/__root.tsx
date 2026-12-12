@@ -9,11 +9,14 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { chunkReloadScript, isChunkLoadError, reloadOnceForChunkError } from "@/lib/chunk-reload";
 import { BagProvider } from "@/lib/bag";
+import { initGtag } from "@/lib/analytics";
+import { getAnalyticsMeasurementId } from "@/lib/analytics.functions";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
 
 function NotFoundComponent() {
@@ -122,12 +125,33 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+// Tracking must never block or break the page: a missing secret or a failed
+// lookup simply leaves analytics off.
+function Analytics() {
+  const getMeasurementId = useServerFn(getAnalyticsMeasurementId);
+
+  useEffect(() => {
+    let cancelled = false;
+    getMeasurementId()
+      .then((id) => {
+        if (!cancelled) initGtag(id);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [getMeasurementId]);
+
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       <BagProvider>
+        <Analytics />
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-background focus:px-4 focus:py-3">Skip to content</a>
         <SiteHeader />
         <main id="main-content" tabIndex={-1}>

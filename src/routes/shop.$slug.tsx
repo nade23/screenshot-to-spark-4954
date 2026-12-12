@@ -1,6 +1,6 @@
 import { pageURL } from "@/lib/seo";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
 import { getProduct, products, canPurchase } from "@/lib/products";
@@ -8,6 +8,7 @@ import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
+import { track } from "@/lib/analytics";
 
 export const Route = createFileRoute("/shop/$slug")({
   staticData: { sitemap: true },
@@ -64,6 +65,16 @@ function ProductPage() {
   const { add } = useBag();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (!product) return;
+    track("view_item", {
+      item_name: product.name,
+      item_id: product.slug,
+      item_category: product.category,
+    });
+  }, [product]);
+
   if (!product) return null;
   const others = [...products.filter((p) => p.slug !== slug && p.category === product.category), ...products.filter((p) => p.slug !== slug && p.category !== product.category)].slice(0, 3);
 

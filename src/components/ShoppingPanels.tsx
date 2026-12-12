@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,11 +6,22 @@ import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetC
 import { searchProducts } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductImage } from "@/components/ProductImage";
+import { track } from "@/lib/analytics";
 
 export function ShoppingPanels() {
   const [query, setQuery] = useState("");
   const { count } = useBag();
   const results = searchProducts(query);
+
+  // One search event per pause in typing, so a single query is not recorded
+  // once per keystroke.
+  useEffect(() => {
+    const term = query.trim();
+    if (!term) return;
+    const timer = setTimeout(() => track("search", { search_term: term }), 900);
+    return () => clearTimeout(timer);
+  }, [query]);
+
   return <>
     <Sheet>
       <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label="Search products" className="min-h-11 min-w-11"><Search strokeWidth={1.1} /></Button></SheetTrigger>

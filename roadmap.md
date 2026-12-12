@@ -41,3 +41,7 @@
 - [x] Add the new four-video reference layout with product cards underneath; desktop, phone, playback, pause, reduced motion and product links verified, 17 tests passed; nothing published. Product pairings await the owner's optional selection.
 - [x] Add three product dots to the existing wide facial-scrub photo like the supplied reference; all three product popups, approved covers, links, keyboard opening, Escape/focus restoration and phone/desktop fit verified. Film cards and opening photo unchanged; nothing published.
 - [x] Use the three new review uploads in supplied order and group the featured cards over the fifth upload with the fourth photo below it after “View the full collection”; phone/desktop ordering, photo loading, product links, real video playback and no overflow verified; 17 tests pass, nothing published.
+
+## Analytics
+- [x] Connect the owner's Google Analytics measurement ID (project secret): page views plus product-view, search and concierge-question events; browser check verified the config call, one search event per query and no console errors; 23 tests pass; nothing published.
+- [ ] Name Google Analytics in the privacy policy's analytics wording — the draft currently says no particular analytics service is claimed; waiting for the owner's approval of the policy text.

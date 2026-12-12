@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { askProductHelper, submitShopperQuestion } from "@/lib/helper.functions";
+import { track } from "@/lib/analytics";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -56,7 +57,11 @@ export function ProductHelper({ slug, name }: { slug: string; name: string }) {
     e.preventDefault();
     if (!handoff) return;
     const res = await submit({ data: { slug, question: handoff, email } });
-    if (res.ok) { setSent(true); setHandoff(null); }
+    if (res.ok) {
+      setSent(true);
+      setHandoff(null);
+      track("contact", { location: "product_concierge", item_id: slug });
+    }
   }
 
   return (
