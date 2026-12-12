@@ -1,13 +1,9 @@
 import { useEffect, useState } from "react";
-import reviewIllustration01 from "@/assets/reviews/review-photo-01.jpg.asset.json";
-import reviewIllustration02 from "@/assets/reviews/review-photo-02.jpg.asset.json";
-import reviewIllustration03 from "@/assets/reviews/review-photo-03.webp.asset.json";
 
 /**
  * Real customer reviews supplied by the store owner, quoted verbatim.
- * The three photographs she sent are stock-library model portraits, so they
- * appear only as a labelled illustrative band: no stock face is ever shown as
- * the portrait of a named customer.
+ * The photographs she sent are stock-library model portraits, so they are not
+ * shown at all: no stock face appears beside a named customer's quote.
  */
 const reviews = [
   {
@@ -24,28 +20,6 @@ const reviews = [
     name: "Alina M.",
     location: "Atlanta",
     quote: "Within a week, I saw results. Smooth, clear, even-toned — I’m impressed!",
-  },
-];
-
-/** Stock-library portraits, used only as labelled illustrative photography. */
-const illustrations = [
-  {
-    src: reviewIllustration01.url,
-    alt: "Woman with dark curly hair gathered up, smiling upward outdoors among green foliage.",
-    width: 723,
-    height: 482,
-  },
-  {
-    src: reviewIllustration02.url,
-    alt: "Woman with curly hair and a patterned headband smiling outdoors in warm sunlight.",
-    width: 725,
-    height: 481,
-  },
-  {
-    src: reviewIllustration03.url,
-    alt: "Woman with shoulder-length brown hair looking over her shoulder against a soft outdoor background.",
-    width: 375,
-    height: 370,
   },
 ];
 
@@ -127,24 +101,6 @@ export function CustomerReviews() {
           {playing ? "Pause reviews" : "Play reviews"}
         </button>
         <p className="mt-3 text-xs text-muted-foreground">Individual customer experiences. Results may vary.</p>
-        <div aria-label="Illustrative photography" className="mt-10">
-          <ul className="flex justify-center gap-3">
-            {illustrations.map((item) => (
-              <li key={item.src}>
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-20 rounded-full border border-gold/40 object-cover object-center md:size-24"
-                />
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-xs text-muted-foreground">Illustrative photography</p>
-        </div>
       </div>
     </section>
   );

@@ -87,11 +87,9 @@ describe("Customer review rotation", () => {
     expect(screen.getByRole("button", { name: "Play reviews" })).toBeInTheDocument();
   });
 
-  it("shows no portrait beside a named review and labels the photo band as illustrative", () => {
+  it("shows no photograph at all in the reviews section", () => {
     const { container } = mount();
-    expect(container.querySelector("figure img")).toBeNull();
-    const band = screen.getByLabelText("Illustrative photography");
-    expect(band).toBeInTheDocument();
-    expect(band.querySelectorAll("img")).toHaveLength(3);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.queryByLabelText("Illustrative photography")).toBeNull();
   });
 });

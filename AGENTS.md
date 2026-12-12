@@ -17,7 +17,7 @@
 - ProductGallery uses a native scroll-snap track and aria-pressed thumbnail buttons synchronized on scroll, so keyboard selection and mobile swipe use the same uncropped photographs.
 - Stale code-chunk failures ("Importing a module script failed") are recovered by a one-time reload per URL (src/lib/chunk-reload.ts, wired in __root head + error boundary); keep the sessionStorage guard so it can never loop.
 - Homepage campaign changes target only their requested placement: HeroMedia retains the trio photo and The Ritual uses an active-catalog application photograph, so other campaign sections stay untouched.
-- CustomerReviews rotates the owner's own customer quotes (same customers as her Lustra store), with her Code-Editor wording kept as she wrote it; visible pause and dot selection stop rotation, reduced motion prevents automatic playback, and the supplied stock-library portraits render only as a labelled illustrative band, never as a named customer's portrait.
+- CustomerReviews rotates the owner's own customer quotes (same customers as her Lustra store), with her Code-Editor wording kept as she wrote it; visible pause and dot selection stop rotation, reduced motion prevents automatic playback, and no photograph renders in the reviews section at all — the supplied stock-library portraits were removed at her request and must not return.
 
 - Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
 - Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
