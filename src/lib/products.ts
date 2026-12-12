@@ -324,9 +324,7 @@ export const products: Product[] = [
   },
 ];
 
-export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product =>
-  Boolean(p),
-);
+export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const canPurchase = (product: Product | undefined): product is Product =>
   Boolean(
@@ -341,8 +339,55 @@ export const canPurchase = (product: Product | undefined): product is Product =>
   );
 export const searchProducts = (query: string) => {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return products.filter((product) =>
-    terms.every((term) => product.name.toLocaleLowerCase().includes(term)),
-  );
+  return products.filter((product) => terms.every((term) => product.name.toLocaleLowerCase().includes(term)));
 };
 export const PENDING = "Details forthcoming";
+
+// Kit contents only. Items without a catalog page have no product link or price.
+const kitItem = (slug: string, fallback: string, note = "") => {
+  const product = getProduct(slug);
+  return { slug: product?.slug, name: (product?.name ?? fallback) + note };
+};
+const gummies = kitItem("glutathione-gummies", "Glutathione Gummies");
+const lotion = kitItem("body-lotion", "Body Lotion");
+const booster = kitItem("radiance-booster-serum", "Radiance Booster Serum");
+const sunscreen = kitItem("glow-sunscreen", "Glow Sunscreen");
+const toner = kitItem("face-toner", "Face Toner");
+const baobab = kitItem("baobab-body-oil", "Baobab Body Oil");
+const tansy = kitItem("night-repair-facial-oil", "Night Repair Facial Oil", " (Blue Tansy)");
+
+export const kits = [
+  {
+    slug: "glow-travel-vault",
+    title: "Glow Travel Vault Kit",
+    label: "Travel",
+    items: [gummies, lotion, booster, sunscreen],
+  },
+  {
+    slug: "lustra-8-step-brightening",
+    title: "Lustra 8-Step Brightening Kit",
+    label: "8-Step",
+    items: [
+      kitItem("exfoliating-peeling-oil", "Extra Exfoliating Peeling Oil"),
+      kitItem("strong-dark-knuckle-serum", "Strong Dark Knuckle Serum"),
+      gummies,
+      lotion,
+      kitItem("papaya-glutathione-brightening-foam-body-wash", "Papaya Glutathione Brightening Foam Body Wash"),
+      booster,
+      baobab,
+      tansy,
+    ],
+  },
+  {
+    slug: "purete-night-glow",
+    title: "PURETÉ Night Glow Kit",
+    label: "Night",
+    items: [toner, booster, kitItem("night-renewal-cream", "Night Renewal Cream"), tansy],
+  },
+  {
+    slug: "bright-start-am",
+    title: "Bright Start AM Kit",
+    label: "Morning",
+    items: [kitItem("radiant-day-cream", "Radiant Day Cream"), sunscreen, toner, baobab],
+  },
+];
