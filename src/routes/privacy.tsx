@@ -18,10 +18,10 @@ export const Route = createFileRoute("/privacy")({
   component: Privacy,
 });
 
-const sections = [
+export const privacySections = [
   { t: "Information you provide", d: "You may provide your email address, questions and other information when contacting PURETÉ. The product Concierge processes product questions using AI. If you choose to send an unanswered question to the owner, the question, product reference and email address are stored for private review. Please do not include payment details, sensitive health information or other unnecessary personal information. Purchasing is disabled, so checkout does not collect order, payment or shipping details." },
   { t: "Purposes", d: "Enquiry information is used to process product questions and allow owner review of questions you submit. Information supplied by email may be used to respond to that enquiry. This draft does not establish a marketing subscription or consent to marketing. Additional purposes, if introduced, will be described before launch." },
-  { t: "Browser information, cookies & analytics", d: "Web services may process technical information such as IP address, browser type and request data to deliver the site. Browser storage may support site operation and owner sign-in. If cookies or analytics are used, their purposes and available choices will be described in the approved policy. The complete storage, cookie and analytics inventory remains under review; this draft does not claim that advertising tracking or a particular analytics service is in use." },
+  { t: "Browser information, cookies & analytics", d: "Web services may process technical information such as IP address, browser type and request data to deliver the site. Browser storage may support site operation and owner sign-in. Google Analytics is used to record how visitors use the site, including pages viewed, product pages opened, searches made and questions sent to the owner. No advertising tracking or ad-remarketing services are installed. You can prevent this recording through your browser settings. The complete storage and cookie inventory remains under review." },
   { t: "Service providers", d: "The website and Concierge rely on services for hosting, AI question processing, account access and question storage. Information needed for those features may be processed by those services. Provider identities, contractual safeguards, processing locations and any other sharing practices require confirmation before launch. No payment or shipping service is being offered through checkout." },
   { t: "Retention", d: "Retention periods for enquiries, submitted questions and account-related information have not been finalized. Policy details to be confirmed before launch. Please contact us about a specific record rather than relying on a promised deletion schedule." },
   { t: "Security", d: "No internet transmission or storage system can be guaranteed completely secure. Avoid sending sensitive information through product questions or email. This draft does not promise a particular security certification or absolute protection; the final policy will describe confirmed safeguards." },
@@ -40,7 +40,7 @@ function Privacy() {
       </p>
       <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Pre-launch draft. Purchasing is disabled. Policy details to be confirmed before launch.</p>
       <ol className="mt-16 border-t border-border">
-        {sections.map((s, i) => (
+        {privacySections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
             <span className="font-serif italic text-gold">0{i + 1}</span>
             <div>
