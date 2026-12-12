@@ -13,9 +13,9 @@ import poster3 from "@/assets/ritual-films/ritual-3.jpg.asset.json";
 import poster4 from "@/assets/ritual-films/ritual-4.jpg.asset.json";
 
 const films = [
+  { src: film3.url, poster: poster3.url, slug: "exfoliating-peeling-oil" },
   { src: film1.url, poster: poster1.url, slug: "papaya-glutathione-brightening-foam-body-wash" },
   { src: film2.url, poster: poster2.url, slug: "blue-nila-face-scrub" },
-  { src: film3.url, poster: poster3.url, slug: "exfoliating-peeling-oil" },
   { src: film4.url, poster: poster4.url, slug: "baobab-body-oil" },
 ];
 
