@@ -23,4 +23,4 @@
 - Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.
 
-- The homepage featured product cards are grouped in a row directly under the uploaded collection film after the full-collection link, with the supplied facial-scrub photo directly beneath the film; keep HeroMedia and the shared catalog unchanged. CollectionFilm plays muted and looped only while visible, has a visible pause button, and stays still for reduced-motion visitors.
+- The homepage featured product cards are overlaid as small rounded cards along the bottom of the framed collection film after the full-collection link, with the supplied facial-scrub photo directly beneath the film; keep HeroMedia and the shared catalog unchanged. CollectionFilm plays muted and looped only while visible, has a visible pause button, and stays still for reduced-motion visitors.

@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Silent looping film that starts only when visible and never for reduced-motion visitors. */
-export function CollectionFilm({ src, poster }: { src: string; poster: string }) {
+export function CollectionFilm({ src, poster, children }: { src: string; poster: string; children?: ReactNode }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -33,7 +33,7 @@ export function CollectionFilm({ src, poster }: { src: string; poster: string })
   };
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden rounded-lg">
       <video
         ref={ref}
         aria-label="PURETÉ skincare film"
@@ -46,17 +46,18 @@ export function CollectionFilm({ src, poster }: { src: string; poster: string })
         height={1080}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="aspect-[4/5] w-full object-cover md:aspect-video"
+        className="aspect-[3/4] w-full object-cover sm:aspect-video"
       >
         <source src={src} type="video/mp4" />
       </video>
       <button
         type="button"
         onClick={toggle}
-        className="absolute bottom-4 right-4 min-h-11 bg-background/90 px-4 text-xs tracking-wide text-foreground underline underline-offset-4"
+        className="absolute right-3 top-3 min-h-11 rounded-md bg-background/90 px-4 text-xs tracking-wide text-foreground underline underline-offset-4"
       >
         {playing ? "Pause video" : "Play video"}
       </button>
+      {children}
     </div>
   );
 }

@@ -97,21 +97,24 @@ function Index() {
       </section>
 
       {/* FEATURED — grouped with the uploaded film after the collection */}
-      <section aria-label="Featured products" className="relative isolate bg-primary">
-        <CollectionFilm src={collectionFilm.url} poster={collectionPoster.url} />
-        <ul className="mx-auto grid max-w-[1440px] gap-3 px-5 py-6 sm:grid-cols-3 md:gap-5 md:px-12 md:py-10">
+      <section aria-label="Featured products" className="relative isolate bg-background">
+        <div className="mx-auto max-w-[1440px] px-3 py-3 md:px-12 md:py-8">
+        <CollectionFilm src={collectionFilm.url} poster={collectionPoster.url}>
+        <ul className="absolute inset-x-0 bottom-3 flex snap-x gap-2 overflow-x-auto px-3 md:bottom-6 md:justify-center md:gap-4">
           {featuredProducts.map((p) => (
-            <li key={p.slug} className="min-w-0">
-              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3">
+            <li key={p.slug} className="w-44 shrink-0 snap-start md:w-56">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-2 rounded-md bg-background/95 p-2 shadow-lg">
                 <span aria-hidden="true"><ProductImage product={p} compact /></span>
                 <span className="min-w-0">
-                  <span className="block font-serif text-lg leading-snug">{p.name}</span>
-                  <span className="mt-1 block text-xs underline underline-offset-4">Discover</span>
+                  <span className="block font-serif text-sm leading-tight">{p.name}</span>
+                  <span className="mt-0.5 block text-[0.7rem] underline underline-offset-4">Discover</span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
+        </CollectionFilm>
+        </div>
         <img
           src={facialScrubPortrait.url}
           alt="Smiling woman with a foaming facial scrub on her face."
