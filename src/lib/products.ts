@@ -14,6 +14,7 @@ export type Product = {
   directions: string | null;
   available: boolean;
   comingSoon: boolean;
+  allowBag?: boolean;
 };
 
 // Owner-approved packaging facts only; photography does not enable purchasing.
@@ -334,6 +335,8 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "face-toner",
+    price: "$35.99",
+    allowBag: true,
     name: "Glutathione Face Toner",
     category: "face",
     tagline: "",
@@ -365,6 +368,8 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "glow-sunscreen",
+    price: "$42.99",
+    allowBag: true,
     name: "Glow Sunscreen SPF 50",
     category: "face",
     tagline: "",
@@ -408,6 +413,9 @@ export const canPurchase = (product: Product | undefined): product is Product =>
     product.ingredients &&
     product.directions,
   );
+// Prelaunch cart access is distinct from checkout eligibility.
+export const canAddToBag = (product: Product | undefined): product is Product =>
+  Boolean((product?.allowBag && product.price && product.size) || canPurchase(product));
 export const searchProducts = (query: string) => {
   const terms = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
   return products.filter((product) => terms.every((term) => product.name.toLocaleLowerCase().includes(term)));
