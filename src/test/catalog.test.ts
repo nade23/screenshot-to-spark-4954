@@ -11,10 +11,10 @@ describe("PURETÉ catalog", () => {
     ]);
   });
   it("uses all 28 local originals in filename order with 01 covers", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3]);
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 0]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
     expect(new Set(photos).size).toBe(28);
-    for (const product of products) {
+    for (const product of products.filter((p) => p.images.length > 0)) {
       expect(product.image).toBe(product.images[0]?.src);
       expect(product.image).toMatch(/-01-(bottle|jar)\.webp$/);
       expect(product.images.map((image) => image.src)).toEqual(
@@ -24,7 +24,7 @@ describe("PURETÉ catalog", () => {
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {
     expect(products.filter((p) => p.category === "face")).toHaveLength(4);
-    expect(products.filter((p) => p.category === "body")).toHaveLength(3);
+    expect(products.filter((p) => p.category === "body")).toHaveLength(4);
     expect(products.filter((p) => p.category === "supplement").map((p) => p.name)).toEqual([
       "Glutathione Gummies",
     ]);
@@ -37,12 +37,13 @@ describe("PURETÉ catalog", () => {
       "50 g",
       "50 g",
       "60 gummies",
+      null,
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
     expect(getProduct("glutathione-gummies")?.description).toBe("Dietary supplement");
   });
-  it("contains all 8 planned products with unique slugs", () => {
+  it("contains the nine owner-requested products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [
         "Extra Exfoliating Peeling Oil",
@@ -53,11 +54,22 @@ describe("PURETÉ catalog", () => {
         "Radiant Day Cream",
         "Night Renewal Cream",
         "Glutathione Gummies",
+        "Papaya Glutathione Brightening Foam Body Wash",
       ].sort(),
     );
-    expect(new Set(products.map((p) => p.slug)).size).toBe(8);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(9);
   });
 
+  it("keeps the new body wash photo-free without inventing product details", () => {
+    const product = getProduct("papaya-glutathione-brightening-foam-body-wash");
+    expect(product?.images).toEqual([]);
+    expect(product?.image).toBe("");
+    expect(product?.size).toBeNull();
+    expect(product?.price).toBeNull();
+    expect(product?.ingredients).toBeNull();
+    expect(product?.description).toBeNull();
+    expect(product?.available).toBe(false);
+  });
   it("products without a price are coming soon and not purchasable", () => {
     for (const p of products.filter((x) => !x.price)) {
       expect(p.comingSoon).toBe(true);

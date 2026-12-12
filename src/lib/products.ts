@@ -291,6 +291,18 @@ export const products: Product[] = [
     description: "Dietary supplement",
     ingredients: null,
   },
+  {
+    ...pending,
+    slug: "papaya-glutathione-brightening-foam-body-wash",
+    name: "Papaya Glutathione Brightening Foam Body Wash",
+    category: "body",
+    tagline: "",
+    image: "",
+    images: [],
+    size: null,
+    description: null,
+    ingredients: null,
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product =>

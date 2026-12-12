@@ -4,8 +4,8 @@ import { BagProvider, useBag } from "@/lib/bag";
 import { products, canPurchase, searchProducts } from "@/lib/products";
 
 describe("Prelaunch shopping", () => {
-  it("keeps all eight products Coming Soon and unpurchasable", () => {
-    expect(products).toHaveLength(8);
+  it("keeps all nine products unavailable and unpurchasable", () => {
+    expect(products).toHaveLength(9);
     for (const product of products) {
       expect(product.comingSoon).toBe(true);
       expect(canPurchase(product)).toBe(false);
@@ -25,6 +25,6 @@ describe("Prelaunch shopping", () => {
   it("searches existing names without inventing results", () => {
     expect(searchProducts("knuckle serum").map((p) => p.slug)).toEqual(["strong-dark-knuckle-serum"]);
     expect(searchProducts("not-a-product")).toEqual([]);
-    expect(searchProducts("  ")).toHaveLength(8);
+    expect(searchProducts("  ")).toHaveLength(9);
   });
 });
