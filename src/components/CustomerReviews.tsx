@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import reviewIllustration01 from "@/assets/reviews/review-illustration-01.jpg.asset.json";
-import reviewIllustration02 from "@/assets/reviews/review-illustration-02.jpg.asset.json";
-import reviewIllustration03 from "@/assets/reviews/review-illustration-03.jpg.asset.json";
+import reviewIllustration01 from "@/assets/reviews/review-photo-01.jpg.asset.json";
+import reviewIllustration02 from "@/assets/reviews/review-photo-02.jpg.asset.json";
+import reviewIllustration03 from "@/assets/reviews/review-photo-03.webp.asset.json";
 
 /**
  * Real customer reviews supplied by the store owner, quoted verbatim.
@@ -31,21 +31,21 @@ const reviews = [
 const illustrations = [
   {
     src: reviewIllustration01.url,
+    alt: "Woman with dark curly hair gathered up, smiling upward outdoors among green foliage.",
+    width: 723,
+    height: 482,
+  },
+  {
+    src: reviewIllustration02.url,
     alt: "Woman with curly hair and a patterned headband smiling outdoors in warm sunlight.",
     width: 725,
     height: 481,
   },
   {
-    src: reviewIllustration02.url,
+    src: reviewIllustration03.url,
     alt: "Woman with shoulder-length brown hair looking over her shoulder against a soft outdoor background.",
     width: 375,
     height: 370,
-  },
-  {
-    src: reviewIllustration03.url,
-    alt: "Woman with dark curly hair gathered up, smiling upward outdoors among green foliage.",
-    width: 723,
-    height: 482,
   },
 ];
 

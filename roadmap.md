@@ -34,3 +34,6 @@
 - [x] Verify all eight galleries (28 images) on phone and desktop, thumbnail/keyboard selection, native mobile scrolling, search links, categories (4 face / 3 body / 1 supplement), homepage cards, disabled purchasing, and original file hashes; no missing files or runtime errors. Nothing published.
 - [x] Publish the owner's three own-store customer reviews verbatim in the rotating homepage section (first name + city, no portraits because the supplied links are stock photos); desktop/phone rotation, dots, pause/play, reduced motion, no overflow and no images verified; 14 tests pass; nothing published.
 - [x] Enter the owner's supplied review photographs as a labelled "Illustrative photography" band — the three files are stock-library model portraits, so none is shown as a named customer's portrait; desktop/phone check covers the three photos loading, the band label, no image inside the quoted review and no horizontal overflow; 17 tests pass; nothing published.
+
+## Current homepage media placement
+- [x] Use the three new review uploads in supplied order and group the featured cards over the fifth upload with the fourth photo below it after “View the full collection”; phone/desktop ordering, photo loading, product links, real video playback and no overflow verified; 17 tests pass, nothing published.

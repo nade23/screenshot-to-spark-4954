@@ -7,6 +7,9 @@ import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
 import { ProductImage } from "@/components/ProductImage";
 import { CustomerReviews } from "@/components/CustomerReviews";
+import collectionFilm from "@/assets/home/collection-film.mp4.asset.json";
+import facialScrubPortrait from "@/assets/home/facial-scrub-portrait.webp.asset.json";
+import collectionPoster from "@/assets/home/collection-film-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -57,23 +60,6 @@ function Index() {
         </div>
       </section>
 
-      {/* FEATURED — floating product cards over the hero's lower edge */}
-      <section aria-label="Featured products" className="relative z-10 -mt-6 md:-mt-12">
-        <ul className="mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
-          {featuredProducts.map((p) => (
-            <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
-              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
-                <span aria-hidden="true"><ProductImage product={p} compact /></span>
-                <span className="min-w-0">
-                  <span className="block font-serif text-lg leading-snug">{p.name}</span>
-                  <span className="mt-1 block text-xs underline underline-offset-4">Discover</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       {/* PILLARS */}
       <section className="mt-10 border-y border-border bg-paper md:mt-16">
         <div className="mx-auto grid max-w-[1440px] divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -107,6 +93,45 @@ function Index() {
         <div className="mt-14 text-center">
           <Button asChild variant="luxuryOutline" size="luxury"><Link to="/shop">View the full collection</Link></Button>
         </div>
+      </section>
+
+      {/* FEATURED — grouped with the uploaded film after the collection */}
+      <section aria-label="Featured products" className="relative isolate bg-primary pt-6 md:pt-8">
+        <video
+          aria-label="PURETÉ skincare film"
+          controls
+          playsInline
+          preload="none"
+          poster={collectionPoster.url}
+          width={1920}
+          height={1080}
+          className="aspect-[4/5] w-full object-cover md:aspect-video"
+        >
+          <source src={collectionFilm.url} type="video/mp4" />
+          Your browser does not support this video.
+        </video>
+        <img
+          src={facialScrubPortrait.url}
+          alt="Smiling woman with a foaming facial scrub on her face."
+          width={1780}
+          height={738}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover md:aspect-[1780/738]"
+        />
+        <ul className="absolute inset-x-0 top-6 z-10 mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
+          {featuredProducts.map((p) => (
+            <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
+                <span aria-hidden="true"><ProductImage product={p} compact /></span>
+                <span className="min-w-0">
+                  <span className="block font-serif text-lg leading-snug">{p.name}</span>
+                  <span className="mt-1 block text-xs underline underline-offset-4">Discover</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <CustomerReviews />

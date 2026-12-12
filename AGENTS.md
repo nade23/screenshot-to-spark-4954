@@ -22,3 +22,5 @@
 - Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
 - Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.
+
+- The homepage featured product cards are grouped over the uploaded collection film after the full-collection link, with the supplied facial-scrub photo directly beneath the film; keep HeroMedia and the shared catalog unchanged. Below-fold video uses native controls, a poster, and preload="none" to avoid automatic downloads.
