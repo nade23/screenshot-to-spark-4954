@@ -11,13 +11,26 @@ export function CollectionFilm({ src, poster, children }: { src: string; poster:
     if (!video) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) return;
+    let attempts = 0;
+    let retry: number | undefined;
+    const start = () => {
+      void video.play().catch(() => {
+        // A slow first fetch can reject the first attempt; try a few times so the
+        // film still begins on its own.
+        if (attempts++ < 3) retry = window.setTimeout(start, 400);
+        else setPlaying(false);
+      });
+    };
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry || stopped) return;
-      if (entry.isIntersecting) void video.play().catch(() => setPlaying(false));
+      if (entry.isIntersecting) start();
       else video.pause();
-    }, { threshold: 0.35 });
+    }, { threshold: 0.15 });
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (retry) window.clearTimeout(retry);
+    };
   }, [stopped]);
 
   const toggle = () => {
@@ -40,7 +53,7 @@ export function CollectionFilm({ src, poster, children }: { src: string; poster:
         muted
         loop
         playsInline
-        preload="none"
+        preload="metadata"
         poster={poster}
         width={1920}
         height={1080}
