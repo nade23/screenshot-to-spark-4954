@@ -1,3 +1,6 @@
+import { useServerFn } from "@tanstack/react-start";
+import { startTestCheckout } from "@/lib/checkout.functions";
+import { checkIsAdmin } from "@/lib/helper.functions";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag } from "lucide-react";
@@ -9,6 +12,20 @@ import { ProductImage } from "@/components/ProductImage";
 import { track } from "@/lib/analytics";
 
 export function ShoppingPanels() {
+  const checkAdmin = useServerFn(checkIsAdmin);
+  const startTest = useServerFn(startTestCheckout);
+  const [testMode, setTestMode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    const mode = new URLSearchParams(window.location.search).get("checkoutTest");
+    if (!mode) return;
+    let active = true;
+    checkAdmin().then(({ isAdmin }) => {
+      if (active && isAdmin) setTestMode(mode);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [checkAdmin]);
   const [query, setQuery] = useState("");
   const { items, count, remove } = useBag();
   const lines = Object.entries(items).flatMap(([slug, qty]) => {
@@ -47,7 +64,9 @@ export function ShoppingPanels() {
       <SheetTrigger asChild><Button variant="ghost" aria-label="Shopping bag" className="min-h-11 min-w-11 px-2"><ShoppingBag strokeWidth={1.1} /><span className="eyebrow hidden md:inline">Bag</span>{count > 0 && <span>({count})</span>}</Button></SheetTrigger>
       <SheetContent className="flex w-full flex-col sm:max-w-md">
         <SheetTitle className="pr-12 font-serif text-3xl font-normal">Your bag</SheetTitle>
-        <SheetDescription>Checkout is not available yet.</SheetDescription>
+        <SheetDescription>{testMode ? "Admin test only · No real charges, shipping fees or taxes." : "Checkout is not available yet."}</SheetDescription>
+        {testMode === "returned" && <p>Back from Stripe. Verify the test payment in your Stripe sandbox.</p>}
+        {testMode === "cancelled" && <p>Test checkout cancelled.</p>}
         {lines.length ? <div className="min-h-0 flex-1 overflow-y-auto">
           <ul className="divide-y divide-border">
             {lines.map(({ product, qty, total }) => <li key={product.slug} className="flex items-start gap-4 py-5">
@@ -61,6 +80,20 @@ export function ShoppingPanels() {
             </li>)}
           </ul>
           <p className="flex justify-between border-t border-border py-4 font-medium"><span>Subtotal</span><span>{money(lines.reduce((sum, line) => sum + line.total, 0))}</span></p>
+          {testMode && <Button className="w-full" variant="luxury" disabled={busy} onClick={async () => {
+            setBusy(true);
+            setError("");
+            try {
+              const result = await startTest({ data: lines.map(({ product, qty }) => ({ slug: product.slug, qty })) });
+              if ("url" in result && result.url) window.location.assign(result.url);
+              else setError(("error" in result && result.error) || "Test checkout unavailable.");
+            } catch {
+              setError("Check your admin sign-in and cart quantities, then retry.");
+            } finally {
+              setBusy(false);
+            }
+          }}>{busy ? "Opening Stripe…" : "Test Stripe Checkout"}</Button>}
+          {error && <p role="alert">{error}</p>}
         </div> : <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
           <ShoppingBag aria-hidden="true" className="mb-6 h-10 w-10 text-primary" strokeWidth={1} />
           <h2 className="text-3xl">Your bag is empty</h2>
