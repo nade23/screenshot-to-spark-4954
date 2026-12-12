@@ -1,10 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import type { Product } from "@/lib/products";
+import { canPurchase, type Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
+import { Button } from "@/components/ui/button";
+import { useBag } from "@/lib/bag";
 
 export function ProductCard({ product }: { product: Product }) {
+  const { add } = useBag();
   return (
-    <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
+    <article>
+      <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
       <div className="relative overflow-hidden bg-muted">
         <ProductImage product={product} />
         <span className="absolute inset-x-4 bottom-4 hidden translate-y-2 bg-background/95 py-3 text-center eyebrow opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100 md:block">
@@ -15,7 +19,20 @@ export function ProductCard({ product }: { product: Product }) {
         <h2 className="font-serif text-[1.35rem] leading-tight md:text-2xl">{product.name}</h2>
         {product.price && <p className="mt-2 text-sm">{product.price}</p>}
       </div>
-    </Link>
+      </Link>
+      {product.price && (
+        <Button
+          variant="luxury"
+          size="luxury"
+          className="mt-4 w-full px-2 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground"
+          disabled={!canPurchase(product)}
+          aria-label={`Add ${product.name} to cart`}
+          onClick={() => add(product.slug, 1)}
+        >
+          Add to cart
+        </Button>
+      )}
+    </article>
   );
 }
 
