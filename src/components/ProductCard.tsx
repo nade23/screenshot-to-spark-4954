@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { canPurchase, type Product } from "@/lib/products";
+import { canAddToBag, type Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { Button } from "@/components/ui/button";
 import { useBag } from "@/lib/bag";
@@ -25,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
           variant="luxury"
           size="luxury"
           className="mt-4 w-full px-2 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground"
-          disabled={!canPurchase(product)}
+          disabled={!canAddToBag(product)}
           aria-label={`Add ${product.name} to cart`}
           onClick={() => add(product.slug, 1)}
         >
