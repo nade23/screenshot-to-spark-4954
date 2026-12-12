@@ -74,15 +74,28 @@ describe("PURETÉ catalog", () => {
     ]);
     expect(product?.image).toBe(product?.images[0]?.src);
     expect(product?.size).toBeNull();
-    expect(product?.price).toBeNull();
+    expect(product?.price).toBe("$25.99");
     expect(product?.ingredients).toBeNull();
     expect(product?.description).toBeNull();
     expect(product?.available).toBe(false);
   });
-  it("products without a price are coming soon and not purchasable", () => {
-    for (const p of products.filter((x) => !x.price)) {
+  it("preserves prelaunch availability even with approved prices", () => {
+    for (const p of products) {
       expect(p.comingSoon).toBe(true);
       expect(p.available).toBe(false);
     }
+  });
+  it.each([
+    ["exfoliating-peeling-oil", "$78.99"],
+    ["night-repair-facial-oil", "$75.99"],
+    ["baobab-body-oil", "$65.99"],
+    ["strong-dark-knuckle-serum", "$55.99"],
+    ["blue-nila-face-scrub", "$39.99"],
+    ["radiant-day-cream", "$45.99"],
+    ["night-renewal-cream", "$45.99"],
+    ["glutathione-gummies", "$79.99"],
+    ["papaya-glutathione-brightening-foam-body-wash", "$25.99"],
+  ])("uses the owner's approved price for %s", (slug, price) => {
+    expect(getProduct(slug)?.price).toBe(price);
   });
 });

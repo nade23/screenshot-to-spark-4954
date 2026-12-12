@@ -22,6 +22,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "exfoliating-peeling-oil",
+    price: "$78.99",
     name: "Extra Exfoliating Peeling Oil",
     category: "body",
     tagline: "",
@@ -53,6 +54,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "night-repair-facial-oil",
+    price: "$75.99",
     name: "Night Repair Facial Oil",
     category: "face",
     tagline: "Blue tansy + retinol",
@@ -96,6 +98,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "baobab-body-oil",
+    price: "$65.99",
     name: "Baobab Body Oil",
     category: "body",
     tagline: "Vitamin E + hyaluronic acid",
@@ -127,6 +130,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "strong-dark-knuckle-serum",
+    price: "$55.99",
     name: "Strong Dark Knuckle Serum",
     category: "body",
     tagline: "",
@@ -170,6 +174,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "blue-nila-face-scrub",
+    price: "$39.99",
     name: "Blue Nila Face Scrub",
     category: "face",
     tagline: "",
@@ -201,6 +206,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "radiant-day-cream",
+    price: "$45.99",
     name: "Radiant Day Cream",
     category: "face",
     tagline: "",
@@ -232,6 +238,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "night-renewal-cream",
+    price: "$45.99",
     name: "Night Renewal Cream",
     category: "face",
     tagline: "",
@@ -263,6 +270,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "glutathione-gummies",
+    price: "$79.99",
     name: "Glutathione Gummies",
     category: "supplement",
     tagline: "Dietary supplement",
@@ -294,6 +302,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "papaya-glutathione-brightening-foam-body-wash",
+    price: "$25.99",
     name: "Papaya Glutathione Brightening Foam Body Wash",
     category: "body",
     tagline: "",
