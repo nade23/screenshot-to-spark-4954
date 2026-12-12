@@ -5,9 +5,9 @@ describe("PURETÉ catalog", () => {
   it("keeps the peeling-oil URL and requested homepage featured products", () => {
     expect(getProduct("exfoliating-peeling-oil")?.name).toBe("Extra Exfoliating Peeling Oil");
     expect(featuredProducts.map((p) => p.name)).toEqual([
-      "Extra Exfoliating Peeling Oil",
+      "Blue Nila Face Scrub",
       "Night Repair Facial Oil",
-      "Strong Dark Knuckle Serum",
+      "Night Renewal Cream",
     ]);
   });
   it("uses all 28 local originals in filename order with 01 covers", () => {

@@ -293,7 +293,7 @@ export const products: Product[] = [
   },
 ];
 
-export const featuredProducts = [products[0], products[1], products[3]].filter((p): p is Product =>
+export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product =>
   Boolean(p),
 );
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
