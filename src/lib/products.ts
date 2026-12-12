@@ -331,6 +331,68 @@ export const products: Product[] = [
     description: null,
     ingredients: null,
   },
+  {
+    ...pending,
+    slug: "face-toner",
+    name: "Glutathione Face Toner",
+    category: "face",
+    tagline: "",
+    image: "/products/purete-face-toner-01-bottle.webp",
+    images: [
+      {
+        src: "/products/purete-face-toner-01-bottle.webp",
+        alt: "PURETÉ Glutathione Face Toner in a white 200 mL bottle with gold cap",
+        width: 1122,
+        height: 1402
+      },
+      {
+        src: "/products/purete-face-toner-02-application.webp",
+        alt: "Woman applying toner to her cheek with a cotton pad",
+        width: 1122,
+        height: 1402
+      },
+      {
+        src: "/products/purete-face-toner-03-detail.webp",
+        alt: "Toner dripping onto a cotton pad",
+        width: 1122,
+        height: 1402
+      }
+    ],
+    size: "6.76 fl oz / 200 mL",
+    description: null,
+    ingredients: null,
+  },
+  {
+    ...pending,
+    slug: "glow-sunscreen",
+    name: "Glow Sunscreen SPF 50",
+    category: "face",
+    tagline: "",
+    image: "/products/purete-glow-sunscreen-01-tube.webp",
+    images: [
+      {
+        src: "/products/purete-glow-sunscreen-01-tube.webp",
+        alt: "PURETÉ Glow Sunscreen SPF 50 in a white 90 mL tube",
+        width: 1122,
+        height: 1402
+      },
+      {
+        src: "/products/purete-glow-sunscreen-02-application.webp",
+        alt: "Woman applying PURETÉ Glow Sunscreen to her cheek",
+        width: 1122,
+        height: 1402
+      },
+      {
+        src: "/products/purete-glow-sunscreen-03-texture.webp",
+        alt: "Glow Sunscreen beside a swipe of cream on stone",
+        width: 1122,
+        height: 1402
+      }
+    ],
+    size: "3 fl oz / 90 mL",
+    description: null,
+    ingredients: null,
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
