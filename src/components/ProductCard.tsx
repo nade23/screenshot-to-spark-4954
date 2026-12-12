@@ -7,17 +7,17 @@ import { useBag } from "@/lib/bag";
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useBag();
   return (
-    <article>
-      <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
-      <div className="relative overflow-hidden bg-muted">
+    <article className="flex min-w-0 flex-col">
+      <Link to="/shop/$slug" params={{ slug: product.slug }} className="group flex flex-1 flex-col">
+      <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden bg-background [&>img]:h-full [&>img]:object-contain">
         <ProductImage product={product} />
         <span className="absolute inset-x-4 bottom-4 hidden translate-y-2 bg-background/95 py-3 text-center eyebrow opacity-0 transition-all duration-700 group-hover:translate-y-0 group-hover:opacity-100 md:block">
           Discover
         </span>
       </div>
-      <div className="mt-5 text-center">
-        <h2 className="font-serif text-[1.35rem] leading-tight md:text-2xl">{product.name}</h2>
-        {product.price && <p className="mt-2 text-sm">{product.price}</p>}
+      <div className="mt-5 flex flex-1 flex-col text-center">
+        <h2 className="font-serif text-lg leading-tight [overflow-wrap:anywhere] sm:text-xl md:text-2xl">{product.name}</h2>
+        {product.price && <p className="mt-auto pt-2 text-sm tabular-nums">{product.price}</p>}
       </div>
       </Link>
       {product.price && (
