@@ -96,7 +96,8 @@ function Index() {
       </section>
 
       {/* FEATURED — grouped with the uploaded film after the collection */}
-      <section aria-label="Featured products" className="relative isolate bg-primary pt-6 md:pt-8">
+      <section aria-label="Featured products" className="relative isolate bg-primary">
+        <div className="relative">
         <video
           aria-label="PURETÉ skincare film"
           controls
@@ -110,16 +111,7 @@ function Index() {
           <source src={collectionFilm.url} type="video/mp4" />
           Your browser does not support this video.
         </video>
-        <img
-          src={facialScrubPortrait.url}
-          alt="Smiling woman with a foaming facial scrub on her face."
-          width={1780}
-          height={738}
-          loading="lazy"
-          decoding="async"
-          className="aspect-[4/3] w-full object-cover md:aspect-[1780/738]"
-        />
-        <ul className="absolute inset-x-0 top-6 z-10 mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
+        <ul className="absolute inset-x-0 bottom-16 md:bottom-20 z-10 mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
           {featuredProducts.map((p) => (
             <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
               <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
@@ -132,6 +124,16 @@ function Index() {
             </li>
           ))}
         </ul>
+        </div>
+        <img
+          src={facialScrubPortrait.url}
+          alt="Smiling woman with a foaming facial scrub on her face."
+          width={1780}
+          height={738}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[4/3] w-full object-cover md:aspect-[1780/738]"
+        />
       </section>
 
       <CustomerReviews />
