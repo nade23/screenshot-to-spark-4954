@@ -1,7 +1,7 @@
 import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
-import { products, featuredProducts } from "@/lib/products";
+import { products, featuredProducts, kits } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
@@ -72,6 +72,39 @@ function Index() {
               <p className="mx-auto mt-3 max-w-[16rem] text-sm leading-relaxed text-muted-foreground">{p.d}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="collections" aria-labelledby="collections-heading" className="scroll-mt-24 bg-primary py-14 text-primary-foreground md:py-20">
+        <div className="mx-auto max-w-[1200px] px-5 md:px-12">
+          <div className="text-center">
+            <p className="eyebrow text-gold">PURETÉ Collections</p>
+            <h2 id="collections-heading" className="mt-4 text-4xl leading-tight md:text-6xl">Find your ritual</h2>
+          </div>
+          <div className="mt-10 grid items-start gap-x-12 md:grid-cols-2">
+            {kits.map((kit) => (
+              <details key={kit.slug} className="group border-t border-primary-foreground/25">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    <span className="eyebrow text-gold">{kit.label} · {kit.items.length} products</span>
+                    <span className="mt-2 block font-serif text-2xl leading-tight md:text-3xl">{kit.title}</span>
+                  </span>
+                  <span aria-hidden="true" className="text-3xl font-light text-gold transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul className="space-y-3 pb-7 text-sm leading-relaxed">
+                  {kit.items.map((item) => (
+                    <li key={item.name}>
+                      {item.slug ? (
+                        <Link to="/shop/$slug" params={{ slug: item.slug }} className="underline decoration-gold/60 underline-offset-4 hover:text-gold">
+                          {item.name}
+                        </Link>
+                      ) : item.name}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
