@@ -110,7 +110,7 @@ function ProductPage() {
 
           <div className="mt-10 hidden gap-3 md:flex">
             {canAddToBag(product) && <Qty qty={qty} setQty={setQty} />}
-            <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="flex-1 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
+            <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="flex-1 disabled:opacity-100" onClick={addToBag}>
               {!canAddToBag(product) ? "Not available yet" : added ? "Added to your bag" : "Add to Cart"}
             </Button>
           </div>
@@ -147,7 +147,7 @@ function ProductPage() {
           <p className="break-words font-serif text-base leading-snug">{product.name}</p>
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
-        <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
+        <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100" onClick={addToBag}>
           {!canAddToBag(product) ? "Not available" : added ? "Added" : "Add to Cart"}
         </Button>
       </div>
