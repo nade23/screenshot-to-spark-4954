@@ -24,12 +24,12 @@ export function ProductCard({ product }: { product: Product }) {
         <Button
           variant="luxury"
           size="luxury"
-          className="mt-4 w-full px-2 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground"
+          className="mt-4 w-full px-2 disabled:opacity-100"
           disabled={!canAddToBag(product)}
-          aria-label={`Add ${product.name} to cart`}
+          aria-label={canAddToBag(product) ? `Add ${product.name} to cart` : `${product.name} coming soon`}
           onClick={() => add(product.slug, 1)}
         >
-          Add to cart
+          {canAddToBag(product) ? "Add to cart" : "Coming soon"}
         </Button>
       )}
     </article>
