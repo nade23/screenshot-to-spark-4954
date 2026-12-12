@@ -3,7 +3,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
-import { getProduct, products, canPurchase } from "@/lib/products";
+import { getProduct, products, canAddToBag } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
@@ -65,6 +65,7 @@ function ProductPage() {
   const { add } = useBag();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  useEffect(() => { setQty(1); setAdded(false); }, [slug]);
 
   useEffect(() => {
     if (!product) return;
@@ -79,7 +80,7 @@ function ProductPage() {
   const others = [...products.filter((p) => p.slug !== slug && p.category === product.category), ...products.filter((p) => p.slug !== slug && p.category !== product.category)].slice(0, 3);
 
   function addToBag() {
-    if (!canPurchase(product)) return;
+    if (!canAddToBag(product)) return;
     add(product.slug, qty);
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);
@@ -108,14 +109,14 @@ function ProductPage() {
           )}
 
           <div className="mt-10 hidden gap-3 md:flex">
-            {canPurchase(product) && <Qty qty={qty} setQty={setQty} />}
-            <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="flex-1 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
-              {product.comingSoon ? "Not available yet" : added ? "Added to your bag" : "Add to bag"}
+            {canAddToBag(product) && <Qty qty={qty} setQty={setQty} />}
+            <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="flex-1 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
+              {!canAddToBag(product) ? "Not available yet" : added ? "Added to your bag" : "Add to Cart"}
             </Button>
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${product.available ? "bg-primary" : "bg-muted-foreground"}`} />
-            {product.available ? "In stock" : "Not available to purchase yet"}
+            {product.allowBag ? "Checkout is not available yet" : product.available ? "In stock" : "Not available to purchase yet"}
           </p>
 
           <div className="mt-12 border-t border-border">
@@ -146,8 +147,8 @@ function ProductPage() {
           <p className="break-words font-serif text-base leading-snug">{product.name}</p>
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
-        <Button variant="luxury" size="luxury" disabled={!canPurchase(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
-          {product.comingSoon ? "Not available" : added ? "Added" : "Add to bag"}
+        <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground" onClick={addToBag}>
+          {!canAddToBag(product) ? "Not available" : added ? "Added" : "Add to Cart"}
         </Button>
       </div>
     </>
