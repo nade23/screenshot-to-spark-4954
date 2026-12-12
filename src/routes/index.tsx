@@ -9,6 +9,7 @@ import { ProductImage } from "@/components/ProductImage";
 import { CollectionFilm } from "@/components/CollectionFilm";
 import { ShoppablePhoto } from "@/components/ShoppablePhoto";
 import { CustomerReviews } from "@/components/CustomerReviews";
+import { VideoProductRow } from "@/components/VideoProductRow";
 import collectionFilm from "@/assets/home/collection-film.mp4.asset.json";
 import collectionPoster from "@/assets/home/collection-film-poster.jpg.asset.json";
 
@@ -118,6 +119,7 @@ function Index() {
         <ShoppablePhoto />
       </section>
 
+      <VideoProductRow />
       <CustomerReviews />
 
       {/* PRELAUNCH — no unapproved formula imagery */}
