@@ -25,7 +25,7 @@ describe("Customer review rotation", () => {
     mount();
     expect(
       screen.getByText(
-        /Lustra Face Cream is a glow-up in a jar\. My skin tone evened out and feels baby-soft!/,
+        /Purete Face Cream is a glow-up in a jar\. My skin tone evened out and feels baby-soft!/,
       ),
     ).toBeInTheDocument();
     expect(screen.getByText("Marie T. · Houston")).toBeInTheDocument();
@@ -87,8 +87,11 @@ describe("Customer review rotation", () => {
     expect(screen.getByRole("button", { name: "Play reviews" })).toBeInTheDocument();
   });
 
-  it("never attaches a portrait to a review", () => {
+  it("shows no portrait beside a named review and labels the photo band as illustrative", () => {
     const { container } = mount();
-    expect(container.querySelectorAll("img")).toHaveLength(0);
+    expect(container.querySelector("figure img")).toBeNull();
+    const band = screen.getByLabelText("Illustrative photography");
+    expect(band).toBeInTheDocument();
+    expect(band.querySelectorAll("img")).toHaveLength(3);
   });
 });
