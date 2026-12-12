@@ -102,12 +102,12 @@ function Index() {
         <CollectionFilm src={collectionFilm.url} poster={collectionPoster.url}>
         <ul className="absolute inset-x-0 bottom-3 flex snap-x gap-2 overflow-x-auto px-3 md:bottom-6 md:justify-center md:gap-4">
           {featuredProducts.map((p) => (
-            <li key={p.slug} className="w-44 shrink-0 snap-start md:w-56">
-              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-2 rounded-md bg-background/95 p-2 shadow-lg">
+            <li key={p.slug} className="w-44 shrink-0 snap-start md:w-56 lg:w-80">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2.5 rounded-md bg-background/95 p-2.5 shadow-lg md:grid-cols-[4rem_minmax(0,1fr)] lg:grid-cols-[4.5rem_minmax(0,1fr)] lg:gap-3 lg:p-3">
                 <span aria-hidden="true"><ProductImage product={p} compact /></span>
                 <span className="min-w-0">
-                  <span className="block font-serif text-sm leading-tight">{p.name}</span>
-                  <span className="mt-0.5 block text-[0.7rem] underline underline-offset-4">Discover</span>
+                  <span className="block font-serif text-base leading-tight md:text-lg lg:text-xl">{p.name}</span>
+                  <span className="mt-0.5 block text-xs underline underline-offset-4 lg:text-sm">Discover</span>
                 </span>
               </Link>
             </li>
