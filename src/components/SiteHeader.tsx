@@ -44,35 +44,42 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-[1440px] px-6 pb-10 pt-20 md:px-12 md:pt-28">
-        <div className="grid gap-14 md:grid-cols-[2fr_1fr_1fr]">
-          <div>
-            <p className="max-w-md font-serif text-3xl leading-snug md:text-4xl">
+      <div className="mx-auto max-w-[1440px] px-6 pb-6 pt-12 md:px-12 md:pt-16">
+        <div className="grid gap-x-8 gap-y-9 lg:grid-cols-[1.4fr_2fr] lg:gap-16">
+          <div className="border-b border-primary-foreground/20 pb-8 lg:border-0 lg:pb-0">
+            <p className="mb-5 font-serif text-4xl tracking-[0.2em] wordmark-gold md:text-5xl">PURETÉ</p>
+            <p className="max-w-sm font-serif text-2xl leading-snug md:text-3xl">
               Thoughtfully refined skincare for hydrated, radiant-looking skin.
             </p>
+            <a href="mailto:support@pureteskin.com" className="mt-5 inline-flex min-h-11 items-center text-sm text-primary-foreground/85 link-lux">support@pureteskin.com</a>
           </div>
-          <div className="flex flex-col gap-3">
-            <span className="eyebrow mb-2 text-gold">Explore</span>
-            {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="w-fit min-h-11 inline-flex items-center text-sm link-lux">{n.label}</Link>
-            ))}
-          </div>
-          <div className="flex flex-col gap-3">
-            <span className="eyebrow mb-2 text-gold">The House</span>
-            <p className="text-sm opacity-70">Care that celebrates your skin.</p>
-            <Link to="/faq" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">FAQ</Link>
-            <Link to="/contact" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Contact Us</Link>
-            <Link to="/shipping" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Shipping Policy</Link>
-            <Link to="/returns" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Returns &amp; Refunds</Link>
-            <Link to="/privacy" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Privacy Policy</Link>
-            <Link to="/terms" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Terms of Service</Link>
-            <Link to="/disclaimer" className="w-fit min-h-11 inline-flex items-center text-sm link-lux">Product Disclaimer</Link>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+            <nav aria-label="Footer explore" className="flex min-w-0 flex-col items-start">
+              <h2 className="eyebrow mb-3 text-gold">Explore</h2>
+              {nav.map((n) => (
+                <Link key={n.to} to={n.to} className="inline-flex min-h-11 items-center text-sm link-lux">{n.label}</Link>
+              ))}
+            </nav>
+            <nav aria-label="Footer customer care" className="flex min-w-0 flex-col items-start">
+              <h2 className="eyebrow mb-3 text-gold">Customer Care</h2>
+              <Link to="/faq" className="inline-flex min-h-11 items-center text-sm link-lux">FAQ</Link>
+              <Link to="/contact" className="inline-flex min-h-11 items-center text-sm link-lux">Contact Us</Link>
+              <Link to="/shipping" className="inline-flex min-h-11 items-center text-sm link-lux">Shipping Policy</Link>
+              <Link to="/returns" className="inline-flex min-h-11 items-center text-sm link-lux">Returns &amp; Refunds</Link>
+            </nav>
+            <nav aria-label="Footer policies" className="col-span-2 flex min-w-0 flex-col items-start border-t border-primary-foreground/20 pt-6 sm:col-span-1 sm:border-0 sm:pt-0">
+              <h2 className="eyebrow mb-3 text-gold">Policies</h2>
+              <div className="flex flex-wrap gap-x-6 sm:flex-col sm:items-start">
+                <Link to="/privacy" className="inline-flex min-h-11 items-center text-sm link-lux">Privacy Policy</Link>
+                <Link to="/terms" className="inline-flex min-h-11 items-center text-sm link-lux">Terms of Service</Link>
+                <Link to="/disclaimer" className="inline-flex min-h-11 items-center text-sm link-lux">Product Disclaimer</Link>
+              </div>
+            </nav>
           </div>
         </div>
-        <p className="mt-24 select-none text-center font-serif text-[22vw] leading-[0.8] tracking-[0.08em] wordmark-gold md:text-[15vw]">PURETÉ</p>
-        <div className="mt-8 flex justify-between border-t border-primary-foreground/15 pt-6 eyebrow text-[0.6rem] opacity-60">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-primary-foreground/20 pt-6 text-[0.65rem] tracking-[0.12em] text-primary-foreground/75 md:mt-14">
           <span>© PURETÉ</span>
-          <span>Maison de soin</span>
+          <span className="font-serif text-base italic tracking-normal">Care that celebrates your skin.</span>
         </div>
       </div>
     </footer>

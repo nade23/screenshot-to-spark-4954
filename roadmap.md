@@ -1,6 +1,7 @@
 # Homepage refinements
 
 ## Safe launch improvements
+- [x] Refine the footer with a compact gold wordmark, balanced Explore / Customer Care / Policies groups and support email; phone, tablet and desktop layouts, all 10 links and no horizontal overflow verified; 24 tests pass, nothing published.
 - [x] Update five footer-linked trust pages with confirmed support email and prelaunch drafts; owner decisions in policy-review.md; five footer/mailto links and layouts verified on phone/desktop, 9 tests passed, no publishing.
 - [x] Hide fictional packaging across hero, catalog, search and product pages; verified desktop/mobile search, disabled purchase, empty bag, all eight pages, and 9 tests. Approved portrait placements preserved; no publishing.
 - [x] The Ritual trio photograph: inset with side padding and a champagne-gold hairline frame on phone and desktop, so it reads as a framed editorial image rather than an edge-to-edge banner. Do not publish.

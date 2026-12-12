@@ -20,6 +20,7 @@
 - CustomerReviews rotates the owner's own customer quotes (same customers as her Lustra store), with her Code-Editor wording kept as she wrote it; visible pause and dot selection stop rotation, reduced motion prevents automatic playback, and no photograph renders in the reviews section at all — the supplied stock-library portraits were removed at her request and must not return.
 
 - Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
+- SiteFooter keeps navigation in Explore, Customer Care, and Policies groups with a compact brand block; preserve every trust link and the confirmed support address so phone visitors can find help without a long footer.
 - Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.
 
