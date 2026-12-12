@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
 import { ProductImage } from "@/components/ProductImage";
+import { CollectionFilm } from "@/components/CollectionFilm";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import collectionFilm from "@/assets/home/collection-film.mp4.asset.json";
 import facialScrubPortrait from "@/assets/home/facial-scrub-portrait.webp.asset.json";
@@ -97,24 +98,11 @@ function Index() {
 
       {/* FEATURED — grouped with the uploaded film after the collection */}
       <section aria-label="Featured products" className="relative isolate bg-primary">
-        <div className="relative">
-        <video
-          aria-label="PURETÉ skincare film"
-          controls
-          playsInline
-          preload="none"
-          poster={collectionPoster.url}
-          width={1920}
-          height={1080}
-          className="aspect-[4/5] w-full object-cover md:aspect-video"
-        >
-          <source src={collectionFilm.url} type="video/mp4" />
-          Your browser does not support this video.
-        </video>
-        <ul className="absolute inset-x-0 bottom-16 md:bottom-20 z-10 mx-auto flex max-w-[1440px] snap-x gap-3 overflow-x-auto px-5 pb-2 md:justify-center md:gap-5 md:overflow-visible md:px-12">
+        <CollectionFilm src={collectionFilm.url} poster={collectionPoster.url} />
+        <ul className="mx-auto grid max-w-[1440px] gap-3 px-5 py-6 sm:grid-cols-3 md:gap-5 md:px-12 md:py-10">
           {featuredProducts.map((p) => (
-            <li key={p.slug} className="w-[78%] shrink-0 snap-center sm:w-[300px]">
-              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3 shadow-xl backdrop-blur-sm">
+            <li key={p.slug} className="min-w-0">
+              <Link to="/shop/$slug" params={{ slug: p.slug }} className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-3 border border-gold/30 bg-background/95 p-3">
                 <span aria-hidden="true"><ProductImage product={p} compact /></span>
                 <span className="min-w-0">
                   <span className="block font-serif text-lg leading-snug">{p.name}</span>
@@ -124,7 +112,6 @@ function Index() {
             </li>
           ))}
         </ul>
-        </div>
         <img
           src={facialScrubPortrait.url}
           alt="Smiling woman with a foaming facial scrub on her face."
@@ -132,7 +119,7 @@ function Index() {
           height={738}
           loading="lazy"
           decoding="async"
-          className="aspect-[4/3] w-full object-cover md:aspect-[1780/738]"
+          className="aspect-[1780/738] w-full object-cover"
         />
       </section>
 
