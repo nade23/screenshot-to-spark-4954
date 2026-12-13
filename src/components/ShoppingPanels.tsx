@@ -11,6 +11,20 @@ import { useBag } from "@/lib/bag";
 import { ProductImage } from "@/components/ProductImage";
 import { track } from "@/lib/analytics";
 
+const shopifyVariants: Record<string, string> = {
+  "exfoliating-peeling-oil": "47099394621755",
+  "night-repair-facial-oil": "45536227098939",
+  "baobab-body-oil": "45536193642811",
+  "strong-dark-knuckle-serum": "47099403403579",
+  "blue-nila-face-scrub": "68203868160315",
+  "radiant-day-cream": "68203873435963",
+  "night-renewal-cream": "68203874189627",
+  "glutathione-gummies": "68203874222395",
+  "papaya-glutathione-brightening-foam-body-wash": "68203874976059",
+  "face-toner": "68203875729723",
+  "glow-sunscreen": "68203876483387",
+};
+
 export function ShoppingPanels() {
   const checkAdmin = useServerFn(checkIsAdmin);
   const startTest = useServerFn(startTestCheckout);
@@ -34,6 +48,9 @@ export function ShoppingPanels() {
     const cents = Math.round(Number(product.price.replace("$", "")) * 100);
     return [{ product, qty, total: cents * qty }];
   });
+  const shopifyTest = testMode === "shopify";
+  const unavailable = lines.filter(({ product }) => !shopifyVariants[product.slug] || !["exfoliating-peeling-oil", "night-repair-facial-oil", "baobab-body-oil", "strong-dark-knuckle-serum"].includes(product.slug));
+  const cartPath = lines.map(({ product, qty }) => shopifyVariants[product.slug] + ":" + qty).join(",");
   const money = (cents: number) => "$" + (cents / 100).toFixed(2);
   const results = searchProducts(query);
 
@@ -64,7 +81,7 @@ export function ShoppingPanels() {
       <SheetTrigger asChild><Button variant="ghost" aria-label="Shopping bag" className="min-h-11 min-w-11 px-2"><ShoppingBag strokeWidth={1.1} /><span className="eyebrow hidden md:inline">Bag</span>{count > 0 && <span>({count})</span>}</Button></SheetTrigger>
       <SheetContent className="flex w-full flex-col sm:max-w-md">
         <SheetTitle className="pr-12 font-serif text-3xl font-normal">Your bag</SheetTitle>
-        <SheetDescription>{testMode ? "Admin test only · No real charges, shipping fees or taxes." : "Checkout is not available yet."}</SheetDescription>
+        <SheetDescription>{shopifyTest ? "Shopify checkout preview. Stop before paying. This is a real checkout." : testMode ? "Admin test only · No real charges, shipping fees or taxes." : "Checkout is not available yet."}</SheetDescription>
         {testMode === "returned" && <p>Back from Stripe. Verify the test payment in your Stripe sandbox.</p>}
         {testMode === "cancelled" && <p>Test checkout cancelled.</p>}
         {lines.length ? <div className="min-h-0 flex-1 overflow-y-auto">
@@ -80,7 +97,12 @@ export function ShoppingPanels() {
             </li>)}
           </ul>
           <p className="flex justify-between border-t border-border py-4 font-medium"><span>Subtotal</span><span>{money(lines.reduce((sum, line) => sum + line.total, 0))}</span></p>
-          {testMode && <Button className="w-full" variant="luxury" disabled={busy} onClick={async () => {
+          {shopifyTest && (unavailable.length ? (
+            <p role="status">Remove unavailable items to continue — {unavailable.map(({ product }) => product.name).join(", ")}</p>
+          ) : (
+            <Button asChild className="w-full" variant="luxury"><a href={"https://nadesh-6390.myshopify.com/cart/" + cartPath}>Continue to Shopify</a></Button>
+          ))}
+          {testMode && !shopifyTest && <Button className="w-full" variant="luxury" disabled={busy} onClick={async () => {
             setBusy(true);
             setError("");
             try {
