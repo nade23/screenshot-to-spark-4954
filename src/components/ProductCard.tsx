@@ -6,6 +6,8 @@ import { useBag } from "@/lib/bag";
 
 export function ProductCard({ product }: { product: Product }) {
   const { add } = useBag();
+  const productName = product.name;
+  const canAdd = canAddToBag(product);
   return (
     <article className="flex min-w-0 flex-col">
       <Link to="/shop/$slug" params={{ slug: product.slug }} className="group flex flex-1 flex-col">
@@ -25,11 +27,11 @@ export function ProductCard({ product }: { product: Product }) {
           variant="luxury"
           size="luxury"
           className="mt-4 w-full px-2 disabled:opacity-100"
-          disabled={!canAddToBag(product)}
-          aria-label={canAddToBag(product) ? `Add ${product.name} to cart` : `${product.name} coming soon`}
+          disabled={!canAdd}
+          aria-label={canAdd ? `Add ${productName} to cart` : `${productName} coming soon`}
           onClick={() => add(product.slug, 1)}
         >
-          {canAddToBag(product) ? "Add to cart" : "Coming soon"}
+          {canAdd ? "Add to cart" : "Coming soon"}
         </Button>
       )}
     </article>

@@ -16,7 +16,7 @@ export const startTestCheckout = createServerFn({ method: "POST" })
       _user_id: context.userId, _role: "admin",
     });
     if (admin !== true) throw new Error("Admin required");
-    const key = process.env.STRIPE_SECRET_KEY?.trim();
+    const key = process.env["STRIPE_SECRET_KEY"]?.trim();
     if (!key?.startsWith("sk_test_")) return { error: "A Stripe test secret key is required." };
     const form = new URLSearchParams({
       mode: "payment",
