@@ -46,3 +46,6 @@
 ## Analytics
 - [x] Connect the owner's Google Analytics measurement ID (project secret): page views plus product-view, search and concierge-question events; browser check verified the config call, one search event per query and no console errors; 23 tests pass; nothing published.
 - [x] Name Google Analytics in the privacy policy's analytics wording at the owner's approval: the section now states what is recorded and that no advertising tracking is installed; browser check and 24 tests pass; nothing published.
+
+## Returns policy wording
+- [x] Rewrite the owner-supplied final-sale, replacement, scent and safe-use policy; /returns headings, support email and no horizontal overflow verified at 430px and 1280px; build OK. No purchasing enabled or publishing.

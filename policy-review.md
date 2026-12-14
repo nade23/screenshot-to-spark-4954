@@ -8,10 +8,11 @@ The five customer pages are editable pre-launch drafts, not approved final legal
 - Verify the full data inventory: email enquiries, AI questions, submitted questions, owner accounts, technical logs, browser storage and cookies; confirm provider identities, processing locations, contracts and any analytics/marketing practices.
 - Approve retention/deletion schedules, safeguards, privacy-request process, applicable consumer rights, intended age audience and handling of children's information. No unverified provider/certification claims in public copy.
 - Confirm shipping methods/carriers, destinations, costs, any thresholds, processing/delivery estimates, tracking/notifications and lost/damaged parcel procedures before orders open.
-- Reconfirm final return, cancellation, exchange and refund terms, eligibility, issue deadlines, process and timing with legal review. Earlier all-sales-final and 48-hour ideas are not finalized on the updated Returns page.
+- Owner supplied final-sale and replacement terms on 14 Dec 2026; /returns now reflects those terms, including the 24–48-hour reporting window and 2–3-business-day wrong-item dispatch. Obtain legal review before sales open, including statutory rights and liability. Confirm return postage arrangements separately.
+- Obtain documentation before adding cruelty-free, no-animal-testing, fragrance or safety/efficacy claims. Do not advise customers to mix oils into finished skincare products.
 - Before launch, reconcile older final-sale wording in FAQ and bag notices with the approved final policy; those features remain outside this five-page edit and do not enable purchases.
 - Verify the support mailbox can receive email; a tested mailto link does not establish inbox delivery.
-- Confirm approved product facts, real inventory and media licences separately. All eight products remain Coming Soon and unpurchasable.
+- Confirm approved product facts, real inventory and media licences separately. Policy changes do not enable purchasing.
 
 ## Scope
 Updated /privacy, /terms, /contact, /shipping, /returns and their footer labels only. Existing page layouts, palette, catalog, imagery, checkout/auth/database behavior unchanged.
