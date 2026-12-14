@@ -407,6 +407,25 @@ export const products: Product[] = [
     description: null,
     ingredients: null,
   },
+  {
+    ...pending,
+    slug: "radiance-booster-serum",
+    name: "Radiance Booster Serum",
+    category: "face",
+    price: "$55.00",
+    size: "100 mL",
+    allowBag: true,
+    tagline: "Intensive Brightening Complex",
+    image: "/products/purete-radiance-booster-serum-01-bottle.webp",
+    images: [
+      { src: "/products/purete-radiance-booster-serum-01-bottle.webp", alt: "PURETÉ Radiance Booster Serum in a white 100 mL bottle with a gold pump", width: 1122, height: 1402 },
+      { src: "/products/purete-radiance-booster-serum-02-texture.webp", alt: "Radiance Booster Serum beside clear serum drops on stone", width: 1122, height: 1402 },
+      { src: "/products/purete-radiance-booster-serum-03-application.webp", alt: "Woman dispensing Radiance Booster Serum into her palm", width: 1122, height: 1402 },
+    ],
+    description: "A brightening serum for uneven-looking skin on the face, neck and décolleté. The formula pairs reduced glutathione, tranexamic acid and alpha arbutin with glycerin and hyaluronic acid for a hydrated, radiant look.",
+    ingredients: "Selected ingredients only: Bilberry extract, reduced glutathione, tranexamic acid, bakuchiol, ascorbic acid, glycerin, niacinamide, kojic acid, Centella asiatica, mulberry root extract, hyaluronic acid and alpha arbutin. Contains fragrance.",
+    directions: "Patch test before first use. After cleansing, apply to areas of uneven tone on the face, neck and décolleté. Follow with moisturizer and use sunscreen in the morning.",
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
