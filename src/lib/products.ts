@@ -435,7 +435,7 @@ export const products: Product[] = [
     name: "Radiance Booster Serum",
     category: "face",
     price: "$55.00",
-    size: "4 fl oz",
+    size: "4 fl oz / 118 mL",
     allowBag: true,
     tagline: "Intensive Brightening Complex",
     image: "/products/purete-radiance-booster-serum-01-bottle.webp",

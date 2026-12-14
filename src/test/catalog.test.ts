@@ -74,7 +74,7 @@ describe("PURETÉ catalog", () => {
       "8 fl oz / 237 mL",
       "6 fl oz / 180 mL",
       "3 fl oz / 90 mL",
-      "4 fl oz",
+      "4 fl oz / 118 mL",
       "8 fl oz / 236 mL",
       "3.4 fl oz / 100 mL",
     ]);
