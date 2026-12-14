@@ -29,6 +29,7 @@ export const askProductHelper = createServerFn({ method: "POST" })
       `Description: ${p.description ?? "unknown"}`,
       `Ingredients: ${p.ingredients ?? "unknown"}`,
       `Directions: ${p.directions ?? "unknown"}`,
+      `Warnings and care: ${p.disclaimer ?? "unknown"}`,
       `Availability: ${p.available ? "available" : "unavailable"}`,
     ].join("\n");
 

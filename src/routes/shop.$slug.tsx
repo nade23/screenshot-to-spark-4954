@@ -53,7 +53,7 @@ function Detail({ label, value, open }: { label: string; value: string | null; o
         {label}
         <Plus className="h-3.5 w-3.5 transition-transform duration-500 group-open:rotate-45" strokeWidth={1} />
       </summary>
-      <p className="pb-6 text-sm leading-relaxed text-muted-foreground">
+      <p className="whitespace-pre-line break-words pb-6 text-sm leading-relaxed text-muted-foreground">
         {value ?? "Full details will be shared here soon."}
       </p>
     </details>
@@ -124,7 +124,9 @@ function ProductPage() {
 
           <div className="mt-12 border-t border-border">
             <Detail label="Product details" value={product.description ?? "Full product details will be shared here."} open />
-            {product.ingredients && <Detail label="Packaging highlights" value={`${product.ingredients}. Full ingredient list to be confirmed before launch.`} />}
+            {product.ingredients && <Detail label={product.ingredientsLabel ?? "Packaging highlights"} value={product.ingredients} />}
+            {product.directions && <Detail label="How to use" value={product.directions} />}
+            {product.disclaimer && <Detail label="Warnings & care" value={product.disclaimer} />}
           </div>
 
           <ProductHelper key={product.slug} slug={product.slug} name={product.name} />

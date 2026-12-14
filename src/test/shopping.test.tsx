@@ -13,7 +13,7 @@ describe("Shopping eligibility", () => {
     for (const [slug, amount] of [["face-toner", "35.99"], ["glow-sunscreen", "42.99"]]) {
       if (!slug || !amount) throw new Error("Missing fixture");
       const product = products.find(p => p.slug === slug);
-      const remote: ShopifyProduct = { id: shopifyProductIds[slug] ?? "", title: product?.name ?? "", variants: { nodes: [{ id: "gid://shopify/ProductVariant/test", title: "Default", availableForSale: true, price: { amount, currencyCode: "USD" } }] } };
+      const remote: ShopifyProduct = { id: shopifyProductIds[slug] ?? "", title: product?.name ?? "", variants: { nodes: [{ id: "gid://shopify/ProductVariant/test", title: product?.size ?? "", availableForSale: true, price: { amount, currencyCode: "USD" } }] } };
       expect(purchasableVariant(product, [remote])?.price.amount).toBe(amount);
       expect(purchasableVariant(product, [{ ...remote, variants: { nodes: remote.variants.nodes.map(v => ({ ...v, availableForSale: false })) } }])).toBeUndefined();
     }

@@ -11,7 +11,9 @@ export type Product = {
   price: string | null;
   description: string | null;
   ingredients: string | null;
+  ingredientsLabel?: string;
   directions: string | null;
+  disclaimer?: string;
   available: boolean;
   comingSoon: boolean;
   allowBag?: boolean;
@@ -50,8 +52,11 @@ export const products: Product[] = [
       },
     ],
     size: "8 fl oz / 236 mL",
-    description: null,
-    ingredients: null,
+    description: "An extra-exfoliating peeling oil for the body, formulated with salicylic acid and a botanical blend. Use only as directed on the product label; peeling results are not guaranteed.",
+    ingredientsLabel: "Full ingredient list",
+    ingredients: "Propylene Glycol, PEG-400, Salicylic Acid, Glycerin, Betaine, Serine, Taurine, Sodium Hyaluronate, 1,2-Hexanediol, Hydroxyacetophenone, Butylene Glycol, Centella Asiatica Extract, Polygonum Cuspidatum Root Extract, Scutellaria Baicalensis Root Extract, Camellia Sinensis Leaf Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Chamomilla Recutita (Matricaria) Flower Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, PEG-40 Hydrogenated Castor Oil, Parfum, CI 19140.",
+    directions: "Apply the peeling oil evenly to the skin. Wait 15 minutes, then rinse with water.\n\nThe label specifies three applications daily (morning, noon and evening) for three consecutive days.\n\nAftercare: Do not scrub the treated area; let skin peel naturally. Allow 5–7 days for peeling; results are not guaranteed. Avoid sunlight during use, peeling and for one week after. Follow with a cream or lotion.",
+    disclaimer: "Not for sensitive skin, or use on the face, neck, armpits, breasts or bikini area. Not for use during pregnancy or by children. Store in a cool, dry place away from direct sunlight. Consult a dermatologist before use.",
   },
   {
     ...pending,
@@ -239,8 +244,11 @@ export const products: Product[] = [
       },
     ],
     size: "50 g",
-    description: null,
-    ingredients: null,
+    description: "A lightweight, glow-enhancing moisturizer with glutathione, vitamin C and licorice root. It hydrates while helping dull, uneven-looking skin appear brighter and more even, with a luminous, non-greasy finish.",
+    ingredientsLabel: "Key ingredients",
+    ingredients: "Glutathione; Vitamin C (Sodium Ascorbyl Phosphate); Niacinamide; Licorice Root Extract; Squalane; Hyaluronic Acid.",
+    directions: "Apply a dime-sized amount to clean skin after serum or toner every morning. Follow with sunscreen for best results.",
+    disclaimer: "For external use only. Avoid contact with eyes. Perform a patch test before full use. Discontinue use if irritation occurs. Store in a cool, dry place.",
   },
   {
     ...pending,
@@ -272,8 +280,11 @@ export const products: Product[] = [
       },
     ],
     size: "50 g",
-    description: null,
-    ingredients: null,
+    description: "A rich, velvety night cream with glutathione, niacinamide and peptides. It supports your skin’s natural overnight repair cycle, replenishes moisture and helps dark marks and uneven tone appear less visible for a smoother, brighter-looking glow by morning.",
+    ingredientsLabel: "Key ingredients",
+    ingredients: "Glutathione; Niacinamide (Vitamin B3); Peptides; Licorice Root Extract; Hyaluronic Acid; Shea Butter.",
+    directions: "Use 3–5 nights per week as part of your evening ritual. Cleanse and tone, then apply your PURETÉ Booster Serum or Toner first. Apply a dime-sized amount evenly across the face and neck. Gently massage in upward strokes until fully absorbed. Do not rinse.",
+    disclaimer: "For external use only. Avoid direct contact with eyes. Perform a patch test before full use. Discontinue use if irritation occurs. Not intended to treat or cure medical conditions. Keep out of reach of children. Results may vary by individual skin type and usage consistency. Store in a cool, dry place away from direct sunlight.",
   },
   {
     ...pending,
@@ -305,8 +316,10 @@ export const products: Product[] = [
       },
     ],
     size: "60 gummies",
-    description: "Dietary supplement",
-    ingredients: null,
+    description: "A daily dietary supplement with S-Acetyl L-Glutathione, collagen, biotin, vitamin B12, zinc and vitamins C and E. Designed to complement your beauty ritual, it supports a radiant, even-looking complexion, firmer-looking skin, hydrated-looking texture, and healthy-looking hair and nails.",
+    ingredientsLabel: "Selected ingredients",
+    ingredients: "S-Acetyl L-Glutathione, Collagen, Biotin, Vitamin B12, Zinc, Vitamin C and Vitamin E, among other ingredients.",
+    disclaimer: "This product is not intended to diagnose, treat, cure or prevent any disease. Always consult your healthcare provider before starting any new dietary supplement, especially if you are pregnant, nursing or taking medication. Results may vary.",
   },
   {
     ...pending,
@@ -353,7 +366,7 @@ export const products: Product[] = [
     images: [
       {
         src: "/products/purete-face-toner-01-bottle.webp",
-        alt: "PURETÉ Glutathione Face Toner in a white 200 mL bottle with gold cap",
+        alt: "PURETÉ Glutathione Face Toner in a white 180 mL bottle with gold cap",
         width: 1122,
         height: 1402
       },
@@ -370,9 +383,12 @@ export const products: Product[] = [
         height: 1402
       }
     ],
-    size: "6.76 fl oz / 200 mL",
-    description: null,
-    ingredients: null,
+    size: "6 fl oz / 180 mL",
+    description: "A lightweight, gentle face toner with glutathione and a botanical brightening complex. It helps dark spots and discoloration appear less visible, refines the look of pores and texture, restores balance after cleansing and leaves dull, tired-looking skin fresh, hydrated and radiant without stripping.",
+    ingredientsLabel: "Key ingredients",
+    ingredients: "Glutathione; Licorice Root Extract; Alpha Arbutin; Aloe Vera Juice; Witch Hazel Extract; Niacinamide (Vitamin B3).",
+    directions: "After cleansing, apply toner to a cotton pad or your palm. Gently sweep across the face and neck. Let absorb before applying serum or moisturizer. Use morning and night for best results. Always follow with SPF during the day.\n\nShelf life: 12 months after opening.",
+    disclaimer: "For external use only. Avoid contact with eyes. Patch test prior to full use if you have sensitive skin. If irritation occurs, discontinue use and consult a physician. This product contains brightening ingredients; always use sunscreen during the day. Keep out of reach of children.",
   },
   {
     ...pending,
@@ -413,18 +429,19 @@ export const products: Product[] = [
     name: "Radiance Booster Serum",
     category: "face",
     price: "$55.00",
-    size: "100 mL",
+    size: "4 fl oz",
     allowBag: true,
     tagline: "Intensive Brightening Complex",
     image: "/products/purete-radiance-booster-serum-01-bottle.webp",
     images: [
-      { src: "/products/purete-radiance-booster-serum-01-bottle.webp", alt: "PURETÉ Radiance Booster Serum in a white 100 mL bottle with a gold pump", width: 1122, height: 1402 },
+      { src: "/products/purete-radiance-booster-serum-01-bottle.webp", alt: "PURETÉ Radiance Booster Serum in a white 4 fl oz bottle with a gold pump", width: 1122, height: 1402 },
       { src: "/products/purete-radiance-booster-serum-02-texture.webp", alt: "Radiance Booster Serum beside clear serum drops on stone", width: 1122, height: 1402 },
       { src: "/products/purete-radiance-booster-serum-03-application.webp", alt: "Woman dispensing Radiance Booster Serum into her palm", width: 1122, height: 1402 },
     ],
-    description: "A brightening serum for uneven-looking skin on the face, neck and décolleté. The formula pairs reduced glutathione, tranexamic acid and alpha arbutin with glycerin and hyaluronic acid for a hydrated, radiant look.",
-    ingredients: "Selected ingredients only: Bilberry extract, reduced glutathione, tranexamic acid, bakuchiol, ascorbic acid, glycerin, niacinamide, kojic acid, Centella asiatica, mulberry root extract, hyaluronic acid and alpha arbutin. Contains fragrance.",
-    directions: "Patch test before first use. After cleansing, apply to areas of uneven tone on the face, neck and décolleté. Follow with moisturizer and use sunscreen in the morning.",
+    description: "A lightweight, fast-absorbing serum for the face and body, formulated with kojic acid and glutathione. It helps stubborn dark spots, post-acne marks and uneven-looking discoloration appear less visible, leaving skin glowing and refreshed. Suitable for areas including the face, neck, elbows, knees, underarms, bikini line and inner thighs.",
+    ingredientsLabel: "Selected ingredients",
+    ingredients: "Bilberry extract, reduced glutathione, tranexamic acid, bakuchiol, ascorbic acid, glycerin, niacinamide, kojic acid, Centella asiatica, mulberry root extract, hyaluronic acid and alpha arbutin. Contains fragrance.",
+    directions: "Patch test before first use. After cleansing, apply to areas of uneven tone on the face or body. Follow with moisturizer and use sunscreen in the morning.",
   },
   {
     ...pending,

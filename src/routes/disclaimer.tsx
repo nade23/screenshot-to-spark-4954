@@ -8,9 +8,9 @@ export const Route = createFileRoute("/disclaimer")({
     meta: [
       { property: "og:url", content: pageURL("/disclaimer") },
       { title: "Product Disclaimer — PURETÉ" },
-      { name: "description", content: "PURETÉ general skincare information; product-specific safety guidance awaits owner approval." },
+      { name: "description", content: "PURETÉ general skincare information and confirmed product-specific directions, warnings and care guidance." },
       { property: "og:title", content: "Product Disclaimer — PURETÉ" },
-      { property: "og:description", content: "PURETÉ general skincare information; product-specific safety guidance awaits owner approval." },
+      { property: "og:description", content: "PURETÉ general skincare information and confirmed product-specific directions, warnings and care guidance." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,12 +19,12 @@ export const Route = createFileRoute("/disclaimer")({
 });
 
 const sections = [
-  { t: "Cosmetic products", d: "The planned collection is skincare, not medical advice. No medical treatment claims are made. OWNER TO CONFIRM — approved product classification and compliant label wording for each formula." },
-  { t: "Patch test", d: "OWNER TO CONFIRM — product-specific patch-test method and timing with the approved formula and safety guidance. Do not use products without their approved directions; stop use if irritation occurs and seek professional advice." },
+  { t: "Cosmetic products", d: "PURETÉ skincare descriptions address cosmetic appearance and are not medical advice. No medical treatment claims are made. Dietary supplements are identified separately and include their own disclaimer." },
+  { t: "Patch test", d: "Where directed on a product page or label, perform a patch test before full use. Do not use a product without its confirmed directions; stop use if irritation occurs and seek professional advice." },
   { t: "Individual results", d: "Every skin is unique. Individual results may vary, and no specific outcome is guaranteed." },
   { t: "Ingredients & sensitivities", d: "Please review the full ingredient list for each product before use, particularly if you have known allergies or sensitivities. Consult a dermatologist or physician with any concerns, including use during pregnancy or alongside prescription skincare." },
-  { t: "External use only", d: "OWNER TO CONFIRM — approved external-use, eye-contact, child-safety, and other warnings for each product. The current catalog has no confirmed usage directions." },
-  { t: "Storage", d: "OWNER TO CONFIRM — formula-specific storage requirements and shelf life after opening; no storage directions or duration are confirmed." },
+  { t: "External use only", d: "Follow each product’s confirmed external-use, eye-contact, child-safety and other warnings on its product page and label. Dietary supplements have separate directions and warnings; never apply them to the skin." },
+  { t: "Storage", d: "Follow the formula-specific storage requirements and shelf-life information on each product page and label. Where no shelf life is stated, none has been confirmed." },
 ];
 
 function Disclaimer() {
@@ -35,7 +35,7 @@ function Disclaimer() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         Using your skincare with care.
       </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Prelaunch policy — purchasing is unavailable. OWNER TO CONFIRM fields require approval before sales open.</p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Review the directions, ingredients and warnings on each product page and its physical label before use. Product details are shown only where confirmed.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

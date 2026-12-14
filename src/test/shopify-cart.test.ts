@@ -16,6 +16,14 @@ describe("Shopify purchase rules", () => {
     expect(purchasableVariant({ ...product, slug: "unmapped" }, [remote])).toBeUndefined();
     expect(purchasableVariant(product, [{ ...remote, variants: { nodes: [variant, variant] } }])).toBeUndefined();
   });
+  it("rejects the toner’s old 200 mL Shopify variant after the owner confirmed 180 mL", () => {
+    const toner = getProduct("face-toner")!;
+    const oldVariant = { id: "gid://shopify/ProductVariant/68203875729723", title: "6.76 fl oz / 200 mL", availableForSale: true, price: { amount: "35.99", currencyCode: "USD" } };
+    const oldRemote: ShopifyProduct = { id: shopifyProductIds[toner.slug]!, title: toner.name, variants: { nodes: [oldVariant] } };
+    expect(toner.size).toBe("6 fl oz / 180 mL");
+    expect(purchasableVariant(toner, [oldRemote])).toBeUndefined();
+    expect(purchasableVariant(toner, [{ ...oldRemote, variants: { nodes: [{ ...oldVariant, title: toner.size! }] } }])?.id).toBe(oldVariant.id);
+  });
   it("creates an API cart then updates the same line, never a manual checkout permalink", async () => {
     vi.mocked(changeShopifyCart).mockResolvedValueOnce(cart()).mockResolvedValueOnce(cart(2));
     expect(await useCartStore.getState().add(product.slug, 1, [remote])).toBe(true);

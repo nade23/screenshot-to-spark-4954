@@ -62,3 +62,8 @@
 - [ ] Restore the main website at pureteskin.com — owner delegated the choice; retain the Lovable website on the main address and Shopify on checkout.pureteskin.com. Latest live check: root A is still 23.227.38.65 and now 301-redirects to checkout.pureteskin.com (Shopify primary_domain_redirection); www CNAMEs to shops.myshopify.com. Owner to set the root @ A record and the www record back to 185.158.133.1 at Namecheap and keep the checkout CNAME on shops.myshopify.com.
 - [x] Verify the checkout page opens in a browser — checkout.pureteskin.com/checkouts/… loaded "Checkout - Purete" with Baobab Body Oil 4 fl oz, $65.99 subtotal and total, and a working Pay now control; SHOPIFY_CHECKOUT_READY is now true.
 - [ ] Enable Booster Serum and Body Lotion only after matching active Shopify records are available; do not create or change production products without approval.
+
+## Owner-supplied product descriptions
+- [x] Add the six supplied descriptions with appearance-focused wording, ingredient lists, directions and warnings; no gummy dose invented and optional SPF 15 not claimed. Phone/desktop checks passed for all six pages; 27 targeted tests passed.
+- [x] Change Glow Toner to the owner-confirmed 180 mL / 6 fl oz and recheck Shopify without changing the live store: Shopify still lists 6.76 fl oz / 200 mL, so the size guard rejects purchase until the records match.
+- [x] Change Radiance Booster Serum to the owner-confirmed 4 fl oz; it remains unavailable because no matching active Shopify product is mapped.

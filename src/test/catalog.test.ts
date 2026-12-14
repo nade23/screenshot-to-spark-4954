@@ -44,14 +44,13 @@ describe("PURETÉ catalog", () => {
       "50 g",
       "60 gummies",
       "8 fl oz / 237 mL",
-      "6.76 fl oz / 200 mL",
+      "6 fl oz / 180 mL",
       "3 fl oz / 90 mL",
-      "100 mL",
+      "4 fl oz",
       "8 fl oz / 236 mL",
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
-    expect(getProduct("glutathione-gummies")?.description).toBe("Dietary supplement");
   });
   it("contains the thirteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(

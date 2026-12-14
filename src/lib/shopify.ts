@@ -55,6 +55,7 @@ export function purchasableVariant(product: Product | undefined, catalog: Shopif
   if (!remote || remote.variants.nodes.length !== 1) return undefined;
   const variant = remote.variants.nodes[0];
   if (!variant?.availableForSale || variant.price.currencyCode !== "USD" || !Number.isFinite(Number(variant.price.amount)) || Number(variant.price.amount) <= 0) return undefined;
+  if (variant.title !== "Default Title" && variant.title !== product.size) return undefined;
   if (product.price !== "$" + Number(variant.price.amount).toFixed(2)) return undefined;
   return variant;
 }
