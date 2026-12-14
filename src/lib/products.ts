@@ -211,8 +211,11 @@ export const products: Product[] = [
       },
     ],
     size: "250 g",
-    description: null,
-    ingredients: null,
+    description: "Experience radiant skin with Pureté’s Blue Nila Face Scrub — a luxurious exfoliating treatment infused with ancient Blue Nila, antioxidant-rich Vitamin E, and powerful Glutathione. Designed to refine skin texture, help dark spots appear less visible, and restore brightness, this scrub delivers both gentle exfoliation and deep nourishment. The velvety texture polishes away dullness, leaving your skin visibly smoother, clearer, and glowing with every use.",
+    ingredientsLabel: "Key ingredients",
+    ingredients: "Blue Nila Powder – Soothes skin, brightens dullness, and gently purifies pores.\n\nVitamin E – A potent antioxidant that supports moisture retention.\n\nGlutathione – Helps hyperpigmentation and dark spots appear less visible, promoting a more even-looking tone.\n\nFine Apricot Seed Powder – Gently exfoliates dead skin cells for a smoother texture.\n\nAloe Vera Extract – Hydrates and soothes the skin during exfoliation.\n\nJojoba Oil – Softens and conditions the skin, restoring suppleness post-scrub.\n\nGlycerin – Helps lock in moisture and supports a healthy skin barrier.",
+    directions: "Cleanse face with lukewarm water.\n\nApply a small amount of scrub to damp skin.\n\nGently massage in circular motions for 1–2 minutes, avoiding the eye area.\n\nRinse thoroughly with warm water.\n\nPat dry and follow with a toner or moisturizer.\n\nUse 2–3 times per week for best results.",
+    disclaimer: "For external use only.\n\nPerform a patch test before first use to check for allergic reactions.\n\nAvoid direct contact with eyes. If contact occurs, rinse thoroughly.\n\nIf irritation or redness occurs, discontinue use.\n\nNot recommended for use on broken or irritated skin.\n\nStore in a cool, dry place, away from direct sunlight.\n\nKeep out of reach of children.",
   },
   {
     ...pending,
@@ -351,8 +354,10 @@ export const products: Product[] = [
       },
     ],
     size: "8 fl oz / 237 mL",
-    description: null,
-    ingredients: null,
+    description: "Reveal your skin’s natural glow with Pureté Papaya Glutathione Brightening Foam — a luxurious, rich foaming body wash infused with papaya enzymes and glutathione. This brightening formula helps exfoliate dull skin, deeply cleanse pores, and even out the look of skin tone for a smooth, radiant finish. Perfect for anyone seeking a glow-up in the shower.\n\nGentle enough for daily use.\nSmells like tropical fruit and sunshine.",
+    ingredientsLabel: "Benefits",
+    ingredients: "Brightens and evens the look of skin tone\n\nHelps dark spots and discoloration appear less visible\n\nGently exfoliates with fruit enzymes\n\nNourishes and hydrates for soft, glowing skin\n\nNon-drying formula, perfect for daily use",
+    disclaimer: "For external use only. Avoid contact with eyes. If irritation occurs, discontinue use. Always do a patch test before first full use.",
   },
   {
     ...pending,
@@ -420,8 +425,9 @@ export const products: Product[] = [
       }
     ],
     size: "3 fl oz / 90 mL",
-    description: null,
-    ingredients: null,
+    description: "Protect. Glow.\n\nPureté Glow Sunscreen is your daily defense against sun damage and dull, uneven skin. This SPF 50 formula helps dark spots appear less visible, evens the look of skin tone, and leaves a soft, luminous glow — all without a greasy or chalky finish.\n\nEnriched with brightening botanicals and mineral sun blockers, it acts as a glow-boosting shield. Perfect for all skin tones seeking a smooth and protected complexion.",
+    ingredientsLabel: "Key benefits",
+    ingredients: "SPF 50 Broad-Spectrum sun protection\n\nBrightening ingredients\n\nHydrates + Evens Skin Tone\n\nGlowy finish (no shimmer, no grease)\n\nNo white cast – invisible on all skin tones\n\nPerfect under makeup or alone",
   },
   {
     ...pending,

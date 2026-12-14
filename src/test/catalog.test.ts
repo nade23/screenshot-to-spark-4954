@@ -73,7 +73,7 @@ describe("PURETÉ catalog", () => {
     expect(new Set(products.map((p) => p.slug)).size).toBe(13);
   });
 
-  it("shows the three body wash photos and preserves pending product details", () => {
+  it("shows the three body wash photos and the owner's supplied details", () => {
     const product = getProduct("papaya-glutathione-brightening-foam-body-wash");
     expect(product?.images.map((photo) => photo.src)).toEqual([
       "/products/purete-papaya-glutathione-brightening-foam-body-wash-01-bottle.webp",
@@ -83,9 +83,30 @@ describe("PURETÉ catalog", () => {
     expect(product?.image).toBe(product?.images[0]?.src);
     expect(product?.size).toBe("8 fl oz / 237 mL");
     expect(product?.price).toBe("$25.99");
-    expect(product?.ingredients).toBeNull();
-    expect(product?.description).toBeNull();
+    expect(product?.description).toContain("infused with papaya enzymes and glutathione");
+    expect(product?.ingredients).toContain("Gently exfoliates with fruit enzymes");
+    expect(product?.disclaimer).toBe("For external use only. Avoid contact with eyes. If irritation occurs, discontinue use. Always do a patch test before first full use.");
+    expect(product?.directions).toBeNull();
     expect(product?.available).toBe(false);
+  });
+  it("adds the supplied Blue Nila ingredients, directions and warnings", () => {
+    const product = getProduct("blue-nila-face-scrub");
+    expect(product?.description).toContain("luxurious exfoliating treatment infused with ancient Blue Nila");
+    expect(product?.ingredientsLabel).toBe("Key ingredients");
+    expect(product?.ingredients).toContain("Fine Apricot Seed Powder – Gently exfoliates dead skin cells");
+    expect(product?.directions).toContain("Gently massage in circular motions for 1–2 minutes, avoiding the eye area.");
+    expect(product?.directions).toContain("Use 2–3 times per week for best results.");
+    expect(product?.disclaimer).toContain("Not recommended for use on broken or irritated skin.");
+  });
+  it("adds the supplied sunscreen benefits without whitening or lightening claims", () => {
+    const product = getProduct("glow-sunscreen");
+    expect(product?.description).toContain("Protect. Glow.");
+    expect(product?.description).toContain("mineral sun blockers");
+    expect(product?.ingredientsLabel).toBe("Key benefits");
+    expect(product?.ingredients).toContain("SPF 50 Broad-Spectrum sun protection");
+    expect(product?.ingredients).toContain("No white cast – invisible on all skin tones");
+    expect(product?.directions).toBeNull();
+    expect(`${product?.description} ${product?.ingredients}`.toLowerCase()).not.toMatch(/whitening|lightening|bleach/);
   });
   it("preserves prelaunch availability even with approved prices", () => {
     for (const p of products) {
