@@ -3,7 +3,7 @@
 ## Vitiligo Care education
 - [x] Add the dedicated educational page, authentic photographer-credited portraits, AAD resources, medical disclaimer, FAQs and separate navigation without changing products or checkout.
 - [x] Store consent-only interest-list signups securely, notify the project owner, and show newest signups in the existing admin inbox.
-- [ ] Verify the complete page, navigation, consent validation and a real test signup on phone and desktop; remove only the test record after verification.
+- [x] Verify the complete page, navigation, consent validation and a real test signup on phone and desktop; confirmed storage, owner email and admin-inbox display, then removed only the test record.
 
 ## Temporary collection visibility
 - [x] Hide the four kit collections on the homepage, in navigation and in kit query views; preserve their records and individual products.
