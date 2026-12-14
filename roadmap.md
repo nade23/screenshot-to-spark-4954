@@ -59,9 +59,12 @@
 - [x] Record the owner's approval to prepare checkout.pureteskin.com while preserving the main website; confirmed DNS is externally managed and Shopify documents a separate checkout subdomain.
 - [x] Read the owner's Shopify screenshot: checkout.pureteskin.com is added, DNS points to Shopify, TLS certificate provisioned, live in 4 of 6 regions (Namecheap-managed).
 - [x] Make checkout.pureteskin.com the Primary domain in Shopify Domains — verified 14 Dec 2026: a test bag now returns a checkoutUrl on checkout.pureteskin.com.
-- [ ] Restore the main website at pureteskin.com — owner delegated the choice; retain the Lovable website on the main address and Shopify on checkout.pureteskin.com. Latest live check: root A is still 23.227.38.65 and now 301-redirects to checkout.pureteskin.com (Shopify primary_domain_redirection); www CNAMEs to shops.myshopify.com. Owner to set the root @ A record and the www record back to 185.158.133.1 at Namecheap and keep the checkout CNAME on shops.myshopify.com.
+- [ ] Restore the main website at pureteskin.com — owner delegated the choice; retain the Lovable website on the main address and Shopify on checkout.pureteskin.com. Namecheap authoritative nameservers and public resolvers checked again 14 Dec 2026 at 02:00 UTC: root A remains 23.227.38.65 and www remains a CNAME to shops.myshopify.com, despite the owner saving changes; checkout.pureteskin.com correctly remains a CNAME to shops.myshopify.com. Owner still needs the root @ A record and www A record set to 185.158.133.1 at Namecheap.
 - [x] Verify the checkout page opens in a browser — checkout.pureteskin.com/checkouts/… loaded "Checkout - Purete" with Baobab Body Oil 4 fl oz, $65.99 subtotal and total, and a working Pay now control; SHOPIFY_CHECKOUT_READY is now true.
 - [ ] Enable Booster Serum and Body Lotion only after matching active Shopify records are available; do not create or change production products without approval.
+
+## Product gallery caption
+- [x] Remove the visible “Photograph … of … · Swipe to explore” caption from every product gallery while retaining accessible slide labels and thumbnail controls; all 13 product pages verified on phone and desktop with no overflow or runtime errors; 41 tests and typecheck pass.
 
 ## Owner-supplied product descriptions
 - [x] Add the six supplied descriptions with appearance-focused wording, ingredient lists, directions and warnings; no gummy dose invented and optional SPF 15 not claimed. Phone/desktop checks passed for all six pages; 27 targeted tests passed.

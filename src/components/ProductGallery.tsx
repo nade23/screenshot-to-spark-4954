@@ -51,13 +51,6 @@ export function ProductGallery({ product }: { product: Product }) {
           </div>
         ))}
       </div>
-      <p
-        aria-live="polite"
-        aria-atomic="true"
-        className="mt-3 text-center text-sm text-muted-foreground"
-      >
-        Photograph {active + 1} of {product.images.length} · Swipe to explore
-      </p>
       <div
         role="group"
         aria-label="Choose product photograph"
