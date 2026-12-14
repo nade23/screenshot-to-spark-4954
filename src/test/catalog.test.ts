@@ -29,11 +29,19 @@ describe("PURETÉ catalog", () => {
       "Night Renewal Cream",
     ]);
   });
+  it("uses the owner's three champagne Peeling Oil photographs in the supplied order", () => {
+    expect(getProduct("exfoliating-peeling-oil")?.images.map((image) => image.src)).toEqual([
+      "/products/purete-extra-exfoliating-peeling-oil-01-bottle-champagne.webp",
+      "/products/purete-extra-exfoliating-peeling-oil-02-lifestyle-champagne.webp",
+      "/products/purete-extra-exfoliating-peeling-oil-03-texture-champagne.webp",
+    ]);
+  });
   it("uses all 44 local originals, with matching covers and the rest in filename order", () => {
     expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
     expect(new Set(photos).size).toBe(44);
     const covers: Record<string, string> = {
+      "exfoliating-peeling-oil": "-01-bottle-champagne.webp",
       "night-repair-facial-oil": "-04-vanity.webp",
       "strong-dark-knuckle-serum": "-04-sunlight.webp",
       "body-lotion": "-01-vanity.webp",
