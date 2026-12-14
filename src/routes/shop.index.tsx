@@ -109,7 +109,7 @@ function Shop() {
 const concerns: Record<string, string[]> = {
   Hydration: ["body-lotion", "radiant-day-cream", "night-renewal-cream", "baobab-body-oil"],
   Radiance: ["body-lotion", "radiance-booster-serum", "radiant-day-cream", "glow-sunscreen", "blue-nila-face-scrub"],
-  "Uneven-looking tone": ["strong-dark-knuckle-serum", "face-toner", "radiance-booster-serum", "body-lotion"],
+  "Uneven-looking tone": ["strong-dark-knuckle-serum", "face-toner", "radiance-booster-serum", "body-lotion", "even-tone-underarm-body-cream"],
   "Body care": homepageProducts.filter((p) => p.category === "body").map((p) => p.slug),
 };
 

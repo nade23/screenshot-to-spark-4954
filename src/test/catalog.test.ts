@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { products, homepageProducts, featuredProducts, getProduct } from "@/lib/products";
+import { canAddToBag, products, homepageProducts, featuredProducts, getProduct } from "@/lib/products";
 
 describe("PURETÉ catalog", () => {
   it("displays every homepage product in the owner's requested order using shared records", () => {
@@ -17,6 +17,7 @@ describe("PURETÉ catalog", () => {
       "Baobab Body Oil",
       "Night Repair Facial Oil",
       "Blue Nila Face Scrub",
+      "Even Tone Underarm & Body Cream",
     ]);
     expect(new Set(homepageProducts).size).toBe(products.length);
     for (const product of homepageProducts) expect(product).toBe(getProduct(product.slug));
@@ -36,10 +37,10 @@ describe("PURETÉ catalog", () => {
       "/products/purete-extra-exfoliating-peeling-oil-03-texture-champagne.webp",
     ]);
   });
-  it("uses all 44 local originals, with matching covers and the rest in filename order", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4]);
+  it("uses all 47 local originals, with matching covers and the rest in filename order", () => {
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
-    expect(new Set(photos).size).toBe(44);
+    expect(new Set(photos).size).toBe(47);
     const covers: Record<string, string> = {
       "exfoliating-peeling-oil": "-01-bottle-champagne.webp",
       "night-repair-facial-oil": "-04-vanity.webp",
@@ -57,7 +58,7 @@ describe("PURETÉ catalog", () => {
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {
     expect(products.filter((p) => p.category === "face")).toHaveLength(7);
-    expect(products.filter((p) => p.category === "body")).toHaveLength(5);
+    expect(products.filter((p) => p.category === "body")).toHaveLength(6);
     expect(products.filter((p) => p.category === "supplement").map((p) => p.name)).toEqual([
       "Glutathione Gummies",
     ]);
@@ -75,11 +76,12 @@ describe("PURETÉ catalog", () => {
       "3 fl oz / 90 mL",
       "4 fl oz",
       "8 fl oz / 236 mL",
+      "3.4 fl oz / 100 mL",
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
   });
-  it("contains the thirteen catalog products with unique slugs", () => {
+  it("contains the fourteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [
         "Extra Exfoliating Peeling Oil",
@@ -95,9 +97,18 @@ describe("PURETÉ catalog", () => {
         "Papaya Glutathione Brightening Foam Body Wash",
         "Radiance Booster Serum",
         "Brightening Body Lotion",
+        "Even Tone Underarm & Body Cream",
       ].sort(),
     );
-    expect(new Set(products.map((p) => p.slug)).size).toBe(13);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(14);
+  });
+
+  it("lists the 100 mL Even Tone cream for discovery without enabling orders", () => {
+    const cream = getProduct("even-tone-underarm-body-cream");
+    expect(cream?.ingredientsLabel).toBe("Key ingredients");
+    expect(cream?.category).toBe("body");
+    expect(cream?.images).toHaveLength(3);
+    expect(canAddToBag(cream)).toBe(false);
   });
 
   it("shows the three body wash photos and the owner's supplied details", () => {

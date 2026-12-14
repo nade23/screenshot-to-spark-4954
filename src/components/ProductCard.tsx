@@ -28,10 +28,10 @@ export function ProductCard({ product }: { product: Product }) {
           size="luxury"
           className="mt-4 w-full px-2 disabled:opacity-100"
           disabled={!canAdd || busy}
-          aria-label={`Add ${productName} to cart`}
+          aria-label={product.allowBag === false ? `${productName} coming soon` : `Add ${productName} to cart`}
           onClick={() => add(product.slug, 1)}
         >
-          {busy && canAdd ? "Updating bag…" : "Add to cart"}
+          {product.allowBag === false ? "Coming soon" : busy && canAdd ? "Updating bag…" : "Add to cart"}
         </Button>
       )}
     </article>

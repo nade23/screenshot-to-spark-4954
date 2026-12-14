@@ -468,6 +468,27 @@ export const products: Product[] = [
     description: "A daily body moisturizer for a hydrated, radiant look. PURETÉ Brightening Body Lotion helps skin look more even in tone and comes in an 8 fl oz bottle with a gold dispensing cap.",
     ingredients: null,
   },
+  {
+    ...pending,
+    slug: "even-tone-underarm-body-cream",
+    name: "Even Tone Underarm & Body Cream",
+    category: "body",
+    tagline: "Niacinamide + Collagen",
+    size: "3.4 fl oz / 100 mL",
+    price: "$39.99",
+    allowBag: false,
+    image: "/products/purete-even-tone-01-tube.webp",
+    images: [
+      { src: "/products/purete-even-tone-01-tube.webp", alt: "PURETÉ Even Tone Underarm & Body Cream in a white 100 mL tube with a forest-green label and gold cap", width: 1122, height: 1402 },
+      { src: "/products/purete-even-tone-02-application.webp", alt: "A woman gently massaging PURETÉ Even Tone cream onto her elbow", width: 1122, height: 1402 },
+      { src: "/products/purete-even-tone-03-texture.webp", alt: "A swipe of white cream beside the PURETÉ Even Tone tube on pale stone", width: 1122, height: 1402 },
+    ],
+    description: "Discover targeted body care for a smoother, more even-looking glow. Enriched with niacinamide, collagen, vitamin C and shea tree extract, PURETÉ Even Tone Underarm & Body Cream helps improve the appearance of uneven skin tone while providing nourishing moisture.\n\nDesigned for underarms, elbows and knees, this cream leaves skin feeling soft, conditioned and visibly refreshed.",
+    ingredientsLabel: "Key ingredients",
+    ingredients: "Niacinamide, collagen, vitamin C, glabridin and shea tree extract.",
+    directions: "Apply to clean, dry skin on the targeted areas. Gently massage until fully absorbed.",
+    disclaimer: "For external use only. Perform a patch test before first use. Avoid contact with eyes. Discontinue use if irritation occurs. Store in a cool, dry place away from direct sunlight and out of reach of children.",
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
@@ -487,6 +508,7 @@ export const homepageProducts = [
   "baobab-body-oil",
   "night-repair-facial-oil",
   "blue-nila-face-scrub",
+  "even-tone-underarm-body-cream",
 ].map(getProduct).filter((p): p is Product => Boolean(p));
 export const canPurchase = (product: Product | undefined): product is Product =>
   Boolean(
