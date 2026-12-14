@@ -20,6 +20,7 @@ export const shopifyProductIds: Record<string, string> = {
   "glutathione-gummies": "gid://shopify/Product/15579433337147",
   "papaya-glutathione-brightening-foam-body-wash": "gid://shopify/Product/15579433369915",
   "face-toner": "gid://shopify/Product/15579433435451",
+  "turmeric-kojic-acid-cleansing-pads": "gid://shopify/Product/15582104977723",
   "even-tone-underarm-body-cream": "gid://shopify/Product/15581861675323",
   "body-lotion": "gid://shopify/Product/15581887299899",
   "radiance-booster-serum": "gid://shopify/Product/15581887201595",

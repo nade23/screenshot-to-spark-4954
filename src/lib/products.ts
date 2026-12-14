@@ -489,6 +489,46 @@ export const products: Product[] = [
     directions: "Apply to clean, dry skin on the targeted areas. Gently massage until fully absorbed.",
     disclaimer: "For external use only. Perform a patch test before first use. Avoid contact with eyes. Discontinue use if irritation occurs. Store in a cool, dry place away from direct sunlight and out of reach of children.",
   },
+  {
+    ...pending,
+    slug: "turmeric-kojic-acid-cleansing-pads",
+    name: "Turmeric & Kojic Acid Cleansing Pads",
+    category: "face",
+    tagline: "Pre-soaked facial cleansing pads",
+    price: "$29.99",
+    size: "50 pads",
+    allowBag: true,
+    image: "/products/purete-turmeric-pads-01-jar.webp",
+    images: [
+      {
+        "src": "/products/purete-turmeric-pads-01-jar.webp",
+        "alt": "PURETÉ Turmeric & Kojic Acid Cleansing Pads, 50-pad jar",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "src": "/products/purete-turmeric-pads-02-texture.webp",
+        "alt": "A textured golden pad lifted from the open jar",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "src": "/products/purete-turmeric-pads-03-vanity.webp",
+        "alt": "A woman holding the jar and using a pad on her cheek in daylight",
+        "width": 1122,
+        "height": 1402
+      },
+      {
+        "src": "/products/purete-turmeric-pads-04-application.webp",
+        "alt": "A woman in a linen shirt demonstrating the cleansing pad",
+        "width": 1122,
+        "height": 1402
+      }
+    ],
+    description: "Each jar holds 50 textured facial pads pre-soaked in a cleansing formula with turmeric extract and kojic acid. No separate cotton rounds needed.",
+    ingredientsLabel: "Selected ingredients",
+    ingredients: "Turmeric extract and kojic acid.",
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
@@ -509,6 +549,7 @@ export const homepageProducts = [
   "night-repair-facial-oil",
   "blue-nila-face-scrub",
   "even-tone-underarm-body-cream",
+  "turmeric-kojic-acid-cleansing-pads",
 ].map(getProduct).filter((p): p is Product => Boolean(p));
 export const canPurchase = (product: Product | undefined): product is Product =>
   Boolean(

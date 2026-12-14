@@ -18,6 +18,7 @@ describe("PURETÉ catalog", () => {
       "Night Repair Facial Oil",
       "Blue Nila Face Scrub",
       "Even Tone Underarm & Body Cream",
+      "Turmeric & Kojic Acid Cleansing Pads",
     ]);
     expect(new Set(homepageProducts).size).toBe(products.length);
     for (const product of homepageProducts) expect(product).toBe(getProduct(product.slug));
@@ -37,10 +38,10 @@ describe("PURETÉ catalog", () => {
       "/products/purete-extra-exfoliating-peeling-oil-03-texture-champagne.webp",
     ]);
   });
-  it("uses all 47 local originals, with matching covers and the rest in filename order", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3]);
+  it("uses all 51 local originals, with matching covers and the rest in filename order", () => {
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
-    expect(new Set(photos).size).toBe(47);
+    expect(new Set(photos).size).toBe(51);
     const covers: Record<string, string> = {
       "exfoliating-peeling-oil": "-01-bottle-champagne.webp",
       "night-repair-facial-oil": "-04-vanity.webp",
@@ -57,7 +58,7 @@ describe("PURETÉ catalog", () => {
     }
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {
-    expect(products.filter((p) => p.category === "face")).toHaveLength(7);
+    expect(products.filter((p) => p.category === "face")).toHaveLength(8);
     expect(products.filter((p) => p.category === "body")).toHaveLength(6);
     expect(products.filter((p) => p.category === "supplement").map((p) => p.name)).toEqual([
       "Glutathione Gummies",
@@ -77,11 +78,12 @@ describe("PURETÉ catalog", () => {
       "4 fl oz / 118 mL",
       "8 fl oz / 236 mL",
       "3.4 fl oz / 100 mL",
+      "50 pads",
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
   });
-  it("contains the fourteen catalog products with unique slugs", () => {
+  it("contains the fifteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [
         "Extra Exfoliating Peeling Oil",
@@ -98,9 +100,10 @@ describe("PURETÉ catalog", () => {
         "Radiance Booster Serum",
         "Brightening Body Lotion",
         "Even Tone Underarm & Body Cream",
+        "Turmeric & Kojic Acid Cleansing Pads",
       ].sort(),
     );
-    expect(new Set(products.map((p) => p.slug)).size).toBe(14);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(15);
   });
 
   it("allows the 100 mL Even Tone cream in the shopping bag", () => {
