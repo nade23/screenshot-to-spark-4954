@@ -8,9 +8,9 @@ export const Route = createFileRoute("/privacy")({
     meta: [
       { property: "og:url", content: pageURL("/privacy") },
       { title: "Privacy Policy — PURETÉ" },
-      { name: "description", content: "PURETÉ draft privacy information for browsing and product enquiries before launch." },
+      { name: "description", content: "How PURETÉ handles information when you browse, use the Concierge or place an order." },
       { property: "og:title", content: "Privacy Policy — PURETÉ" },
-      { property: "og:description", content: "PURETÉ draft privacy information for browsing and product enquiries before launch." },
+      { property: "og:description", content: "How PURETÉ handles information when you browse, use the Concierge or place an order." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,39 +19,58 @@ export const Route = createFileRoute("/privacy")({
 });
 
 export const privacySections = [
-  { t: "Information you provide", d: "You may provide your email address, questions and other information when contacting PURETÉ. The product Concierge processes product questions using AI. If you choose to send an unanswered question to the owner, the question, product reference and email address are stored for private review. Please do not include payment details, sensitive health information or other unnecessary personal information. Purchasing is disabled, so checkout does not collect order, payment or shipping details." },
-  { t: "Purposes", d: "Enquiry information is used to process product questions and allow owner review of questions you submit. Information supplied by email may be used to respond to that enquiry. This draft does not establish a marketing subscription or consent to marketing. Additional purposes, if introduced, will be described before launch." },
-  { t: "Browser information, cookies & analytics", d: "Web services may process technical information such as IP address, browser type and request data to deliver the site. Browser storage may support site operation and owner sign-in. Google Analytics is used to record how visitors use the site, including pages viewed, product pages opened, searches made and questions sent to the owner. No advertising tracking or ad-remarketing services are installed. You can prevent this recording through your browser settings. The complete storage and cookie inventory remains under review." },
-  { t: "Service providers", d: "The website and Concierge rely on services for hosting, AI question processing, account access and question storage. Information needed for those features may be processed by those services. Provider identities, contractual safeguards, processing locations and any other sharing practices require confirmation before launch. No payment or shipping service is being offered through checkout." },
-  { t: "Retention", d: "Retention periods for enquiries, submitted questions and account-related information have not been finalized. Policy details to be confirmed before launch. Please contact us about a specific record rather than relying on a promised deletion schedule." },
-  { t: "Security", d: "No internet transmission or storage system can be guaranteed completely secure. Avoid sending sensitive information through product questions or email. This draft does not promise a particular security certification or absolute protection; the final policy will describe confirmed safeguards." },
-  { t: "Your choices & privacy requests", d: "You can browse without submitting a question, choose not to send an unanswered question, and manage browser storage through your browser settings; doing so may affect site features. Contact us to request access, correction or deletion of information you provided, or to ask about other privacy choices. Any legal rights and applicable exceptions depend on the law that applies to you; the final policy will explain the confirmed request process without limiting applicable rights." },
-  { t: "Children’s privacy", d: "Please do not submit personal information about children through the Concierge or email. If you believe a child’s information has been submitted, contact us so the concern can be reviewed. The intended age audience, applicable age thresholds and handling procedures require confirmation before launch." },
-  { t: "Policy updates", d: "This is a pre-launch draft, not a statement that all future practices have been finalized. It may change as the website and services develop. The approved policy and its effective date will be posted here before launch, with notice of material changes where required by applicable law." },
+  {
+    "t": "Shopping and checkout",
+    "d": "When you shop, we use information about the products in your bag to show your selections and help you check out. Shopify handles checkout. Depending on the order, Shopify and its payment partners process contact information, billing and shipping addresses, payment details and order information. We use order details to process purchases, arrange delivery, assist with problems, prevent fraud and maintain business records."
+  },
+  {
+    "t": "Questions and the PURETÉ Concierge",
+    "d": "When you email us, we use your message and contact details to respond. Our product Concierge uses AI to process questions. If you choose to send an unanswered question to us for review, we store your question, the product reference and your email address. Please leave out payment card details, private health information and personal information about children."
+  },
+  {
+    "t": "Cookies, browser storage and analytics",
+    "d": "Your browser can store a cart reference so we can retrieve your bag. Our site and hosting providers may process IP addresses, device and browser information and page requests. We use Google Analytics to understand visits, including product views, searches and whether a question was sent for review. Shopify and its partners may use cookies to operate checkout and help detect fraud.\n\nYou can manage cookies and site data in your browser. Blocking or deleting them may affect your bag and checkout. You can also use the Google Analytics opt-out add-on in supported browsers."
+  },
+  {
+    "t": "Who receives information",
+    "d": "Services that help us host the store, process payments, deliver orders, answer questions and measure site use may receive information needed for those tasks. These include Shopify, payment providers, delivery carriers, Google Analytics and our hosting, email, database and AI providers. We may disclose records to meet legal obligations or address fraud and security issues."
+  },
+  {
+    "t": "Retention and security",
+    "d": "How long we need information depends on the purpose, including fulfilling orders, resolving disputes, answering questions and meeting recordkeeping obligations. No online service can guarantee complete security."
+  },
+  {
+    "t": "Your choices",
+    "d": "To ask about your information, request access, correction or deletion, or report a child’s information submitted in error, email support@pureteskin.com. We may need to verify your identity. Available rights and exceptions depend on where you live. We’ll post changes to this policy here."
+  }
 ];
 
 function Privacy() {
   return (
-    <section className="mx-auto max-w-2xl px-6 pb-28 pt-16 md:pt-28">
-      <p className="eyebrow text-center text-gold">Client Care</p>
-      <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Privacy Policy</h1>
-      <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
-        Your information, treated with care.
-      </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Pre-launch draft. Purchasing is disabled. Policy details to be confirmed before launch.</p>
-      <ol className="mt-16 border-t border-border">
-        {privacySections.map((s, i) => (
-          <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
-            <span className="font-serif italic text-gold">0{i + 1}</span>
-            <div>
-              <h2 className="text-2xl">{s.t}</h2>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground/75">{s.d}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <h2 className="mt-10 text-2xl">Contact for privacy questions</h2>
-      <p className="mt-3 text-[0.95rem] leading-relaxed">Email <a href="mailto:support@pureteskin.com" className="inline-flex min-h-11 items-center break-all underline underline-offset-4">support@pureteskin.com</a> with privacy questions or requests.</p>
+    <section className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+      <p className="eyebrow text-center text-gold">Client care</p>
+      <h1 className="mt-5 text-center text-5xl md:text-6xl">Privacy Policy</h1>
+      <p className="mx-auto my-8 max-w-xl text-center text-lg leading-relaxed">This policy explains how PURETÉ handles information when you browse our store, ask a question or place an order.</p>
+      {privacySections.map(({ t, d }) => (
+        <section key={t} className="border-t border-border py-7">
+          <h2 className="text-2xl">{t}</h2>
+          {d.split("\n\n").map((part) => (
+            <p key={part} className="mt-3 leading-relaxed text-foreground/80">
+              {part.split(/(support@pureteskin\.com|Shipping Policy|Returns & Refunds Policy|Privacy Policy)/).map((word, i) => {
+                const href = links[word];
+                return href ? <a key={i} className="break-words underline underline-offset-4" href={href}>{word}</a> : word;
+              })}
+            </p>
+          ))}
+        </section>
+      ))}
     </section>
   );
 }
+
+const links: Record<string, string> = {
+  "support@pureteskin.com": "mailto:support@pureteskin.com",
+  "Shipping Policy": "/shipping",
+  "Returns & Refunds Policy": "/returns",
+  "Privacy Policy": "/privacy",
+};

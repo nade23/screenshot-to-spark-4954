@@ -1,6 +1,6 @@
 import { pageURL } from "@/lib/seo";
-import { createFileRoute } from "@tanstack/react-router";
-import { CampaignImagePlaceholder } from "@/components/CampaignImagePlaceholder";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { getProduct } from "@/lib/products";
 
 export const Route = createFileRoute("/story")({
   staticData: { sitemap: true },
@@ -20,20 +20,23 @@ export const Route = createFileRoute("/story")({
 });
 
 function Story() {
+  const lotion = getProduct("body-lotion");
   return (
-    <>
-      <section className="mx-auto max-w-4xl px-5 pb-16 pt-20 text-center md:pt-32">
-        <p className="eyebrow text-gold fade-up">Our Story</p>
-        <h1 className="mt-6 text-5xl leading-[1.05] md:text-7xl fade-up">Care that celebrates <em className="italic text-primary">your skin.</em></h1>
-      </section>
-      <section className="mx-auto max-w-6xl px-5 md:px-10">
-        <CampaignImagePlaceholder label="Our Story portrait" casting="One large natural beauty editorial portrait alongside the brand philosophy" className="aspect-[4/5] w-full md:aspect-[16/9]" />
-      </section>
-      <section className="mx-auto max-w-2xl space-y-8 px-5 py-24 text-lg text-foreground/80 md:py-32">
-        <p>PURETÉ believes skincare should celebrate your natural beauty.</p>
-        <p>Our approach brings together thoughtful skincare essentials designed to support hydration, softness, and the appearance of radiant, healthy-looking skin.</p>
-        <p className="border-l border-gold pl-6 font-serif text-3xl italic leading-snug text-primary">Beauty is not about changing who you are. It is about caring for the skin you are in.</p>
-      </section>
-    </>
+    <section className="mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24">
+      <p className="eyebrow text-center text-gold">Our Story</p>
+      <h1 className="mt-5 text-center text-5xl md:text-7xl">A glow that’s yours.</h1>
+      <div className="mt-12 grid items-center gap-10 md:grid-cols-2 md:gap-16">
+        {lotion && <img src={lotion.image} alt="PURETÉ Brightening Body Lotion on a marble vanity" width={1122} height={1402} className="w-full" />}
+        <div className="space-y-5 leading-relaxed">
+          <h2 className="text-3xl">Why I started PURETÉ</h2>
+          <p>I wanted a way to talk about uneven skin tone that made one thing clear. You can want a dark spot to fade and still love the color of your skin.</p>
+          <p>That distinction is at the heart of PURETÉ. When I say “brightening,” I mean the look of fresh, radiant skin in your own natural shade.</p>
+          <p>I also wanted body care to get the same attention we give our faces. That’s why you’ll find care for your hands and body alongside facial oils and creams.</p>
+          <p>If you’re wondering where to start, choose one thing you’d like to care for. Maybe it’s the way your skin feels after a shower, or a patch of uneven tone. Start there, with a routine that fits your day.</p>
+          <p className="font-serif text-xl italic">Founder, PURETÉ</p>
+          <Link to="/shop" search={{}} className="eyebrow link-lux inline-flex min-h-11 items-center">Shop by concern →</Link>
+        </div>
+      </div>
+    </section>
   );
 }

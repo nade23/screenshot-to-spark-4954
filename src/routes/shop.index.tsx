@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { kits, products } from "@/lib/products";
-import { Collection } from "@/components/ProductCard";
+import { kits, homepageProducts } from "@/lib/products";
+import { ProductCard } from "@/components/ProductCard";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: (search: Record<string, unknown>): { kit?: string } =>
@@ -26,14 +27,7 @@ function Shop() {
   const { kit } = Route.useSearch();
   const selected = kits.find((entry) => entry.slug === kit);
   if (kit !== "all" && !selected)
-    return (
-      <Collection
-        eyebrow="Shop"
-        title="The Collection"
-        intro="Considered essentials for hydrated, radiant, even-looking skin."
-        items={products}
-      />
-    );
+    return <ShopByConcern />;
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-24 pt-12 md:px-12 md:pt-20">
@@ -106,6 +100,76 @@ function Shop() {
         <Link className="eyebrow link-lux inline-flex min-h-11 items-center" to="/shop" search={{}}>
           Shop all products
         </Link>
+      </div>
+    </section>
+  );
+}
+
+
+const concerns: Record<string, string[]> = {
+  Hydration: ["body-lotion", "radiant-day-cream", "night-renewal-cream", "baobab-body-oil"],
+  Radiance: ["body-lotion", "radiance-booster-serum", "radiant-day-cream", "glow-sunscreen", "blue-nila-face-scrub"],
+  "Uneven-looking tone": ["strong-dark-knuckle-serum", "face-toner", "radiance-booster-serum", "body-lotion"],
+  "Body care": homepageProducts.filter((p) => p.category === "body").map((p) => p.slug),
+};
+
+const routines = {
+  Morning: [
+    ["Cleanse", "Start with a gentle face cleanser and pat dry."],
+    ["Moisturize", "Choose a daytime moisturizer that suits your skin."],
+    ["Protect", "Finish with broad-spectrum sunscreen rated SPF 30 or higher. Follow its label for application and reapplication."],
+  ],
+  Evening: [
+    ["Cleanse", "Remove makeup, sunscreen and the day’s buildup with a gentle cleanser."],
+    ["Moisturize", "Finish with a moisturizer suited to your skin. Check the label before choosing a night cream with active ingredients."],
+  ],
+};
+
+const choice = "min-h-11 rounded-full border border-primary px-4 text-sm transition-colors hover:bg-primary/10 aria-pressed:bg-primary aria-pressed:text-primary-foreground";
+
+function ShopByConcern() {
+  const [filter, setFilter] = useState("All products");
+  const [time, setTime] = useState<keyof typeof routines>("Morning");
+  const items = homepageProducts.filter((p) => !concerns[filter] || concerns[filter].includes(p.slug));
+  return (
+    <section className="mx-auto max-w-[1440px] px-4 pb-28 pt-12 md:px-12 md:pt-20">
+      <header className="text-center">
+        <p className="eyebrow text-gold">The collection</p>
+        <h1 className="mt-4 text-4xl md:text-6xl">Shop by concern</h1>
+        <details className="mx-auto my-6 max-w-2xl">
+          <summary className="cursor-pointer py-3 underline underline-offset-4">Build a morning or evening routine</summary>
+          <div className="border-y border-border py-6">
+            <h2 className="text-3xl">Start with the basics</h2>
+            <div className="my-5 flex justify-center gap-3">
+              {(["Morning", "Evening"] as const).map((label) => (
+                <button key={label} className={choice} aria-pressed={time === label} onClick={() => setTime(label)}>{label}</button>
+              ))}
+            </div>
+            <ol className="list-decimal space-y-4 pl-6 text-left" aria-live="polite">
+              {routines[time].map(([title, body]) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <p>{body}</p>
+                  {title === "Moisturize" && (
+                    <Link className="underline underline-offset-4" to="/shop/$slug" params={{ slug: time === "Morning" ? "radiant-day-cream" : "night-renewal-cream" }}>
+                      Explore {time === "Morning" ? "Radiant Day Cream" : "Night Renewal Cream"}
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-left text-sm text-muted-foreground">These are general steps. Check the label for product-specific instructions. If the directions are missing or unclear, <Link to="/contact" className="underline">ask us before use</Link>.</p>
+          </div>
+        </details>
+        <div role="group" aria-label="Filter products by concern" className="flex flex-wrap justify-center gap-2">
+          {["All products", ...Object.keys(concerns)].map((label) => (
+            <button key={label} className={choice} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>
+          ))}
+        </div>
+      </header>
+      <p className="eyebrow my-7 border-y border-border py-4 text-center text-muted-foreground" aria-live="polite">{filter} · {items.length} products</p>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-8 md:gap-y-20 lg:grid-cols-4">
+        {items.map((p) => <ProductCard key={p.slug} product={p} />)}
       </div>
     </section>
   );

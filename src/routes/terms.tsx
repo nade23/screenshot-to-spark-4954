@@ -18,40 +18,59 @@ export const Route = createFileRoute("/terms")({
   component: Terms,
 });
 
-const sections = [
-  { t: "Using the website", d: "This site presents the planned PURETÉ collection and accepts product enquiries. Please use it lawfully, provide only information you are entitled to share, and do not interfere with site operation, attempt unauthorized access or misuse enquiry features." },
-  { t: "Availability", d: "Available products can be added to your bag and completed at secure checkout. Browsing a product page or adding to your bag does not place an order or reserve stock. Availability and final charges will be confirmed at checkout." },
-  { t: "Product information", d: "Approved product descriptions, ingredients, directions, sizes and prices will be shared when confirmed. Do not rely on incomplete product pages as instructions or efficacy guarantees. Product information may be corrected or updated before launch; no fictional packshot represents an approved product." },
-  { t: "Purchase terms", d: "Please review the Shipping Policy and Returns & Refunds Policy before purchasing. All sales are final, subject to the replacement exceptions and applicable legal rights described in those policies. Your checkout is handled securely." },
-  { t: "Intellectual property", d: "The PURETÉ name and website materials may be protected by intellectual property law. Viewing the site does not grant permission to reproduce its branding, text or images for commercial use. Contact us about permissions. Ownership and licence details will be confirmed before launch; this draft does not claim exclusive ownership of every third-party asset." },
-  { t: "Third-party services & links", d: "Some features, including the AI product Concierge, rely on third-party services. External websites or services may have their own terms and privacy policies. A link is not a guarantee of third-party content or availability. Review relevant terms before sharing information with a third party." },
-  { t: "Website & skincare disclaimers", d: "The website and Concierge provide general information, not medical advice. AI responses may be incomplete or inaccurate; request clarification rather than treating them as product instructions. Site access may be interrupted, and information may change. This draft makes no product-performance guarantee and does not replace advice from a qualified professional." },
-  { t: "Liability & applicable rights", d: "Responsibility for loss or damage depends on the circumstances and applicable law. This draft does not establish a blanket waiver, a liability cap or an exclusion of rights that cannot lawfully be excluded. Final liability language, legal business identity and any governing-law or dispute terms require review before launch." },
-  { t: "Changes to these terms", d: "These draft terms may be updated as PURETÉ prepares for launch. Updates will be posted here. Nothing in this draft removes rights required by applicable law." },
+const termsSections = [
+  {
+    "t": "Using the store",
+    "d": "Use the site lawfully and provide accurate information you have permission to share. Please do not interfere with the store, attempt unauthorized access or misuse our contact and Concierge features."
+  },
+  {
+    "t": "Orders and payment",
+    "d": "Adding a product to your bag does not reserve stock or place an order. Review the items, quantities, delivery address, price, shipping charges and taxes shown at Shopify checkout before submitting payment. You authorize the payment provider to charge your selected payment method for the total you approve. International orders may incur separate customs charges."
+  },
+  {
+    "t": "Shipping and returns",
+    "d": "Please read our Shipping Policy and Returns & Refunds Policy before ordering. Delivery estimates start at dispatch. If we cannot ship within the promised time, we’ll contact you about the delay and offer the applicable options to wait or cancel for a refund.\n\nAll sales are final, subject to the exceptions in our policies and your rights under applicable law. Please report incorrect, missing, damaged or defective items within 48 hours of delivery."
+  },
+  {
+    "t": "Product information",
+    "d": "Check the product label for ingredients, instructions and warnings. If information is missing or inconsistent, ask us before use. Results vary. Website content and AI-generated Concierge responses are general information and cannot replace professional medical advice. The Concierge can make mistakes."
+  },
+  {
+    "t": "Content and third-party services",
+    "d": "Contact us before using PURETÉ branding, photographs or text commercially. Third-party materials belong to their respective owners. Shopify, payment providers and external websites may have their own terms and privacy policies. See our Privacy Policy for details about data use."
+  },
+  {
+    "t": "Updates and questions",
+    "d": "We may update these terms on this page. Nothing in these terms limits rights that cannot lawfully be excluded. For questions about an order or these terms, contact support@pureteskin.com."
+  }
 ];
 
 function Terms() {
   return (
-    <section className="mx-auto max-w-2xl px-6 pb-28 pt-16 md:pt-28">
-      <p className="eyebrow text-center text-gold">Client Care</p>
-      <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Terms of Service</h1>
-      <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
-        The terms of our maison.
-      </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">Review these terms and our Shipping and Returns & Refunds policies before completing a purchase.</p>
-      <ol className="mt-16 border-t border-border">
-        {sections.map((s, i) => (
-          <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
-            <span className="font-serif italic text-gold">0{i + 1}</span>
-            <div>
-              <h2 className="text-2xl">{s.t}</h2>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-foreground/75">{s.d}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <h2 className="mt-10 text-2xl">Questions about these terms</h2>
-      <a href="mailto:support@pureteskin.com" className="mt-3 inline-flex min-h-11 items-center break-all text-[0.95rem] underline underline-offset-4">support@pureteskin.com</a>
+    <section className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+      <p className="eyebrow text-center text-gold">Client care</p>
+      <h1 className="mt-5 text-center text-5xl md:text-6xl">Terms of Service</h1>
+      <p className="mx-auto my-8 max-w-xl text-center text-lg leading-relaxed">These terms apply when you visit PURETÉ, use the product Concierge or place an order through our store.</p>
+      {termsSections.map(({ t, d }) => (
+        <section key={t} className="border-t border-border py-7">
+          <h2 className="text-2xl">{t}</h2>
+          {d.split("\n\n").map((part) => (
+            <p key={part} className="mt-3 leading-relaxed text-foreground/80">
+              {part.split(/(support@pureteskin\.com|Shipping Policy|Returns & Refunds Policy|Privacy Policy)/).map((word, i) => {
+                const href = links[word];
+                return href ? <a key={i} className="break-words underline underline-offset-4" href={href}>{word}</a> : word;
+              })}
+            </p>
+          ))}
+        </section>
+      ))}
     </section>
   );
 }
+
+const links: Record<string, string> = {
+  "support@pureteskin.com": "mailto:support@pureteskin.com",
+  "Shipping Policy": "/shipping",
+  "Returns & Refunds Policy": "/returns",
+  "Privacy Policy": "/privacy",
+};
