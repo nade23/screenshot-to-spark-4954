@@ -1,5 +1,8 @@
 # Homepage refinements
 
+## Homepage product order
+- [x] Apply the owner's thirteen-product order only to the homepage main grid; exact order verified at 430px and 1280px, 18 catalog tests passed and build OK. Other shopping pages and featured film cards unchanged; nothing published.
+
 ## Safe launch improvements
 - [x] Refine the footer with a compact gold wordmark, balanced Explore / Customer Care / Policies groups and support email; phone, tablet and desktop layouts, all 10 links and no horizontal overflow verified; 24 tests pass, nothing published.
 - [x] Update five footer-linked trust pages with confirmed support email and prelaunch drafts; owner decisions in policy-review.md; five footer/mailto links and layouts verified on phone/desktop, 9 tests passed, no publishing.

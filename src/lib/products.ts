@@ -472,6 +472,22 @@ export const products: Product[] = [
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+// Homepage merchandising order; reuse catalog records without reordering other collections.
+export const homepageProducts = [
+  "exfoliating-peeling-oil",
+  "papaya-glutathione-brightening-foam-body-wash",
+  "strong-dark-knuckle-serum",
+  "body-lotion",
+  "radiance-booster-serum",
+  "glow-sunscreen",
+  "face-toner",
+  "glutathione-gummies",
+  "radiant-day-cream",
+  "night-renewal-cream",
+  "baobab-body-oil",
+  "night-repair-facial-oil",
+  "blue-nila-face-scrub",
+].map(getProduct).filter((p): p is Product => Boolean(p));
 export const canPurchase = (product: Product | undefined): product is Product =>
   Boolean(
     product &&

@@ -1,7 +1,26 @@
 import { describe, it, expect } from "vitest";
-import { products, featuredProducts, getProduct } from "@/lib/products";
+import { products, homepageProducts, featuredProducts, getProduct } from "@/lib/products";
 
 describe("PURETÉ catalog", () => {
+  it("displays every homepage product in the owner's requested order using shared records", () => {
+    expect(homepageProducts.map((p) => p.name)).toEqual([
+      "Extra Exfoliating Peeling Oil",
+      "Papaya Glutathione Brightening Foam Body Wash",
+      "Strong Dark Knuckle Serum",
+      "Brightening Body Lotion",
+      "Radiance Booster Serum",
+      "Glow Sunscreen SPF 50",
+      "Glutathione Face Toner",
+      "Glutathione Gummies",
+      "Radiant Day Cream",
+      "Night Renewal Cream",
+      "Baobab Body Oil",
+      "Night Repair Facial Oil",
+      "Blue Nila Face Scrub",
+    ]);
+    expect(new Set(homepageProducts).size).toBe(products.length);
+    for (const product of homepageProducts) expect(product).toBe(getProduct(product.slug));
+  });
   it("keeps the peeling-oil URL and requested homepage featured products", () => {
     expect(getProduct("exfoliating-peeling-oil")?.name).toBe("Extra Exfoliating Peeling Oil");
     expect(featuredProducts.map((p) => p.name)).toEqual([

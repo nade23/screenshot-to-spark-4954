@@ -1,7 +1,7 @@
 import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
-import { products, featuredProducts, kits } from "@/lib/products";
+import { homepageProducts, featuredProducts, kits } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
@@ -86,7 +86,7 @@ function Index() {
           </nav>
         </div>
         <div className="mx-auto mt-10 grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-10 px-5 md:mt-14 md:grid-cols-3 lg:grid-cols-4 md:gap-x-8 md:gap-y-16 md:px-12">
-          {products.map((p) => (
+          {homepageProducts.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
         </div>
