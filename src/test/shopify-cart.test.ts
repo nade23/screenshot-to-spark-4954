@@ -50,6 +50,7 @@ describe("Shopify purchase rules", () => {
   it("only accepts HTTPS Shopify checkout URLs", () => {
     expect(new URL(formatCheckoutUrl("https://www.pureteskin.com/checkouts/test")).searchParams.get("channel")).toBe("online_store");
     expect(new URL(formatCheckoutUrl("https://www.pureteskin.com/checkouts/test")).hostname).toBe("www.pureteskin.com");
+    expect(new URL(formatCheckoutUrl("https://checkout.pureteskin.com/checkouts/test")).hostname).toBe("checkout.pureteskin.com");
     expect(() => formatCheckoutUrl("https://example.com/checkout")).toThrow();
     expect(() => formatCheckoutUrl("javascript:alert(1)")).toThrow();
   });

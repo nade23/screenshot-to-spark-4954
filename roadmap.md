@@ -57,5 +57,8 @@
 - [x] Connect the owner's existing Shopify store and confirm Face Toner $35.99 and Sunscreen $42.99.
 - [x] Verify the API-connected bag, stock/price checks, quantity changes, removal, reload and recorded final-sale agreement at 430px and 1280px; payments safely held, no payment or publishing.
 - [x] Record the owner's approval to prepare checkout.pureteskin.com while preserving the main website; confirmed DNS is externally managed and Shopify documents a separate checkout subdomain.
-- [ ] Connect checkout.pureteskin.com and verify checkout before enabling payments — waiting for the owner to add the subdomain in Shopify and its CNAME at the external DNS provider; Shopify domain settings are not available through the connected tools. Keep main-site and email records unchanged.
+- [x] Read the owner's Shopify screenshot: checkout.pureteskin.com is added, DNS points to Shopify, TLS certificate provisioned, live in 4 of 6 regions (Namecheap-managed).
+- [ ] Make checkout.pureteskin.com the Primary domain in Shopify Domains — a test bag still returns a checkoutUrl on pureteskin.com, so Shopify has not switched its checkout address yet.
+- [ ] Restore the main website at pureteskin.com: public DNS now resolves the root to Shopify (23.227.38.65) and the address serves the Shopify storefront instead of the Lovable site. Owner to set root A and www A back to 185.158.133.1 at Namecheap and keep the checkout CNAME on shops.myshopify.com.
+- [ ] Verify the checkout page opens in a browser before flipping SHOPIFY_CHECKOUT_READY to true. Keep main-site and email records unchanged otherwise.
 - [ ] Enable Booster Serum and Body Lotion only after matching active Shopify records are available; do not create or change production products without approval.

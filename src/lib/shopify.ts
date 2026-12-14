@@ -60,7 +60,7 @@ export function purchasableVariant(product: Product | undefined, catalog: Shopif
 
 export function formatCheckoutUrl(value: string): string {
   const url = new URL(value);
-  if (url.protocol !== "https:" || !(url.hostname === SHOPIFY_DOMAIN || url.hostname.endsWith(".shopify.com") || url.hostname === "pureteskin.com" || url.hostname === "www.pureteskin.com")) throw new Error("Shopify returned an invalid checkout address.");
+  if (url.protocol !== "https:" || !(url.hostname === SHOPIFY_DOMAIN || url.hostname.endsWith(".shopify.com") || url.hostname === "pureteskin.com" || url.hostname === "www.pureteskin.com" || url.hostname === "checkout.pureteskin.com")) throw new Error("Shopify returned an invalid checkout address.");
   url.searchParams.set("channel", "online_store");
   return url.toString();
 }
