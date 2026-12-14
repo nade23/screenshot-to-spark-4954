@@ -59,6 +59,6 @@
 - [x] Record the owner's approval to prepare checkout.pureteskin.com while preserving the main website; confirmed DNS is externally managed and Shopify documents a separate checkout subdomain.
 - [x] Read the owner's Shopify screenshot: checkout.pureteskin.com is added, DNS points to Shopify, TLS certificate provisioned, live in 4 of 6 regions (Namecheap-managed).
 - [ ] Make checkout.pureteskin.com the Primary domain in Shopify Domains — a test bag still returns a checkoutUrl on pureteskin.com, so Shopify has not switched its checkout address yet.
-- [ ] Restore the main website at pureteskin.com: public DNS now resolves the root to Shopify (23.227.38.65) and the address serves the Shopify storefront instead of the Lovable site. Owner to set root A and www A back to 185.158.133.1 at Namecheap and keep the checkout CNAME on shops.myshopify.com.
+- [ ] Restore the main website at pureteskin.com — owner delegated the choice; retain the Lovable website on the main address and Shopify on checkout.pureteskin.com. Latest live DNS check confirms root A is 23.227.38.65 (needs 185.158.133.1), while www A is already 185.158.133.1. Root correction awaits owner action at Namecheap; preserve checkout and email records.
 - [ ] Verify the checkout page opens in a browser before flipping SHOPIFY_CHECKOUT_READY to true. Keep main-site and email records unchanged otherwise.
 - [ ] Enable Booster Serum and Body Lotion only after matching active Shopify records are available; do not create or change production products without approval.
