@@ -1,5 +1,5 @@
 import { pageURL } from "@/lib/seo";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/shipping")({
   staticData: { sitemap: true },
@@ -25,11 +25,13 @@ const sections = [
     <p>We process orders within <strong>1–3 business days</strong> after payment confirmation, excluding weekends and holidays.</p>
     <p>Delivery estimates begin when your package ships. They do not include processing time.</p>
     <table className="w-full text-left text-sm leading-relaxed">
-      <caption className="sr-only">Estimated delivery after shipment</caption>
+      <caption className="sr-only">Shipping delivery estimates and pre-order processing time</caption>
       <thead><tr className="border-y border-border"><th scope="col" className="py-3 pr-3">Shipping method</th><th scope="col" className="py-3">Estimated delivery</th></tr></thead>
       <tbody>{[["United States", "3–5"], ["International Economy", "10–25"], ["International Express", "3–8"]].map(([method, days]) => (
         <tr key={method} className="border-b border-border"><th scope="row" className="py-3 pr-3 font-normal">{method}</th><td className="py-3">{days} business days</td></tr>
-      ))}</tbody>
+      ))}
+        <tr className="border-b border-border"><th scope="row" className="py-3 pr-3 font-normal">Pre-order processing</th><td className="py-3">3–8 business days before shipment</td></tr>
+      </tbody>
     </table>
     <p>These timeframes are estimates from our delivery partners. Weather, customs clearance, holidays and carrier delays may affect delivery times.</p>
   </> },
@@ -85,11 +87,11 @@ const sections = [
     <p>Please include the following in your email.</p>
     <ul><li>Full name</li><li>Order number</li><li>Description of the issue</li><li>Clear photos of the affected products</li><li>Photos of the shipping box, packaging and shipping label</li></ul>
     <p>Keep all products and original packaging until we resolve your concern. Claims submitted after 48 hours may be ineligible for consideration, subject to applicable consumer protection laws.</p>
-    <p>Submit order concerns through our official email address or website contact form. <strong>We cannot accept social media messages on Instagram, Facebook, TikTok or X as official order claims.</strong></p>
+    <p>Submit order concerns by email to {email}. <strong>We cannot accept social media messages on Instagram, Facebook, TikTok or X as official order claims.</strong></p>
   </> },
   { t: "Contact Us", d: <>
     <p>For help with shipping, tracking or delivery, reach out to PURETÉ Customer Care. Please include your order number so we can assist you promptly.</p>
-    <p>{email}<br /><a href="/contact" className="underline underline-offset-4">Contact us online</a></p>
+    <p>{email}<br /><Link to="/contact" className="underline underline-offset-4">Contact information</Link></p>
   </> },
 ];
 
@@ -99,6 +101,7 @@ function Shipping() {
       <p className="eyebrow text-center text-gold">Client Care</p>
       <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Shipping Policy</h1>
       <p className="mx-auto mt-6 max-w-lg text-center font-serif text-xl italic text-muted-foreground">At PURETÉ, we are committed to delivering your skincare essentials with care. Please review our shipping policy before placing your order.</p>
+      <p className="mt-8 border-y border-border py-5 text-center text-sm leading-relaxed text-muted-foreground">Purchases are not currently enabled on this website. This policy describes the shipping terms that will apply when orders open.</p>
       <ol className="mt-12 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

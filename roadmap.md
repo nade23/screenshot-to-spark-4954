@@ -49,3 +49,6 @@
 
 ## Returns policy wording
 - [x] Rewrite the owner-supplied final-sale, replacement, scent and safe-use policy; /returns headings, support email and no horizontal overflow verified at 430px and 1280px; build OK. No purchasing enabled or publishing.
+
+## Shipping policy wording
+- [x] Verify the owner-supplied shipping policy and attachment at 430px and 1280px: all four timeframe rows, eleven policy sections, support email and no horizontal overflow; build OK. Purchasing unchanged; nothing published.
