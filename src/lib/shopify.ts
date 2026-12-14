@@ -3,9 +3,10 @@ import type { Product } from "./products";
 
 // Shopify's public Storefront token: never use an Admin API token here.
 export const SHOPIFY_DOMAIN = "nadesh-6390.myshopify.com";
-// Shopify currently redirects its checkout to the Lovable-hosted main domain.
-// Enable only after the separate Shopify checkout domain is connected and verified.
-export const SHOPIFY_CHECKOUT_READY = false;
+// Shopify's primary domain is now checkout.pureteskin.com, verified in a browser:
+// a test bag returned a checkout.pureteskin.com URL and the page loaded the
+// product, price and total with a working "Pay now" control.
+export const SHOPIFY_CHECKOUT_READY = true;
 const ENDPOINT = `https://${SHOPIFY_DOMAIN}/api/2026-10/graphql.json`;
 const STOREFRONT_TOKEN = "9ae1acc845437a2ce28e59f27a5f51a3";
 export const shopifyProductIds: Record<string, string> = {

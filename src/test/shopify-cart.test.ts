@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { getProduct } from "@/lib/products";
 import { useCartStore } from "@/lib/cart-store";
-import { changeShopifyCart, formatCheckoutUrl, purchasableVariant, readShopifyCart, shopifyProductIds, type ShopifyCart, type ShopifyProduct } from "@/lib/shopify";
+import { changeShopifyCart, formatCheckoutUrl, purchasableVariant, readShopifyCart, shopifyProductIds, SHOPIFY_CHECKOUT_READY, type ShopifyCart, type ShopifyProduct } from "@/lib/shopify";
 
 vi.mock("@/lib/shopify", async (original) => ({ ...await original<typeof import("@/lib/shopify")>(), changeShopifyCart: vi.fn(), readShopifyCart: vi.fn() }));
 const product = getProduct("exfoliating-peeling-oil")!;
@@ -53,5 +53,9 @@ describe("Shopify purchase rules", () => {
     expect(new URL(formatCheckoutUrl("https://checkout.pureteskin.com/checkouts/test")).hostname).toBe("checkout.pureteskin.com");
     expect(() => formatCheckoutUrl("https://example.com/checkout")).toThrow();
     expect(() => formatCheckoutUrl("javascript:alert(1)")).toThrow();
+  });
+  it("opens payments only now that the Shopify checkout address is verified", () => {
+    expect(SHOPIFY_CHECKOUT_READY).toBe(true);
+    expect(new URL(formatCheckoutUrl("https://checkout.pureteskin.com/cart/c/test")).searchParams.get("channel")).toBe("online_store");
   });
 });

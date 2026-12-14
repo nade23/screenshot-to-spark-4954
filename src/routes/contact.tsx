@@ -20,7 +20,7 @@ export const Route = createFileRoute("/contact")({
 
 const sections = [
   { t: "Questions are welcome", d: "We welcome questions about the collection, the website and our draft policies. Please email us without including payment details or sensitive health information." },
-  { t: "Order enquiries", d: "The bag is connected to Shopify, but payments are paused while the checkout address is configured. For help with an existing order, email us with your order number. Never send payment-card details by email." },
+  { t: "Order enquiries", d: "Orders are completed at secure Shopify checkout on checkout.pureteskin.com. For help with an existing order, email us with your order number. Never send payment-card details by email." },
   { t: "Product enquiries", d: "You can also ask the PURETÉ Concierge a question on a product page. The Concierge uses available product information and cannot confirm details that are still pending. Email us if you would prefer to contact the brand directly." },
 ];
 

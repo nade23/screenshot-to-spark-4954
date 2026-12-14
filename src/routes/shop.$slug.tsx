@@ -9,6 +9,7 @@ import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { track } from "@/lib/analytics";
+import { SHOPIFY_CHECKOUT_READY } from "@/lib/shopify";
 
 export const Route = createFileRoute("/shop/$slug")({
   staticData: { sitemap: true },
@@ -117,7 +118,7 @@ function ProductPage() {
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${purchasable ? "bg-primary" : "bg-muted-foreground"}`} />
-            {purchasable ? "Available to add · Payments currently paused" : "Not available to purchase yet"}
+            {purchasable ? (SHOPIFY_CHECKOUT_READY ? "Available to add · Secure checkout with Shopify" : "Available to add · Payments currently paused") : "Not available to purchase yet"}
           </p>
           {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
 
