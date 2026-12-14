@@ -426,6 +426,25 @@ export const products: Product[] = [
     ingredients: "Selected ingredients only: Bilberry extract, reduced glutathione, tranexamic acid, bakuchiol, ascorbic acid, glycerin, niacinamide, kojic acid, Centella asiatica, mulberry root extract, hyaluronic acid and alpha arbutin. Contains fragrance.",
     directions: "Patch test before first use. After cleansing, apply to areas of uneven tone on the face, neck and décolleté. Follow with moisturizer and use sunscreen in the morning.",
   },
+  {
+    ...pending,
+    slug: "body-lotion",
+    name: "Brightening Body Lotion",
+    category: "body",
+    price: "$110.00",
+    size: "8 fl oz / 236 mL",
+    allowBag: true,
+    tagline: "Hydrate • Brighten • Glow",
+    image: "/products/purete-body-lotion-01-vanity.webp",
+    images: [
+      { src: "/products/purete-body-lotion-01-vanity.webp", alt: "PURETÉ Brightening Body Lotion on a marble vanity beside white flowers", width: 1122, height: 1402 },
+      { src: "/products/purete-body-lotion-02-texture.webp", alt: "Brightening Body Lotion beside a swipe of lotion on stone", width: 1122, height: 1402 },
+      { src: "/products/purete-body-lotion-03-application.webp", alt: "Woman applying Brightening Body Lotion to her upper arm", width: 1122, height: 1402 },
+      { src: "/products/purete-body-lotion-04-bottle.webp", alt: "White 8 fl oz PURETÉ Brightening Body Lotion bottle with a gold cap", width: 1122, height: 1402 },
+    ],
+    description: "A daily body moisturizer for a hydrated, radiant look. PURETÉ Brightening Body Lotion helps skin look more even in tone and comes in an 8 fl oz bottle with a gold dispensing cap.",
+    ingredients: null,
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
