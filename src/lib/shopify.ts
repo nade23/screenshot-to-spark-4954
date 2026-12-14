@@ -33,9 +33,9 @@ export async function storefrontApiRequest<T>(query: string, variables: Record<s
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(15000),
   });
-  if (!response.ok) throw new Error(response.status === 402 ? "Shopify needs an active billing plan. Please check your Shopify account." : "Shopify is unavailable. Please try again.");
+  if (!response.ok) throw new Error(response.status === 402 ? "Payments are temporarily unavailable. Please try again later." : "Our store is unavailable. Please try again.");
   const result = await response.json() as { data?: T; errors?: { message: string }[] };
-  if (result.errors?.length || !result.data) throw new Error("Shopify could not complete this request. Please try again.");
+  if (result.errors?.length || !result.data) throw new Error("We couldn’t complete this request. Please try again.");
   return result.data;
 }
 
@@ -62,7 +62,7 @@ export function purchasableVariant(product: Product | undefined, catalog: Shopif
 
 export function formatCheckoutUrl(value: string): string {
   const url = new URL(value);
-  if (url.protocol !== "https:" || !(url.hostname === SHOPIFY_DOMAIN || url.hostname.endsWith(".shopify.com") || url.hostname === "pureteskin.com" || url.hostname === "www.pureteskin.com" || url.hostname === "checkout.pureteskin.com")) throw new Error("Shopify returned an invalid checkout address.");
+  if (url.protocol !== "https:" || !(url.hostname === SHOPIFY_DOMAIN || url.hostname.endsWith(".shopify.com") || url.hostname === "pureteskin.com" || url.hostname === "www.pureteskin.com" || url.hostname === "checkout.pureteskin.com")) throw new Error("We received an invalid checkout address.");
   url.searchParams.set("channel", "online_store");
   return url.toString();
 }
@@ -83,9 +83,9 @@ export async function changeShopifyCart(operation: "cartCreate" | "cartLinesAdd"
   }[operation];
   const result = await storefrontApiRequest<Record<string, { cart: ShopifyCart | null; userErrors: { message: string }[] }>>(`mutation PureteCart(${args[0]}) { ${operation}(${args[1]}) { cart { ${CART_FIELDS} } userErrors { message } } }`, variables);
   const payload = result[operation];
-  if (!payload) throw new Error("Shopify did not return a cart.");
+  if (!payload) throw new Error("We couldn’t retrieve your bag.");
   if (payload.userErrors.some((e) => /cart not found|does not exist/i.test(e.message))) return null;
   if (payload.userErrors.length) throw new Error(payload.userErrors.map((e) => e.message).join(" "));
-  if (!payload.cart) throw new Error("Shopify could not create your cart.");
+  if (!payload.cart) throw new Error("We couldn’t create your bag.");
   return payload.cart;
 }

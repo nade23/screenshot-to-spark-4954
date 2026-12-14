@@ -8,9 +8,9 @@ export const Route = createFileRoute("/terms")({
     meta: [
       { property: "og:url", content: pageURL("/terms") },
       { title: "Terms of Service — PURETÉ" },
-      { name: "description", content: "Terms for browsing PURETÉ and purchasing available products through Shopify checkout." },
+      { name: "description", content: "Terms for browsing PURETÉ and purchasing available products through secure checkout." },
       { property: "og:title", content: "Terms of Service — PURETÉ" },
-      { property: "og:description", content: "Terms for browsing PURETÉ and purchasing available products through Shopify checkout." },
+      { property: "og:description", content: "Terms for browsing PURETÉ and purchasing available products through secure checkout." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,9 +20,9 @@ export const Route = createFileRoute("/terms")({
 
 const sections = [
   { t: "Using the website", d: "This site presents the planned PURETÉ collection and accepts product enquiries. Please use it lawfully, provide only information you are entitled to share, and do not interfere with site operation, attempt unauthorized access or misuse enquiry features." },
-  { t: "Availability", d: "Available products can be added to your Shopify-connected bag and completed at secure Shopify checkout. Browsing a product page or adding to your bag does not place an order or reserve stock. Availability and final charges will be confirmed at checkout." },
+  { t: "Availability", d: "Available products can be added to your bag and completed at secure checkout. Browsing a product page or adding to your bag does not place an order or reserve stock. Availability and final charges will be confirmed at checkout." },
   { t: "Product information", d: "Approved product descriptions, ingredients, directions, sizes and prices will be shared when confirmed. Do not rely on incomplete product pages as instructions or efficacy guarantees. Product information may be corrected or updated before launch; no fictional packshot represents an approved product." },
-  { t: "Purchase terms", d: "Please review the Shipping Policy and Returns & Refunds Policy before purchasing. All sales are final, subject to the replacement exceptions and applicable legal rights described in those policies. Shopify handles the secure checkout." },
+  { t: "Purchase terms", d: "Please review the Shipping Policy and Returns & Refunds Policy before purchasing. All sales are final, subject to the replacement exceptions and applicable legal rights described in those policies. Your checkout is handled securely." },
   { t: "Intellectual property", d: "The PURETÉ name and website materials may be protected by intellectual property law. Viewing the site does not grant permission to reproduce its branding, text or images for commercial use. Contact us about permissions. Ownership and licence details will be confirmed before launch; this draft does not claim exclusive ownership of every third-party asset." },
   { t: "Third-party services & links", d: "Some features, including the AI product Concierge, rely on third-party services. External websites or services may have their own terms and privacy policies. A link is not a guarantee of third-party content or availability. Review relevant terms before sharing information with a third party." },
   { t: "Website & skincare disclaimers", d: "The website and Concierge provide general information, not medical advice. AI responses may be incomplete or inaccurate; request clarification rather than treating them as product instructions. Site access may be interrupted, and information may change. This draft makes no product-performance guarantee and does not replace advice from a qualified professional." },

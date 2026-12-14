@@ -22,7 +22,7 @@ export function BagProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
   const count = Object.values(items).reduce((a, b) => a + b, 0);
-  return <BagContext.Provider value={{ items, count, add, canAdd, remove: cart.remove, busy: !hydrated || cart.busy || catalog.isPending, error: cart.error || (catalog.isError ? "Shopify could not load product availability. Please try again." : "") }}>{children}</BagContext.Provider>;
+  return <BagContext.Provider value={{ items, count, add, canAdd, remove: cart.remove, busy: !hydrated || cart.busy || catalog.isPending, error: cart.error || (catalog.isError ? "We couldn’t load product availability. Please try again." : "") }}>{children}</BagContext.Provider>;
 }
 
 export function useBag() {

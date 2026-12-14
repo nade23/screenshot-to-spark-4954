@@ -8,9 +8,9 @@ export const Route = createFileRoute("/faq")({
     meta: [
       { property: "og:url", content: pageURL("/faq") },
       { title: "FAQ — PURETÉ" },
-      { name: "description", content: "Answers about PURETÉ product availability, Shopify checkout, shipping and returns." },
+      { name: "description", content: "Answers about PURETÉ product availability, secure checkout, shipping and returns." },
       { property: "og:title", content: "FAQ — PURETÉ" },
-      { property: "og:description", content: "Answers about PURETÉ product availability, Shopify checkout, shipping and returns." },
+      { property: "og:description", content: "Answers about PURETÉ product availability, secure checkout, shipping and returns." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/faq")({
 });
 
 const sections = [
-  { t: "When will products be available?", d: "Products with an enabled Add to cart button can be saved in your Shopify-connected bag and completed at secure Shopify checkout. Items that are unavailable or awaiting confirmation cannot be added." },
+  { t: "When will products be available?", d: "Products with an enabled Add to cart button can be saved in your bag and completed at secure checkout. Items that are unavailable or awaiting confirmation cannot be added." },
   { t: "Are all sales final?", d: "All sales are final, subject to replacement exceptions and applicable legal rights. Please inspect your order upon arrival and report issues within 24–48 hours. See our Returns & Refunds Policy." },
-  { t: "Where do you ship?", d: "Available destinations, methods and charges are shown at Shopify checkout. See our Shipping Policy for U.S. and international delivery terms." },
+  { t: "Where do you ship?", d: "Available destinations, methods and charges are shown at checkout. See our Shipping Policy for U.S. and international delivery terms." },
   { t: "How long does delivery take?", d: "Processing takes 1–3 business days after payment confirmation. After dispatch, estimated delivery is 3–5 business days in the United States, 10–25 for international economy or 3–8 for international express. Pre-orders typically ship within 3–8 business days of purchase. See our Shipping Policy for details." },
   { t: "How do I track my order?", d: "Check the tracking information provided when your order ships. If you need help locating it, email support@pureteskin.com with your order number. Never share payment-card details." },
   { t: "Are PURETÉ products suitable for my skin?", d: "Every skin is unique. Please review the ingredient list for each product when published, patch test before first use, and consult a dermatologist with any concerns. See our Product Disclaimer for details." },

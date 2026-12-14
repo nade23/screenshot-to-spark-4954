@@ -101,7 +101,7 @@ function Shipping() {
       <p className="eyebrow text-center text-gold">Client Care</p>
       <h1 className="mt-5 text-center text-[2.6rem] leading-[1.05] md:text-6xl">Shipping Policy</h1>
       <p className="mx-auto mt-6 max-w-lg text-center font-serif text-xl italic text-muted-foreground">At PURETÉ, we are committed to delivering your skincare essentials with care. Please review our shipping policy before placing your order.</p>
-      <p className="mt-8 border-y border-border py-5 text-center text-sm leading-relaxed text-muted-foreground">Review these shipping terms before completing your purchase. Available shipping options and charges are shown at Shopify checkout.</p>
+      <p className="mt-8 border-y border-border py-5 text-center text-sm leading-relaxed text-muted-foreground">Review these shipping terms before completing your purchase. Available shipping options and charges are shown at checkout.</p>
       <ol className="mt-12 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">
