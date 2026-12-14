@@ -21,7 +21,9 @@
 
 - Shopping panels use the shared Sheet primitive for focus trapping, Escape dismissal, and focus restoration; search reads only the shared catalog.
 - SiteFooter keeps navigation in Explore, Customer Care, and Policies groups with a compact brand block; preserve every trust link and the confirmed support address so phone visitors can find help without a long footer.
-- Every bag addition must pass the shared canPurchase guard; Unavailable (comingSoon) or incomplete products cannot enter the bag.
+- Shopify commerce is isolated in src/lib/shopify.ts and cart-store.ts; purchases require an exact catalog-to-Shopify product match, approved images/size, matching USD price and available single variant, so archived or unconfirmed products cannot be sold. Preserve local owner-approved photos and factual copy.
+- Cart mutations use Shopify Storefront API 2026-10; persist only the opaque Shopify cart pointer and resync on mount, drawer open and tab return, so Shopify remains authoritative. Never construct checkout permalinks; checkout opens the returned HTTPS URL in a new tab with channel=online_store after the unchecked final-sale agreement is recorded as cart attributes.
+- Keep SHOPIFY_CHECKOUT_READY false until a Shopify-hosted checkout domain is verified in a browser; the main PURETÉ domain serves Lovable and must not receive Shopify checkout redirects.
 - Sitemap URLs derive from route staticData decisions and the shared product catalog; exclude private sections and omit non-authoritative lastmod. Each content route owns its canonical and factual metadata.
 
 - The homepage featured product cards are overlaid as rounded cards resting on the bottom edge of the framed collection film, hanging slightly past it, after the full-collection link, sized large enough to read at a glance (owner asked for bigger card imagery), with the supplied facial-scrub photo directly beneath the film; keep HeroMedia and the shared catalog unchanged. CollectionFilm plays muted and looped only while visible, has a visible pause button, and stays still for reduced-motion visitors.

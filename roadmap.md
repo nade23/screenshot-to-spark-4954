@@ -52,3 +52,9 @@
 
 ## Shipping policy wording
 - [x] Verify the owner-supplied shipping policy and attachment at 430px and 1280px: all four timeframe rows, eleven policy sections, support email and no horizontal overflow; build OK. Purchasing unchanged; nothing published.
+
+## Shopify checkout
+- [x] Connect the owner's existing Shopify store and confirm Face Toner $35.99 and Sunscreen $42.99.
+- [x] Verify the API-connected bag, stock/price checks, quantity changes, removal, reload and recorded final-sale agreement at 430px and 1280px; payments safely held, no payment or publishing.
+- [ ] Connect a Shopify-hosted checkout address and verify checkout before enabling payments — Shopify currently redirects its checkout to the Lovable-hosted main domain and shows a 404; waiting for the owner's domain approval and Shopify domain configuration.
+- [ ] Enable Booster Serum and Body Lotion only after matching active Shopify records are available; do not create or change production products without approval.

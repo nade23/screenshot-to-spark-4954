@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { chunkReloadScript, isChunkLoadError, reloadOnceForChunkError } from "@/lib/chunk-reload";
 import { BagProvider } from "@/lib/bag";
+import { shopifyProductsOptions } from "@/lib/shopify";
 import { initGtag } from "@/lib/analytics";
 import { getAnalyticsMeasurementId } from "@/lib/analytics.functions";
 import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
@@ -83,6 +84,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
+  loader: async ({ context }) => {
+    // A Shopify outage disables purchasing, never the editorial website.
+    await context.queryClient.ensureQueryData(shopifyProductsOptions()).catch(() => {});
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },

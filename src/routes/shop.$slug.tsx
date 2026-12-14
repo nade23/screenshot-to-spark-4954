@@ -3,7 +3,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus } from "lucide-react";
-import { getProduct, products, canAddToBag } from "@/lib/products";
+import { getProduct, products } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductHelper } from "@/components/ProductHelper";
 import { ProductCard } from "@/components/ProductCard";
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
-    const desc = p ? `${p.name}. ${p.size ?? ""}. Not available to purchase yet.` : "This product could not be found.";
+    const desc = p ? `${p.name}. ${p.size ?? ""}. Explore the PURETÉ collection.` : "This product could not be found.";
     return {
       links: p ? [{ rel: "canonical", href: pageURL(`/shop/${p.slug}`) }] : [],
       scripts: p ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "The Collection", item: pageURL("/shop") }, { "@type": "ListItem", position: 2, name: p.name, item: pageURL(`/shop/${p.slug}`) }] }) }] : [],
@@ -62,7 +62,7 @@ function Detail({ label, value, open }: { label: string; value: string | null; o
 function ProductPage() {
   const { slug } = Route.useLoaderData();
   const product = getProduct(slug);
-  const { add } = useBag();
+  const { add, canAdd, busy, error } = useBag();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
   useEffect(() => { setQty(1); setAdded(false); }, [slug]);
@@ -77,11 +77,12 @@ function ProductPage() {
   }, [product]);
 
   if (!product) return null;
+  const purchasable = canAdd(product);
   const others = [...products.filter((p) => p.slug !== slug && p.category === product.category), ...products.filter((p) => p.slug !== slug && p.category !== product.category)].slice(0, 3);
 
-  function addToBag() {
-    if (!canAddToBag(product)) return;
-    add(product.slug, qty);
+  async function addToBag() {
+    if (!product || !canAdd(product)) return;
+    if (!await add(product.slug, qty)) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);
   }
@@ -109,18 +110,19 @@ function ProductPage() {
           )}
 
           <div className="mt-10 hidden gap-3 md:flex">
-            {canAddToBag(product) && <Qty qty={qty} setQty={setQty} />}
-            <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="flex-1 disabled:opacity-100" onClick={addToBag}>
-              {!canAddToBag(product) ? "Not available yet" : added ? "Added to your bag" : "Add to Cart"}
+            {purchasable && <Qty qty={qty} setQty={setQty} />}
+            <Button variant="luxury" size="luxury" disabled={!purchasable || busy} className="flex-1 disabled:opacity-100" onClick={() => void addToBag()}>
+              {!purchasable ? "Not available yet" : busy ? "Updating bag…" : added ? "Added to your bag" : "Add to Cart"}
             </Button>
           </div>
           <p className="mt-5 flex items-center gap-2.5 eyebrow text-[0.6rem] text-muted-foreground">
-            <span className={`h-1.5 w-1.5 rounded-full ${product.available ? "bg-primary" : "bg-muted-foreground"}`} />
-            {product.allowBag ? "Checkout is not available yet" : product.available ? "In stock" : "Not available to purchase yet"}
+            <span className={`h-1.5 w-1.5 rounded-full ${purchasable ? "bg-primary" : "bg-muted-foreground"}`} />
+            {purchasable ? "Available to add · Payments currently paused" : "Not available to purchase yet"}
           </p>
+          {error && <p role="alert" className="mt-4 text-sm">{error}</p>}
 
           <div className="mt-12 border-t border-border">
-            <Detail label="Product details" value={product.description ?? "Not currently available to purchase."} open />
+            <Detail label="Product details" value={product.description ?? "Full product details will be shared here."} open />
             {product.ingredients && <Detail label="Packaging highlights" value={`${product.ingredients}. Full ingredient list to be confirmed before launch.`} />}
           </div>
 
@@ -147,8 +149,8 @@ function ProductPage() {
           <p className="break-words font-serif text-base leading-snug">{product.name}</p>
           {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
         </div>
-        <Button variant="luxury" size="luxury" disabled={!canAddToBag(product)} className="shrink-0 px-3 py-3.5 disabled:opacity-100" onClick={addToBag}>
-          {!canAddToBag(product) ? "Not available" : added ? "Added" : "Add to Cart"}
+        <Button variant="luxury" size="luxury" disabled={!purchasable || busy} className="shrink-0 px-3 py-3.5 disabled:opacity-100" onClick={() => void addToBag()}>
+          {!purchasable ? "Not available" : busy ? "Updating…" : added ? "Added" : "Add to Cart"}
         </Button>
       </div>
     </>

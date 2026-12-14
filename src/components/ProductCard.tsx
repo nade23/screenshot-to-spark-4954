@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { canAddToBag, type Product } from "@/lib/products";
+import { type Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { Button } from "@/components/ui/button";
 import { useBag } from "@/lib/bag";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { add } = useBag();
+  const { add, canAdd: isPurchasable, busy } = useBag();
   const productName = product.name;
-  const canAdd = canAddToBag(product);
+  const canAdd = isPurchasable(product);
   return (
     <article className="flex min-w-0 flex-col">
       <Link to="/shop/$slug" params={{ slug: product.slug }} className="group flex flex-1 flex-col">
@@ -27,11 +27,11 @@ export function ProductCard({ product }: { product: Product }) {
           variant="luxury"
           size="luxury"
           className="mt-4 w-full px-2 disabled:opacity-100"
-          disabled={!canAdd}
-          aria-label={canAdd ? `Add ${productName} to cart` : `${productName} coming soon`}
+          disabled={!canAdd || busy}
+          aria-label={`Add ${productName} to cart`}
           onClick={() => add(product.slug, 1)}
         >
-          {canAdd ? "Add to cart" : "Coming soon"}
+          {busy && canAdd ? "Updating bag…" : "Add to cart"}
         </Button>
       )}
     </article>

@@ -1,34 +1,31 @@
 import { describe, it, expect } from "vitest";
-import { act, renderHook } from "@testing-library/react";
-import { BagProvider, useBag } from "@/lib/bag";
 import { products, canPurchase, searchProducts } from "@/lib/products";
+import { purchasableVariant, shopifyProductIds, type ShopifyProduct } from "@/lib/shopify";
 
-describe("Prelaunch shopping", () => {
-  it("keeps checkout disabled for all products", () => {
-    expect(products).toHaveLength(11);
+describe("Shopping eligibility", () => {
+  it("keeps local pending records from enabling a purchase without Shopify", () => {
     for (const product of products) {
-      expect(product.comingSoon).toBe(true);
       expect(canPurchase(product)).toBe(false);
+      expect(purchasableVariant(product, [])).toBeUndefined();
     }
   });
-  it("only accepts toner and sunscreen in the prelaunch bag", () => {
-    const { result } = renderHook(() => useBag(), { wrapper: BagProvider });
-    act(() => { for (const product of products) result.current.add(product.slug, 1); });
-    expect(result.current.items).toEqual({ "face-toner": 1, "glow-sunscreen": 1 });
-    expect(result.current.count).toBe(2);
-    expect(products.find(p => p.slug === "face-toner")?.price).toBe("$35.99");
-    expect(products.find(p => p.slug === "glow-sunscreen")?.price).toBe("$42.99");
-    act(() => { result.current.remove("face-toner"); result.current.remove("glow-sunscreen"); });
-    expect(result.current.count).toBe(0);
+  it("accepts the confirmed toner and sunscreen prices only with live available Shopify matches", () => {
+    for (const [slug, amount] of [["face-toner", "35.99"], ["glow-sunscreen", "42.99"]]) {
+      if (!slug || !amount) throw new Error("Missing fixture");
+      const product = products.find(p => p.slug === slug);
+      const remote: ShopifyProduct = { id: shopifyProductIds[slug] ?? "", title: product?.name ?? "", variants: { nodes: [{ id: "gid://shopify/ProductVariant/test", title: "Default", availableForSale: true, price: { amount, currencyCode: "USD" } }] } };
+      expect(purchasableVariant(product, [remote])?.price.amount).toBe(amount);
+      expect(purchasableVariant(product, [{ ...remote, variants: { nodes: remote.variants.nodes.map(v => ({ ...v, availableForSale: false })) } }])).toBeUndefined();
+    }
   });
-  it("rejects Coming Soon even if availability and details are accidentally set", () => {
+  it("rejects local flags even if availability and details are accidentally set", () => {
     const product = products[0];
     if (!product) throw new Error("Missing catalog product");
     expect(canPurchase({ ...product, available: true, price: "test", size: "test", description: "test", ingredients: "test", directions: "test", comingSoon: true })).toBe(false);
   });
   it("searches existing names without inventing results", () => {
-    expect(searchProducts("knuckle serum").map((p) => p.slug)).toEqual(["strong-dark-knuckle-serum"]);
+    expect(searchProducts("knuckle serum").map(p => p.slug)).toEqual(["strong-dark-knuckle-serum"]);
     expect(searchProducts("not-a-product")).toEqual([]);
-    expect(searchProducts("  ")).toHaveLength(11);
+    expect(searchProducts("  ")).toHaveLength(13);
   });
 });

@@ -36,7 +36,7 @@ function Returns() {
       <p className="mx-auto mt-6 max-w-md text-center font-serif text-xl italic text-muted-foreground">
         Thoughtful care. Clear purchase terms.
       </p>
-      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">All sales are final, subject to the replacement exceptions and legal rights described below. Purchases are not currently enabled on this website.</p>
+      <p className="mt-8 border-y border-border py-4 text-sm leading-relaxed text-foreground">All sales are final, subject to the replacement exceptions and legal rights described below.</p>
       <ol className="mt-16 border-t border-border">
         {sections.map((s, i) => (
           <li key={s.t} className="grid gap-3 border-b border-border py-8 md:grid-cols-[4rem_1fr]">

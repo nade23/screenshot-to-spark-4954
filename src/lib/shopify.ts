@@ -1,0 +1,89 @@
+import { queryOptions } from "@tanstack/react-query";
+import type { Product } from "./products";
+
+// Shopify's public Storefront token: never use an Admin API token here.
+export const SHOPIFY_DOMAIN = "nadesh-6390.myshopify.com";
+// Shopify currently redirects its checkout to the Lovable-hosted main domain.
+// Enable only after the separate Shopify checkout domain is connected and verified.
+export const SHOPIFY_CHECKOUT_READY = false;
+const ENDPOINT = `https://${SHOPIFY_DOMAIN}/api/2026-10/graphql.json`;
+const STOREFRONT_TOKEN = "9ae1acc845437a2ce28e59f27a5f51a3";
+export const shopifyProductIds: Record<string, string> = {
+  "exfoliating-peeling-oil": "gid://shopify/Product/8847057682747",
+  "night-repair-facial-oil": "gid://shopify/Product/8470016917819",
+  "baobab-body-oil": "gid://shopify/Product/8470007742779",
+  "strong-dark-knuckle-serum": "gid://shopify/Product/8847059976507",
+  "blue-nila-face-scrub": "gid://shopify/Product/15579432911163",
+  "radiant-day-cream": "gid://shopify/Product/15579433206075",
+  "night-renewal-cream": "gid://shopify/Product/15579433271611",
+  "glutathione-gummies": "gid://shopify/Product/15579433337147",
+  "papaya-glutathione-brightening-foam-body-wash": "gid://shopify/Product/15579433369915",
+  "face-toner": "gid://shopify/Product/15579433435451",
+  "glow-sunscreen": "gid://shopify/Product/15579433500987",
+};
+export const priceConfirmationPending = new Set<string>();
+export type ShopifyVariant = { id: string; title: string; availableForSale: boolean; price: { amount: string; currencyCode: string } };
+export type ShopifyProduct = { id: string; title: string; variants: { nodes: ShopifyVariant[] } };
+
+export async function storefrontApiRequest<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
+  const response = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": STOREFRONT_TOKEN },
+    body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new Error(response.status === 402 ? "Shopify needs an active billing plan. Please check your Shopify account." : "Shopify is unavailable. Please try again.");
+  const result = await response.json() as { data?: T; errors?: { message: string }[] };
+  if (result.errors?.length || !result.data) throw new Error("Shopify could not complete this request. Please try again.");
+  return result.data;
+}
+
+export const shopifyProductsOptions = () => queryOptions({
+  queryKey: ["shopify", "products"],
+  queryFn: async () => (await storefrontApiRequest<{ products: { nodes: ShopifyProduct[] } }>(`
+    query PureteProducts { products(first: 100) { nodes { id title variants(first: 10) { nodes { id title availableForSale price { amount currencyCode } } } } } }
+  `)).products.nodes,
+  staleTime: 30000,
+  retry: false,
+});
+
+export function purchasableVariant(product: Product | undefined, catalog: ShopifyProduct[]): ShopifyVariant | undefined {
+  if (!product || !product.size || !product.images.length || priceConfirmationPending.has(product.slug)) return undefined;
+  const remote = catalog.find((p) => p.id === shopifyProductIds[product.slug]);
+  // Ambiguous multi-variant products need a deliberate selection, never a guessed variant.
+  if (!remote || remote.variants.nodes.length !== 1) return undefined;
+  const variant = remote.variants.nodes[0];
+  if (!variant?.availableForSale || variant.price.currencyCode !== "USD" || !Number.isFinite(Number(variant.price.amount)) || Number(variant.price.amount) <= 0) return undefined;
+  if (product.price !== "$" + Number(variant.price.amount).toFixed(2)) return undefined;
+  return variant;
+}
+
+export function formatCheckoutUrl(value: string): string {
+  const url = new URL(value);
+  if (url.protocol !== "https:" || !(url.hostname === SHOPIFY_DOMAIN || url.hostname.endsWith(".shopify.com") || url.hostname === "pureteskin.com" || url.hostname === "www.pureteskin.com")) throw new Error("Shopify returned an invalid checkout address.");
+  url.searchParams.set("channel", "online_store");
+  return url.toString();
+}
+
+export type ShopifyLine = { id: string; quantity: number; merchandise: ShopifyVariant & { product: { id: string } } };
+export type ShopifyCart = { id: string; checkoutUrl: string; lines: { nodes: ShopifyLine[] }; attributes: { key: string; value: string }[] };
+const CART_FIELDS = `id checkoutUrl attributes { key value } lines(first: 100) { nodes { id quantity merchandise { ... on ProductVariant { id title availableForSale price { amount currencyCode } product { id } } } } }`;
+export async function readShopifyCart(id: string) {
+  return (await storefrontApiRequest<{ cart: ShopifyCart | null }>(`query PureteCart($id: ID!) { cart(id: $id) { ${CART_FIELDS} } }`, { id })).cart;
+}
+export async function changeShopifyCart(operation: "cartCreate" | "cartLinesAdd" | "cartLinesUpdate" | "cartLinesRemove" | "cartAttributesUpdate", variables: Record<string, unknown>): Promise<ShopifyCart | null> {
+  const args = {
+    cartCreate: ["$input: CartInput!", "input: $input"],
+    cartLinesAdd: ["$cartId: ID!, $lines: [CartLineInput!]!", "cartId: $cartId, lines: $lines"],
+    cartLinesUpdate: ["$cartId: ID!, $lines: [CartLineUpdateInput!]!", "cartId: $cartId, lines: $lines"],
+    cartLinesRemove: ["$cartId: ID!, $lineIds: [ID!]!", "cartId: $cartId, lineIds: $lineIds"],
+    cartAttributesUpdate: ["$cartId: ID!, $attributes: [AttributeInput!]!", "cartId: $cartId, attributes: $attributes"],
+  }[operation];
+  const result = await storefrontApiRequest<Record<string, { cart: ShopifyCart | null; userErrors: { message: string }[] }>>(`mutation PureteCart(${args[0]}) { ${operation}(${args[1]}) { cart { ${CART_FIELDS} } userErrors { message } } }`, variables);
+  const payload = result[operation];
+  if (!payload) throw new Error("Shopify did not return a cart.");
+  if (payload.userErrors.some((e) => /cart not found|does not exist/i.test(e.message))) return null;
+  if (payload.userErrors.length) throw new Error(payload.userErrors.map((e) => e.message).join(" "));
+  if (!payload.cart) throw new Error("Shopify could not create your cart.");
+  return payload.cart;
+}

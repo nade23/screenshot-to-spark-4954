@@ -1,0 +1,56 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getProduct } from "@/lib/products";
+import { useCartStore } from "@/lib/cart-store";
+import { changeShopifyCart, formatCheckoutUrl, purchasableVariant, readShopifyCart, shopifyProductIds, type ShopifyCart, type ShopifyProduct } from "@/lib/shopify";
+
+vi.mock("@/lib/shopify", async (original) => ({ ...await original<typeof import("@/lib/shopify")>(), changeShopifyCart: vi.fn(), readShopifyCart: vi.fn() }));
+const product = getProduct("exfoliating-peeling-oil")!;
+const variant = { id: "gid://shopify/ProductVariant/47099394621755", title: "8 fl oz / 236 mL", availableForSale: true, price: { amount: "78.99", currencyCode: "USD" } };
+const remote: ShopifyProduct = { id: shopifyProductIds[product.slug]!, title: product.name, variants: { nodes: [variant] } };
+const cart = (quantity = 1, acknowledged = false): ShopifyCart => ({ id: "gid://shopify/Cart/test", checkoutUrl: "https://nadesh-6390.myshopify.com/checkouts/test", attributes: acknowledged ? [{ key: "purete_final_sale_policy", value: "accepted:2026-12-14" }] : [], lines: { nodes: quantity ? [{ id: "line-1", quantity, merchandise: { ...variant, product: { id: remote.id } } }] : [] } });
+beforeEach(() => { vi.clearAllMocks(); localStorage.clear(); useCartStore.setState({ cartId: null, items: [], checkoutUrl: null, acknowledged: false, busy: false, error: "" }); });
+describe("Shopify purchase rules", () => {
+  it("rejects mismatched prices, missing approved imagery, unmapped products and ambiguous variants", () => {
+    expect(purchasableVariant({ ...product, price: "$1.00" }, [remote])).toBeUndefined();
+    expect(purchasableVariant({ ...product, images: [] }, [remote])).toBeUndefined();
+    expect(purchasableVariant({ ...product, slug: "unmapped" }, [remote])).toBeUndefined();
+    expect(purchasableVariant(product, [{ ...remote, variants: { nodes: [variant, variant] } }])).toBeUndefined();
+  });
+  it("creates an API cart then updates the same line, never a manual checkout permalink", async () => {
+    vi.mocked(changeShopifyCart).mockResolvedValueOnce(cart()).mockResolvedValueOnce(cart(2));
+    expect(await useCartStore.getState().add(product.slug, 1, [remote])).toBe(true);
+    expect(changeShopifyCart).toHaveBeenCalledWith("cartCreate", { input: { lines: [{ merchandiseId: variant.id, quantity: 1 }] } });
+    expect(useCartStore.getState().acknowledged).toBe(false);
+    expect(await useCartStore.getState().add(product.slug, 1, [remote])).toBe(true);
+    expect(changeShopifyCart).toHaveBeenLastCalledWith("cartLinesUpdate", { cartId: cart().id, lines: [{ id: "line-1", quantity: 2 }] });
+    expect(useCartStore.getState().items[0]?.quantity).toBe(2);
+    expect(new URL(useCartStore.getState().checkoutUrl!).searchParams.get("channel")).toBe("online_store");
+  });
+  it("records final-sale acceptance in Shopify before marking it accepted", async () => {
+    useCartStore.setState({ cartId: cart().id, items: [{ slug: product.slug, lineId: "line-1", variantId: variant.id, quantity: 1, amount: "78.99", currencyCode: "USD" }] });
+    vi.mocked(changeShopifyCart).mockResolvedValue(cart(1, true));
+    await useCartStore.getState().acknowledge(true);
+    expect(changeShopifyCart).toHaveBeenCalledWith("cartAttributesUpdate", { cartId: cart().id, attributes: [{ key: "purete_final_sale_policy", value: "accepted:2026-12-14" }] });
+    expect(useCartStore.getState().acknowledged).toBe(true);
+  });
+  it("keeps the cart on errors and clears it after Shopify reports expiration or completion", async () => {
+    useCartStore.setState({ cartId: cart().id, items: [{ slug: product.slug, lineId: "line-1", variantId: variant.id, quantity: 1, amount: "78.99", currencyCode: "USD" }] });
+    vi.mocked(readShopifyCart).mockRejectedValueOnce(new Error("Offline")).mockResolvedValueOnce(null);
+    await useCartStore.getState().sync();
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(useCartStore.getState().error).toBe("Offline");
+    await useCartStore.getState().sync();
+    expect(useCartStore.getState().items).toEqual([]);
+    expect(useCartStore.getState().cartId).toBeNull();
+  });
+  it("rejects invalid quantities before making a Shopify request", async () => {
+    for (const quantity of [0, -1, 1.5, 100]) expect(await useCartStore.getState().add(product.slug, quantity, [remote])).toBe(false);
+    expect(changeShopifyCart).not.toHaveBeenCalled();
+  });
+  it("only accepts HTTPS Shopify checkout URLs", () => {
+    expect(new URL(formatCheckoutUrl("https://www.pureteskin.com/checkouts/test")).searchParams.get("channel")).toBe("online_store");
+    expect(new URL(formatCheckoutUrl("https://www.pureteskin.com/checkouts/test")).hostname).toBe("www.pureteskin.com");
+    expect(() => formatCheckoutUrl("https://example.com/checkout")).toThrow();
+    expect(() => formatCheckoutUrl("javascript:alert(1)")).toThrow();
+  });
+});

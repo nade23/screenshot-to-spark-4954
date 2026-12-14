@@ -1,22 +1,28 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import { canAddToBag, getProduct } from "@/lib/products";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useHydrated } from "@tanstack/react-router";
+import { type Product } from "@/lib/products";
+import { purchasableVariant, shopifyProductsOptions } from "./shopify";
+import { useCartStore } from "./cart-store";
 
-type Bag = { items: Record<string, number>; count: number; remove: (slug: string) => void; add: (slug: string, qty: number) => void };
+type Bag = { items: Record<string, number>; count: number; busy: boolean; error: string; canAdd: (product: Product | undefined) => boolean; remove: (slug: string) => Promise<void>; add: (slug: string, qty: number) => Promise<boolean> };
 const BagContext = createContext<Bag | null>(null);
 
 export function BagProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<Record<string, number>>({});
-  const add = (slug: string, qty: number) => {
-    if (!canAddToBag(getProduct(slug)) || !Number.isInteger(qty) || qty < 1) return;
-    setItems((prev) => ({ ...prev, [slug]: (prev[slug] ?? 0) + qty }));
-  };
-  const remove = (slug: string) => setItems((prev) => {
-    const next = { ...prev };
-    delete next[slug];
-    return next;
-  });
+  const hydrated = useHydrated();
+  const catalog = useQuery(shopifyProductsOptions());
+  const cart = useCartStore();
+  const items = Object.fromEntries(cart.items.map((item) => [item.slug, item.quantity]));
+  const add = (slug: string, qty: number) => cart.add(slug, qty, catalog.data ?? []);
+  const canAdd = (product: Product | undefined) => hydrated && Boolean(purchasableVariant(product, catalog.data ?? []));
+  useEffect(() => {
+    void Promise.resolve(useCartStore.persist?.rehydrate()).then(() => useCartStore.getState().sync());
+    const sync = () => { if (document.visibilityState === "visible") void useCartStore.getState().sync(); };
+    document.addEventListener("visibilitychange", sync);
+    return () => document.removeEventListener("visibilitychange", sync);
+  }, []);
   const count = Object.values(items).reduce((a, b) => a + b, 0);
-  return <BagContext.Provider value={{ items, count, add, remove }}>{children}</BagContext.Provider>;
+  return <BagContext.Provider value={{ items, count, add, canAdd, remove: cart.remove, busy: !hydrated || cart.busy || catalog.isPending, error: cart.error || (catalog.isError ? "Shopify could not load product availability. Please try again." : "") }}>{children}</BagContext.Provider>;
 }
 
 export function useBag() {

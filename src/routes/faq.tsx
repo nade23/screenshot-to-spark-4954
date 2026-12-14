@@ -8,9 +8,9 @@ export const Route = createFileRoute("/faq")({
     meta: [
       { property: "og:url", content: pageURL("/faq") },
       { title: "FAQ — PURETÉ" },
-      { name: "description", content: "Answers about the PURETÉ collection and prelaunch status." },
+      { name: "description", content: "Answers about PURETÉ product availability, Shopify checkout, shipping and returns." },
       { property: "og:title", content: "FAQ — PURETÉ" },
-      { property: "og:description", content: "Answers about the PURETÉ collection and prelaunch status." },
+      { property: "og:description", content: "Answers about PURETÉ product availability, Shopify checkout, shipping and returns." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/faq")({
 });
 
 const sections = [
-  { t: "When will products be available?", d: "PURETÉ products cannot be purchased yet. Approved product details and real inventory are required before sales open. A launch-notification signup is not available." },
-  { t: "Are all sales final?", d: "When sales open, purchases will be final sale, subject to applicable legal rights. Our Return & Refund Policy includes the owner’s 48-hour issue-reporting window. Checkout is not currently available." },
-  { t: "Where do you ship?", d: "OWNER TO CONFIRM — shipping regions and rates are being finalized. See the Shipping Policy page for the latest information." },
-  { t: "How long does delivery take?", d: "OWNER TO CONFIRM — processing and delivery timeframes are being finalized." },
-  { t: "How do I track my order?", d: "Order tracking is not implemented. Checkout, order processing, and order or shipping confirmation emails are also not available." },
+  { t: "When will products be available?", d: "Products with an enabled Add to cart button can be saved in your Shopify-connected bag. Payments are paused while the checkout address is configured. Items that are unavailable or awaiting confirmation cannot be added." },
+  { t: "Are all sales final?", d: "All sales are final, subject to replacement exceptions and applicable legal rights. Please inspect your order upon arrival and report issues within 24–48 hours. See our Returns & Refunds Policy." },
+  { t: "Where do you ship?", d: "Available destinations, methods and charges are shown at Shopify checkout. See our Shipping Policy for U.S. and international delivery terms." },
+  { t: "How long does delivery take?", d: "Processing takes 1–3 business days after payment confirmation. After dispatch, estimated delivery is 3–5 business days in the United States, 10–25 for international economy or 3–8 for international express. Pre-orders typically ship within 3–8 business days of purchase. See our Shipping Policy for details." },
+  { t: "How do I track my order?", d: "Check the tracking information provided when your order ships. If you need help locating it, email support@pureteskin.com with your order number. Never share payment-card details." },
   { t: "Are PURETÉ products suitable for my skin?", d: "Every skin is unique. Please review the ingredient list for each product when published, patch test before first use, and consult a dermatologist with any concerns. See our Product Disclaimer for details." },
 ];
 

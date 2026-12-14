@@ -10,13 +10,14 @@ describe("PURETÉ catalog", () => {
       "Night Renewal Cream",
     ]);
   });
-  it("uses all 37 local originals, with matching covers and the rest in filename order", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3]);
+  it("uses all 44 local originals, with matching covers and the rest in filename order", () => {
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
-    expect(new Set(photos).size).toBe(37);
+    expect(new Set(photos).size).toBe(44);
     const covers: Record<string, string> = {
       "night-repair-facial-oil": "-04-vanity.webp",
       "strong-dark-knuckle-serum": "-04-sunlight.webp",
+      "body-lotion": "-01-vanity.webp",
     };
     for (const product of products.filter((p) => p.images.length > 0)) {
       expect(product.image).toBe(product.images[0]?.src);
@@ -28,8 +29,8 @@ describe("PURETÉ catalog", () => {
     }
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {
-    expect(products.filter((p) => p.category === "face")).toHaveLength(6);
-    expect(products.filter((p) => p.category === "body")).toHaveLength(4);
+    expect(products.filter((p) => p.category === "face")).toHaveLength(7);
+    expect(products.filter((p) => p.category === "body")).toHaveLength(5);
     expect(products.filter((p) => p.category === "supplement").map((p) => p.name)).toEqual([
       "Glutathione Gummies",
     ]);
@@ -42,15 +43,17 @@ describe("PURETÉ catalog", () => {
       "50 g",
       "50 g",
       "60 gummies",
-      null,
+      "8 fl oz / 237 mL",
       "6.76 fl oz / 200 mL",
       "3 fl oz / 90 mL",
+      "100 mL",
+      "8 fl oz / 236 mL",
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
     expect(getProduct("glutathione-gummies")?.description).toBe("Dietary supplement");
   });
-  it("contains the eleven owner-requested products with unique slugs", () => {
+  it("contains the thirteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [
         "Extra Exfoliating Peeling Oil",
@@ -64,9 +67,11 @@ describe("PURETÉ catalog", () => {
         "Night Renewal Cream",
         "Glutathione Gummies",
         "Papaya Glutathione Brightening Foam Body Wash",
+        "Radiance Booster Serum",
+        "Brightening Body Lotion",
       ].sort(),
     );
-    expect(new Set(products.map((p) => p.slug)).size).toBe(11);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(13);
   });
 
   it("shows the three body wash photos and preserves pending product details", () => {
@@ -77,7 +82,7 @@ describe("PURETÉ catalog", () => {
       "/products/purete-papaya-glutathione-brightening-foam-body-wash-03-papaya.webp",
     ]);
     expect(product?.image).toBe(product?.images[0]?.src);
-    expect(product?.size).toBeNull();
+    expect(product?.size).toBe("8 fl oz / 237 mL");
     expect(product?.price).toBe("$25.99");
     expect(product?.ingredients).toBeNull();
     expect(product?.description).toBeNull();
