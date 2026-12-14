@@ -153,16 +153,6 @@ function Index() {
       <VideoProductRow />
       <CustomerReviews />
 
-      {/* PRELAUNCH — no unapproved formula imagery */}
-      <section className="relative h-[70vh] min-h-[440px] bg-paper">
-        <div className="absolute inset-0 flex items-end justify-center pb-14 md:items-center md:pb-0">
-          <div className="mx-6 max-w-lg bg-background/90 px-8 py-10 text-center backdrop-blur-sm md:px-14 md:py-14">
-            <p className="eyebrow text-gold">The Collection</p>
-            <p className="mt-4 font-serif text-[1.9rem] leading-tight md:text-[2.6rem]">Considered essentials</p>
-          </div>
-        </div>
-      </section>
-
       {/* STORY */}
       <section className="mx-auto grid max-w-[1440px] items-center gap-14 px-6 py-24 md:grid-cols-2 md:gap-24 md:px-12 md:py-36">
         <div className="relative">

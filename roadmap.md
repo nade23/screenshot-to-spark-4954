@@ -66,6 +66,9 @@
 ## Product gallery caption
 - [x] Remove the visible “Photograph … of … · Swipe to explore” caption from every product gallery while retaining accessible slide labels and thumbnail controls; all 13 product pages verified on phone and desktop with no overflow or runtime errors; 41 tests and typecheck pass.
 
+## Homepage collection band
+- [x] Remove the homepage “The Collection / Considered essentials” band that sat between the customer reviews and Our Philosophy; the reviews section now flows straight into Our Philosophy. Phone (430×652) and desktop (1280×1800) checks confirm the band is gone, the collections, reviews, philosophy and ritual sections remain, and there is no horizontal overflow or runtime error; 41 tests and typecheck pass. Nothing published.
+
 ## Owner-supplied product descriptions
 - [x] Add the six supplied descriptions with appearance-focused wording, ingredient lists, directions and warnings; no gummy dose invented and optional SPF 15 not claimed. Phone/desktop checks passed for all six pages; 27 targeted tests passed.
 - [x] Change Glow Toner to the owner-confirmed 180 mL / 6 fl oz and recheck Shopify without changing the live store: Shopify still lists 6.76 fl oz / 200 mL, so the size guard rejects purchase until the records match.
