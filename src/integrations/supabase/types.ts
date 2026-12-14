@@ -61,6 +61,31 @@ export type Database = {
         }
         Relationships: []
       }
+      vitiligo_waitlist: {
+        Row: {
+          consent: boolean
+          consent_text: string
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent?: boolean
+          consent_text: string
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          consent?: boolean
+          consent_text?: string
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

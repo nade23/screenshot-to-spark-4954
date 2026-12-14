@@ -9,6 +9,7 @@ describe("Public sitemap", () => {
     expect(paths).toContain("/");
     expect(paths).toContain("/shop");
     expect(paths).toContain("/returns");
+    expect(paths).toContain("/vitiligo");
     expect(paths).not.toContain("/inbox");
     expect(isSitemapRouteIncluded(router.routesById["/shop/$slug"])).toBe(true);
   });

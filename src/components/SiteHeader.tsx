@@ -9,6 +9,7 @@ import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 const nav = [
   { to: "/shop", label: "Shop All" },
   { to: "/shop", label: "Kits" },
+  { to: "/vitiligo", label: "Vitiligo Care" },
   { to: "/story", label: "Our Story" },
 ] as const;
 const visibleNav = nav.filter((entry) => SHOW_KIT_COLLECTIONS || entry.label !== "Kits");

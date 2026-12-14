@@ -13,10 +13,10 @@ export const Route = createFileRoute("/inbox")({
     links: [{ rel: "canonical", href: pageURL("/inbox") }],
     meta: [
       { property: "og:url", content: pageURL("/inbox") },
-      { title: "Questions Inbox — PURETÉ" },
-      { name: "description", content: "Private inbox for shopper questions." },
-      { property: "og:title", content: "Questions Inbox — PURETÉ" },
-      { property: "og:description", content: "Private inbox for shopper questions." },
+      { title: "Private Inbox — PURETÉ" },
+      { name: "description", content: "Private inbox for shopper questions and Vitiligo Care interest-list signups." },
+      { property: "og:title", content: "Private Inbox — PURETÉ" },
+      { property: "og:description", content: "Private inbox for shopper questions and Vitiligo Care interest-list signups." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "noindex" },
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/inbox")({
 });
 
 type Q = { id: string; product_slug: string; question: string; email: string; answered: boolean; created_at: string };
+type W = { id: string; email: string; consent: boolean; created_at: string };
 
 function Inbox() {
   const [session, setSession] = useState<Session | null>(null);
@@ -39,7 +40,7 @@ function Inbox() {
   return (
     <section className="mx-auto max-w-3xl px-5 py-20 md:py-28">
       <p className="eyebrow text-gold">Private</p>
-      <h1 className="mt-4 text-5xl">Shopper questions</h1>
+      <h1 className="mt-4 text-5xl">Private inbox</h1>
       {session ? <Questions /> : <SignIn />}
     </section>
   );
@@ -78,10 +79,15 @@ function Questions() {
   const isAdminFn = useServerFn(checkIsAdmin);
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [items, setItems] = useState<Q[]>([]);
+  const [waitlist, setWaitlist] = useState<W[]>([]);
 
   async function load() {
-    const { data, error } = await supabase.from("shopper_questions").select("*").order("created_at", { ascending: false });
-    if (!error && data) setItems(data);
+    const [questionsResult, waitlistResult] = await Promise.all([
+      supabase.from("shopper_questions").select("*").order("created_at", { ascending: false }).limit(200),
+      supabase.from("vitiligo_waitlist").select("id, email, consent, created_at").order("created_at", { ascending: false }).limit(200),
+    ]);
+    if (!questionsResult.error && questionsResult.data) setItems(questionsResult.data);
+    if (!waitlistResult.error && waitlistResult.data) setWaitlist(waitlistResult.data);
   }
   useEffect(() => {
     isAdminFn().then((r) => { setIsAdmin(r.isAdmin); if (r.isAdmin) void load(); }).catch(() => setIsAdmin(false));
@@ -114,6 +120,24 @@ function Questions() {
           </li>
         ))}
       </ul>
+      <section aria-labelledby="vitiligo-signups-heading" className="mt-16">
+        <p className="eyebrow text-gold">Vitiligo Care</p>
+        <h2 id="vitiligo-signups-heading" className="mt-3 text-4xl">Interest list</h2>
+        <p className="mt-3 text-sm text-muted-foreground">Newest signups first. Consent is recorded with each email address.</p>
+        {waitlist.length === 0 ? (
+          <p className="mt-8 text-muted-foreground">No interest-list signups yet.</p>
+        ) : (
+          <ul className="mt-8 divide-y divide-border border-y border-border">
+            {waitlist.map((signup) => (
+              <li key={signup.id} className="flex flex-wrap items-baseline justify-between gap-2 py-5">
+                <a href={`mailto:${signup.email}`} className="link-lux break-all">{signup.email}</a>
+                <span className="text-xs text-muted-foreground">{new Date(signup.created_at).toLocaleString()}</span>
+                <span className="w-full text-xs text-muted-foreground">{signup.consent ? "Email consent recorded" : "No consent"}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       {signOut}
     </div>
   );
