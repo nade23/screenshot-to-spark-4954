@@ -476,7 +476,7 @@ export const products: Product[] = [
     tagline: "Niacinamide + Collagen",
     size: "3.4 fl oz / 100 mL",
     price: "$39.99",
-    allowBag: false,
+    allowBag: true,
     image: "/products/purete-even-tone-01-tube.webp",
     images: [
       { src: "/products/purete-even-tone-01-tube.webp", alt: "PURETÉ Even Tone Underarm & Body Cream in a white 100 mL tube with a forest-green label and gold cap", width: 1122, height: 1402 },

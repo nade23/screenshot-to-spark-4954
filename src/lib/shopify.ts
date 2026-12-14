@@ -20,6 +20,7 @@ export const shopifyProductIds: Record<string, string> = {
   "glutathione-gummies": "gid://shopify/Product/15579433337147",
   "papaya-glutathione-brightening-foam-body-wash": "gid://shopify/Product/15579433369915",
   "face-toner": "gid://shopify/Product/15579433435451",
+  "even-tone-underarm-body-cream": "gid://shopify/Product/15581861675323",
   "glow-sunscreen": "gid://shopify/Product/15579433500987",
 };
 export const priceConfirmationPending = new Set<string>();

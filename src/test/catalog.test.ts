@@ -103,12 +103,12 @@ describe("PURETÉ catalog", () => {
     expect(new Set(products.map((p) => p.slug)).size).toBe(14);
   });
 
-  it("lists the 100 mL Even Tone cream for discovery without enabling orders", () => {
+  it("allows the 100 mL Even Tone cream in the shopping bag", () => {
     const cream = getProduct("even-tone-underarm-body-cream");
     expect(cream?.ingredientsLabel).toBe("Key ingredients");
     expect(cream?.category).toBe("body");
     expect(cream?.images).toHaveLength(3);
-    expect(canAddToBag(cream)).toBe(false);
+    expect(canAddToBag(cream)).toBe(true);
   });
 
   it("shows the three body wash photos and the owner's supplied details", () => {
