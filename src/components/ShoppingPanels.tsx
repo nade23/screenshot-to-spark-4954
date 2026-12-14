@@ -51,7 +51,7 @@ export function ShoppingPanels() {
       <SheetTrigger asChild><Button variant="ghost" aria-label="Shopping bag" className="min-h-11 min-w-11 px-2"><ShoppingBag strokeWidth={1.1} /><span className="eyebrow hidden md:inline">Bag</span>{count > 0 && <span>({count})</span>}</Button></SheetTrigger>
       <SheetContent className="flex w-full flex-col sm:max-w-md">
         <SheetTitle className="pr-12 font-serif text-3xl font-normal">Your bag</SheetTitle>
-        <SheetDescription>{SHOPIFY_CHECKOUT_READY ? "Secure checkout with Shopify. Shipping and taxes are calculated at checkout." : "Your bag is connected to Shopify. Payments are paused while the checkout address is configured."}</SheetDescription>
+        <SheetDescription>{SHOPIFY_CHECKOUT_READY ? "Shipping and taxes are calculated at checkout." : "Your bag is saved. Payments are paused while the checkout address is configured."}</SheetDescription>
         {lines.length ? <div className="min-h-0 flex-1 overflow-y-auto">
           <ul className="divide-y divide-border">
             {lines.map(({ product, qty, total, price }) => <li key={product.slug} className="flex items-start gap-4 py-5">
@@ -79,7 +79,7 @@ export function ShoppingPanels() {
           <Button className="w-full" variant="luxury" disabled={!SHOPIFY_CHECKOUT_READY || busy || Boolean(error) || unavailable || !cart.acknowledged || !cart.checkoutUrl} onClick={() => {
             if (!SHOPIFY_CHECKOUT_READY || !cart.checkoutUrl || !cart.acknowledged) return;
             window.open(cart.checkoutUrl, "_blank", "noopener,noreferrer");
-          }}>{busy ? "Updating bag…" : "Checkout with Shopify"}</Button>
+          }}>{busy ? "Updating bag…" : "Secure checkout"}</Button>
         </div> : <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
           <ShoppingBag aria-hidden="true" className="mb-6 h-10 w-10 text-primary" strokeWidth={1} />
           <h2 className="text-3xl">Your bag is empty</h2>
