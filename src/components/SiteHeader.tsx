@@ -4,12 +4,14 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { ShoppingPanels } from "@/components/ShoppingPanels";
+import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 
 const nav = [
   { to: "/shop", label: "Shop All" },
   { to: "/shop", label: "Kits" },
   { to: "/story", label: "Our Story" },
 ] as const;
+const visibleNav = nav.filter((entry) => SHOW_KIT_COLLECTIONS || entry.label !== "Kits");
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -33,7 +35,7 @@ export function SiteHeader() {
                 </SheetTitle>
                 <SheetDescription className="sr-only">Main navigation</SheetDescription>
                 <nav aria-label="Mobile navigation" className="flex flex-1 flex-col justify-center px-2">
-                  {nav.map((n, i) => (
+                  {visibleNav.map((n, i) => (
                     <SheetClose asChild key={n.label}>
                       <Link
                         to={n.to}
@@ -50,7 +52,7 @@ export function SiteHeader() {
               </SheetContent>
             </Sheet>
             <nav aria-label="Main navigation" className="hidden items-center gap-4 md:flex lg:gap-9">
-              {nav.map((n) => (
+              {visibleNav.map((n) => (
                 <Link
                   key={n.label}
                   to={n.to}
@@ -99,7 +101,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
             <nav aria-label="Footer explore" className="flex min-w-0 flex-col items-start">
               <h2 className="eyebrow mb-3 text-gold">Explore</h2>
-              {nav.map((n) => (
+              {visibleNav.map((n) => (
                 <Link
                   key={n.label}
                   to={n.to}

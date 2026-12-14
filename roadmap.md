@@ -1,5 +1,8 @@
 # Homepage refinements
 
+## Temporary collection visibility
+- [x] Hide the four kit collections on the homepage, in navigation and in kit query views; preserve their records and individual products.
+
 ## Homepage product order
 - [x] Apply the owner's thirteen-product order only to the homepage main grid; exact order verified at 430px and 1280px, 18 catalog tests passed and build OK. Other shopping pages and featured film cards unchanged; nothing published.
 

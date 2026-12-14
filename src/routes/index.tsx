@@ -2,6 +2,7 @@ import { websiteSchema, pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
 import { homepageProducts, featuredProducts, kits } from "@/lib/products";
+import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
@@ -114,7 +115,7 @@ function Index() {
         </ul>
         </CollectionFilm>
         </div>
-        <section id="collections" aria-labelledby="collections-heading" className="scroll-mt-24 bg-primary py-14 text-primary-foreground md:py-20">
+        {SHOW_KIT_COLLECTIONS && <section id="collections" aria-labelledby="collections-heading" className="scroll-mt-24 bg-primary py-14 text-primary-foreground md:py-20">
           <div className="mx-auto max-w-[1200px] px-5 md:px-12">
             <div className="text-center">
               <p className="eyebrow text-gold">PURETÉ Collections</p>
@@ -145,7 +146,7 @@ function Index() {
               ))}
             </div>
           </div>
-        </section>
+        </section>}
 
         <ShoppablePhoto />
       </section>

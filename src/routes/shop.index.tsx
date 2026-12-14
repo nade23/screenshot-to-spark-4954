@@ -3,6 +3,7 @@ import { pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { kits, homepageProducts } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
+import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: (search: Record<string, unknown>): { kit?: string } =>
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/shop/")({
 function Shop() {
   const { kit } = Route.useSearch();
   const selected = kits.find((entry) => entry.slug === kit);
-  if (kit !== "all" && !selected)
+  if (!SHOW_KIT_COLLECTIONS || (kit !== "all" && !selected))
     return <ShopByConcern />;
 
   return (
