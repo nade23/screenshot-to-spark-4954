@@ -105,14 +105,21 @@ export function liveOffer(product: Product, variants: (ShopifyVariant & { sku?: 
   if (!variant || !Number.isFinite(amount) || amount <= 0 || product.price !== "$" + amount.toFixed(2)) return null;
   return { price: amount.toFixed(2), currency: variant.price.currencyCode, available: variant.availableForSale, sku: variant.sku?.trim() || null };
 }
-export async function readLiveOffer(product: Product): Promise<LiveOffer | null> {
+export async function readLiveOffer(product: Product, request: typeof storefrontApiRequest = storefrontApiRequest): Promise<LiveOffer | null> {
   const id = shopifyProductIds[product.slug];
   if (!id) return null;
-  try {
-    const data = await storefrontApiRequest<{ product: { variants: { nodes: (ShopifyVariant & { sku: string | null })[] } } | null }>(
-      `query PureteOffer($id: ID!) { product(id: $id) { variants(first: 10) { nodes { id title sku availableForSale price { amount currencyCode } } } } }`, { id }, 5000);
-    return data.product ? liveOffer(product, data.product.variants.nodes) : null;
-  } catch {
-    return null;
+  // Two short attempts instead of one long one: a single slow or dropped store reply
+  // must not remove the product details from the page a search engine receives.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const data = await request<{ product: { variants: { nodes: (ShopifyVariant & { sku: string | null })[] } } | null }>(
+        `query PureteOffer($id: ID!) { product(id: $id) { variants(first: 10) { nodes { id title sku availableForSale price { amount currencyCode } } } } }`, { id }, 2500);
+      const offer = data.product ? liveOffer(product, data.product.variants.nodes) : null;
+      if (!offer) console.warn(`[product-schema] ${product.slug}: store offer missing or different from the page; product details omitted`);
+      return offer;
+    } catch (error) {
+      console.warn(`[product-schema] ${product.slug}: store read failed (attempt ${attempt})`, error instanceof Error ? error.message : "");
+    }
   }
+  return null;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getProduct, products } from "@/lib/products";
 import { productSchema } from "@/lib/product-schema";
-import { liveOffer, shopifyProductIds } from "@/lib/shopify";
+import { liveOffer, readLiveOffer, shopifyProductIds } from "@/lib/shopify";
 
 const variant = (amount: string, availableForSale = true, sku: string | null = null) => ({ id: "v", title: "Default Title", availableForSale, sku, price: { amount, currencyCode: "USD" } });
 
@@ -42,5 +42,15 @@ describe("product structured data", () => {
   it("marks all sales final and covers every product in the catalog", () => {
     expect(productSchema(oil, liveOffer(oil, [variant("78.99")]))!.offers.hasMerchantReturnPolicy).toMatchObject({ returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted", merchantReturnLink: "https://pureteskin.com/returns" });
     expect(products.map((p) => p.slug).filter((slug) => !shopifyProductIds[slug])).toEqual([]);
+  });
+
+  it("tries the store a second time before leaving the product details out", async () => {
+    const reply = { product: { variants: { nodes: [variant("78.99", true, "58")] } } };
+    let calls = 0;
+    const flaky = (async () => { if (++calls === 1) throw new Error("timeout"); return reply; }) as unknown as Parameters<typeof readLiveOffer>[1];
+    expect(await readLiveOffer(oil, flaky)).toEqual({ price: "78.99", currency: "USD", available: true, sku: "58" });
+    expect(calls).toBe(2);
+    const down = (async () => { throw new Error("down"); }) as unknown as Parameters<typeof readLiveOffer>[1];
+    expect(await readLiveOffer(oil, down)).toBeNull();
   });
 });
