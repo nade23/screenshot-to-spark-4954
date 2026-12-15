@@ -104,3 +104,6 @@
 - [x] Change Radiance Booster Serum to the owner-confirmed 4 fl oz; it remains unavailable because no matching active Shopify product is mapped.
 - [x] Add the owner's Blue Nila Face Scrub, Papaya Body Wash and Glow Sunscreen wording with appearance-focused claims; no whitening/lightening/bleaching language and no invented body-wash or sunscreen directions.
 - [ ] Add Night Repair Facial Oil, Baobab Body Oil and Strong Dark Knuckle Serum descriptions when the owner supplies them; their headings were sent without wording.
+
+## Homepage photo below kit collections
+- [x] Restore the original facial-scrub portrait with its three clickable product dots directly below the kit collections, replacing the Bright Start AM grouped photo at that placement; grouped kit photos remain in Find your ritual and on kit pages. Phone (430x900) and desktop (1280x1800) checks pass: the photo loads with its three dots directly below the collections, each dot opens its product panel, and no kit photo sits below that section.
