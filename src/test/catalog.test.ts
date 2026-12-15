@@ -104,14 +104,14 @@ describe("PURETÉ catalog", () => {
     for (const item of kits.flatMap((kit) => kit.items)) expect(item.product).toBe(getProduct(item.slug ?? ""));
   });
 
-  it("preserves the Bright Start AM picture until its grouped replacement is supplied", () => {
+  it("uses the owner's grouped Bright Start AM picture", () => {
     const brightStart = kits.find((kit) => kit.slug === "bright-start-am");
     expect(brightStart?.image?.src).toBe(
-      "/__l5e/assets-v1/f9cc3d4b-3ca8-4a3b-aea9-d6e0cf6333c6/bright-start-am-kit.webp",
+      "/__l5e/assets-v1/35a4b711-0db9-4dcd-9d2e-9dca1b5892ea/bright-start-am-grouped.png",
     );
     expect(brightStart?.image?.alt).toContain("Radiant Day Cream");
-    expect(brightStart?.image?.width).toBe(2292);
-    expect(brightStart?.image?.height).toBe(2852);
+    expect(brightStart?.image?.width).toBe(1254);
+    expect(brightStart?.image?.height).toBe(1254);
     expect(kits.find((kit) => kit.slug === "lustra-8-step-brightening")?.image).toBeUndefined();
   });
 

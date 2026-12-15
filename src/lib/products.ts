@@ -1,4 +1,4 @@
-import brightStartKitPhoto from "@/assets/kits/bright-start-am-kit.webp.asset.json";
+import brightStartKitPhoto from "@/assets/kits/bright-start-am-grouped.png.asset.json";
 import nightGlowKitPhoto from "@/assets/kits/purete-night-glow.png.asset.json";
 import travelVaultKitPhoto from "@/assets/kits/glow-travel-vault.png.asset.json";
 
@@ -660,8 +660,8 @@ export const kits: Kit[] = [
     image: {
       src: brightStartKitPhoto.url,
       alt: "Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner and Baobab Body Oil photographed together",
-      width: 2292,
-      height: 2852,
+      width: 1254,
+      height: 1254,
     },
     items: [kitItem("radiant-day-cream", "Radiant Day Cream"), sunscreen, toner, baobab],
   },
