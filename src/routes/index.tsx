@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
 import { ProductImage } from "@/components/ProductImage";
 import { CollectionFilm } from "@/components/CollectionFilm";
-import { ShoppablePhoto } from "@/components/ShoppablePhoto";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import { VideoProductRow } from "@/components/VideoProductRow";
 import collectionFilm from "@/assets/home/collection-film.mp4.asset.json";
@@ -37,6 +36,8 @@ const pillars = [
   { n: "II", t: "Radiance", d: "A considered ritual for a luminous, healthy-looking glow." },
   { n: "III", t: "Even tone", d: "Care for the appearance of dark spots and uneven skin tone." },
 ];
+
+const morningKitImage = kits.find((kit) => kit.slug === "bright-start-am")?.image;
 
 function Index() {
   return (
@@ -181,7 +182,19 @@ function Index() {
           </div>
         </section>}
 
-        <ShoppablePhoto />
+        {SHOW_KIT_COLLECTIONS && morningKitImage && (
+          <section aria-label="Bright Start AM Kit photograph" className="mx-auto max-w-[1440px] px-3 py-8 md:px-12 md:py-12">
+            <img
+              src={morningKitImage.src}
+              alt={morningKitImage.alt}
+              width={morningKitImage.width}
+              height={morningKitImage.height}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto block h-auto w-full max-w-3xl rounded-sm object-contain"
+            />
+          </section>
+        )}
       </section>
 
       <VideoProductRow />

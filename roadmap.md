@@ -2,7 +2,7 @@
 
 ## Kit cleanup and brand review
 - [x] Remove kit product counts and homepage category labels, leaving the grouped photo and kit title.
-- [ ] Replace the requested image above the collections with Bright Start AM after the owner confirms the placement.
+- [x] Replace the photograph directly below the kit collections with the approved Bright Start AM grouped photo; preserve the opening photo and collection film.
 - [x] Review brand presentation and sales readiness: all 15 live product pages load in a browser; 13 purchase buttons enabled, toner and underarm/body cream disabled; Baobab bag and hosted checkout verified without payment; 41 related tests pass. Product information, compliance evidence and real paid-order fulfillment remain unverified or incomplete.
 
 ## Grouped kit main images
