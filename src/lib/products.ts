@@ -572,6 +572,12 @@ export const homepageProducts = [
   "even-tone-underarm-body-cream",
   "turmeric-kojic-acid-cleansing-pads",
 ].map(getProduct).filter((p): p is Product => Boolean(p));
+// Dotted homepage photo: resolved by stable slugs so catalog moves cannot change these three.
+export const shoppablePhotoProducts = [
+  "papaya-glutathione-brightening-foam-body-wash",
+  "face-toner",
+  "turmeric-kojic-acid-cleansing-pads",
+].map(getProduct).filter((p): p is Product => Boolean(p));
 export const canPurchase = (product: Product | undefined): product is Product =>
   Boolean(
     product &&

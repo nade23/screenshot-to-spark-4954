@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { featuredProducts } from "@/lib/products";
+import { shoppablePhotoProducts } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import facialScrubPortrait from "@/assets/home/facial-scrub-portrait.webp.asset.json";
@@ -26,7 +26,7 @@ export function ShoppablePhoto() {
         decoding="async"
         className="block h-auto w-full"
       />
-      {featuredProducts.map((product, index) => (
+      {shoppablePhotoProducts.map((product, index) => (
         <div
           key={product.slug}
           className="absolute -translate-x-1/2 -translate-y-1/2"

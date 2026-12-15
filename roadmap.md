@@ -107,3 +107,6 @@
 
 ## Homepage photo below kit collections
 - [x] Restore the original facial-scrub portrait with its three clickable product dots directly below the kit collections, replacing the Bright Start AM grouped photo at that placement; grouped kit photos remain in Find your ritual and on kit pages. Phone (430x900) and desktop (1280x1800) checks pass: the photo loads with its three dots directly below the collections, each dot opens its product panel, and no kit photo sits below that section.
+
+## Dotted photo product pairing
+- [x] Replace the three dotted-photo products with Papaya Glutathione Brightening Foam Body Wash, Glutathione Face Toner and Turmeric & Kojic Acid Cleansing Pads, resolved by stable slugs so catalog moves cannot change them; the collection film's featured cards stay unchanged.

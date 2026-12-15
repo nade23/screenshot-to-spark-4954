@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { canAddToBag, products, homepageProducts, featuredProducts, getProduct, kits } from "@/lib/products";
+import { canAddToBag, products, homepageProducts, featuredProducts, shoppablePhotoProducts, getProduct, kits } from "@/lib/products";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 
 describe("PURETÉ catalog", () => {
@@ -31,6 +31,14 @@ describe("PURETÉ catalog", () => {
       "Night Repair Facial Oil",
       "Night Renewal Cream",
     ]);
+  });
+  it("links the dotted homepage photo to the owner's three chosen products", () => {
+    expect(shoppablePhotoProducts.map((p) => p.name)).toEqual([
+      "Papaya Glutathione Brightening Foam Body Wash",
+      "Glutathione Face Toner",
+      "Turmeric & Kojic Acid Cleansing Pads",
+    ]);
+    for (const product of shoppablePhotoProducts) expect(product).toBe(getProduct(product.slug));
   });
   it("uses the owner's three champagne Peeling Oil photographs in the supplied order", () => {
     expect(getProduct("exfoliating-peeling-oil")?.images.map((image) => image.src)).toEqual([
