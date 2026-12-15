@@ -137,15 +137,28 @@ function Index() {
               <p className="eyebrow text-gold">PURETÉ Collections</p>
               <h2 id="collections-heading" className="mt-4 text-4xl leading-tight md:text-6xl">Find your ritual</h2>
             </div>
-            <div className="mt-10 grid items-start gap-x-12 md:grid-cols-2">
+            <div className="mt-10 grid items-start gap-x-12 gap-y-8 md:grid-cols-2">
               {kits.map((kit) => (
                 <details key={kit.slug} className="group border-t border-primary-foreground/25">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none py-6 [&::-webkit-details-marker]:hidden">
+                    {kit.image && (
+                      <img
+                        src={kit.image.src}
+                        alt={kit.image.alt}
+                        width={kit.image.width}
+                        height={kit.image.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="mb-6 h-auto w-full rounded-sm object-contain"
+                      />
+                    )}
+                    <span className="flex items-center justify-between gap-4">
                     <span>
                       <span className="eyebrow text-gold">{kit.label} · {kit.items.length} products</span>
                       <span className="mt-2 block font-serif text-2xl leading-tight md:text-3xl">{kit.title}</span>
                     </span>
                     <span aria-hidden="true" className="text-3xl font-light text-gold transition-transform group-open:rotate-45">+</span>
+                    </span>
                   </summary>
                   <ul className="space-y-3 pb-7 text-sm leading-relaxed">
                     {kit.items.map((item) => (
