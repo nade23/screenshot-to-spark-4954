@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import type { Product } from "./products";
+import type { LiveOffer } from "./product-schema";
 
 // Shopify's public Storefront token: never use an Admin API token here.
 export const SHOPIFY_DOMAIN = "nadesh-6390.myshopify.com";
@@ -30,12 +31,12 @@ export const priceConfirmationPending = new Set<string>();
 export type ShopifyVariant = { id: string; title: string; availableForSale: boolean; price: { amount: string; currencyCode: string } };
 export type ShopifyProduct = { id: string; title: string; variants: { nodes: ShopifyVariant[] } };
 
-export async function storefrontApiRequest<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
+export async function storefrontApiRequest<T>(query: string, variables: Record<string, unknown> = {}, timeoutMs = 15000): Promise<T> {
   const response = await fetch(ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": STOREFRONT_TOKEN },
     body: JSON.stringify({ query, variables }),
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(response.status === 402 ? "Payments are temporarily unavailable. Please try again later." : "Our store is unavailable. Please try again.");
   const result = await response.json() as { data?: T; errors?: { message: string }[] };
@@ -92,4 +93,26 @@ export async function changeShopifyCart(operation: "cartCreate" | "cartLinesAdd"
   if (payload.userErrors.length) throw new Error(payload.userErrors.map((e) => e.message).join(" "));
   if (!payload.cart) throw new Error("We couldn’t create your bag.");
   return payload.cart;
+}
+
+// Live price, stock and SKU for the product page's structured data, read on every page load
+// so search engines see what the store sells now. Null when the store can't be reached or its
+// price differs from the price shown on the page, so the markup never contradicts the page.
+export function liveOffer(product: Product, variants: (ShopifyVariant & { sku?: string | null })[]): LiveOffer | null {
+  if (variants.length !== 1) return null;
+  const variant = variants[0];
+  const amount = Number(variant?.price.amount);
+  if (!variant || !Number.isFinite(amount) || amount <= 0 || product.price !== "$" + amount.toFixed(2)) return null;
+  return { price: amount.toFixed(2), currency: variant.price.currencyCode, available: variant.availableForSale, sku: variant.sku?.trim() || null };
+}
+export async function readLiveOffer(product: Product): Promise<LiveOffer | null> {
+  const id = shopifyProductIds[product.slug];
+  if (!id) return null;
+  try {
+    const data = await storefrontApiRequest<{ product: { variants: { nodes: (ShopifyVariant & { sku: string | null })[] } } | null }>(
+      `query PureteOffer($id: ID!) { product(id: $id) { variants(first: 10) { nodes { id title sku availableForSale price { amount currencyCode } } } } }`, { id }, 5000);
+    return data.product ? liveOffer(product, data.product.variants.nodes) : null;
+  } catch {
+    return null;
+  }
 }
