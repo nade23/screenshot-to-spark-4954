@@ -1,6 +1,7 @@
 import brightStartKitPhoto from "@/assets/kits/bright-start-am-grouped.png.asset.json";
 import nightGlowKitPhoto from "@/assets/kits/purete-night-glow.png.asset.json";
 import travelVaultKitPhoto from "@/assets/kits/glow-travel-vault.png.asset.json";
+import eightStepKitPhoto from "@/assets/kits/purete-eight-step.png.asset.json";
 
 export type ProductImage = { src: string; alt: string; width: number; height: number };
 
@@ -627,9 +628,15 @@ export const kits: Kit[] = [
     items: [gummies, lotion, booster, sunscreen],
   },
   {
-    slug: "lustra-8-step-brightening",
-    title: "Lustra 8-Step Brightening Kit",
+    slug: "purete-8-step-brightening",
+    title: "PURETÉ 8-Step Brightening Kit",
     label: "8-Step",
+    image: {
+      src: eightStepKitPhoto.url,
+      alt: "The eight PURETÉ Brightening Kit products grouped on sunlit stone steps",
+      width: 1254,
+      height: 1254,
+    },
     items: [
       kitItem("exfoliating-peeling-oil", "Extra Exfoliating Peeling Oil"),
       kitItem("strong-dark-knuckle-serum", "Strong Dark Knuckle Serum"),

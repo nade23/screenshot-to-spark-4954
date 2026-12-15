@@ -26,7 +26,8 @@ export const Route = createFileRoute("/shop/")({
 });
 
 function Shop() {
-  const { kit } = Route.useSearch();
+  const { kit: requestedKit } = Route.useSearch();
+  const kit = requestedKit === "lustra-8-step-brightening" ? "purete-8-step-brightening" : requestedKit;
   const selected = kits.find((entry) => entry.slug === kit);
   if (!SHOW_KIT_COLLECTIONS || (kit !== "all" && !selected))
     return <ShopByConcern />;

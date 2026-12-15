@@ -97,7 +97,7 @@ describe("PURETÉ catalog", () => {
     expect(SHOW_KIT_COLLECTIONS).toBe(true);
     expect(kits.map((kit) => [kit.title, kit.items.length])).toEqual([
       ["Glow Travel Vault Kit", 4],
-      ["Lustra 8-Step Brightening Kit", 8],
+      ["PURETÉ 8-Step Brightening Kit", 8],
       ["PURETÉ Night Glow Kit", 4],
       ["Bright Start AM Kit", 4],
     ]);
@@ -112,7 +112,6 @@ describe("PURETÉ catalog", () => {
     expect(brightStart?.image?.alt).toContain("Radiant Day Cream");
     expect(brightStart?.image?.width).toBe(1254);
     expect(brightStart?.image?.height).toBe(1254);
-    expect(kits.find((kit) => kit.slug === "lustra-8-step-brightening")?.image).toBeUndefined();
   });
 
   it("contains the fifteen catalog products with unique slugs", () => {
