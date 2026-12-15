@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { pageURL } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { kits, homepageProducts } from "@/lib/products";
+import { kits, homepageProducts, type Product } from "@/lib/products";
+import { ProductImage } from "@/components/ProductImage";
 import { ProductCard } from "@/components/ProductCard";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 
@@ -74,26 +75,13 @@ function Shop() {
                 {entry.title}
               </h2>
             </div>
-            <ul className="divide-y divide-border text-[0.95rem]">
-              {entry.items.map(({ name, slug }) => (
-                <li key={name}>
-                  {slug ? (
-                    <Link
-                      className="flex min-h-11 items-center justify-between gap-3 py-2 hover:underline underline-offset-4"
-                      to="/shop/$slug"
-                      params={{ slug }}
-                    >
-                      {name}
-                      <span aria-hidden="true" className="text-lg text-primary">
-                        →
-                      </span>
-                    </Link>
-                  ) : (
-                    <span className="flex min-h-11 items-center py-2">{name}</span>
-                  )}
+            <ol className="divide-y divide-border">
+              {entry.items.map(({ name, slug, product }, index) => (
+                <li key={name} className="py-6 first:pt-0">
+                  <KitProduct step={index + 1} name={name} slug={slug} product={product} />
                 </li>
               ))}
-            </ul>
+            </ol>
           </article>
         ))}
       </div>
@@ -106,6 +94,46 @@ function Shop() {
   );
 }
 
+
+// Shows only facts already on the product's own page; missing sections are left out, never filled in.
+function KitProduct({ step, name, slug, product }: { step: number; name: string; slug: string | undefined; product: Product | undefined }) {
+  const sections = product
+    ? ([
+        [product.ingredientsLabel ?? "Packaging highlights", product.ingredients],
+        ["How to use", product.directions],
+        ["Warnings & care", product.disclaimer],
+      ] as const).filter((entry): entry is readonly [string, string] => Boolean(entry[1]))
+    : [];
+  return (
+    <div className="grid grid-cols-[5rem_minmax(0,1fr)] gap-4 md:grid-cols-[7rem_minmax(0,1fr)] md:gap-6">
+      <div className="overflow-hidden rounded-sm">{product && <ProductImage product={product} compact />}</div>
+      <div className="min-w-0">
+        <p className="eyebrow text-muted-foreground">Step {step}</p>
+        <h3 className="mt-1 font-serif text-xl leading-tight md:text-2xl">{name}</h3>
+        {product && (product.size || product.price) && (
+          <p className="mt-1 text-sm text-muted-foreground">{[product.size, product.price].filter(Boolean).join(" · ")}</p>
+        )}
+        {product?.description && (
+          <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+        )}
+        {sections.map(([label, value]) => (
+          <details key={label} className="group mt-3 border-t border-border">
+            <summary className="eyebrow flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+              {label}
+              <span aria-hidden="true" className="text-lg font-light transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p className="whitespace-pre-line break-words pb-4 text-sm leading-relaxed text-muted-foreground">{value}</p>
+          </details>
+        ))}
+        {slug && (
+          <Link className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:text-primary" to="/shop/$slug" params={{ slug }}>
+            View {name}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const concerns: Record<string, string[]> = {
   Hydration: ["body-lotion", "radiant-day-cream", "night-renewal-cream", "baobab-body-oil"],

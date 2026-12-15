@@ -11,9 +11,9 @@
 
 - Product facts live only in src/lib/products.ts; the AI product helper reads them server-side and must never invent product details.
 - Owner access is via the admin role in user_roles (first signup becomes admin); shopper questions are written server-side only.
-- Homepage and collections render the shared product catalog rather than separate product lists, so records and product links remain consistent across shopping views.
+- Homepage and collections render the shared product catalog, so records and links stay consistent across shopping views.
 - Homepage grid renders homepageProducts, a slug-ordered view of shared catalog records, so merchandising changes do not alter collection, search or featured-film ordering.
-- Kit visibility uses SHOW_KIT_COLLECTIONS in src/lib/storefront.ts across homepage, navigation and shop query views, so a temporary hide preserves kit contents and individual shopping.
+- SHOW_KIT_COLLECTIONS (src/lib/storefront.ts) gates kits on homepage, nav and shop; kit views render shared catalog records and omit missing sections, so facts are never invented.
 - HeroMedia shows the owner-supplied campaign photo (radiant-trio) full-bleed with the headline overlaid; never restore archived packaging posters or videos, so fictional products cannot appear.
 - ProductImage and ProductGallery render only the active catalog’s owner-approved local WebP originals in public/products, in filename order with 01 covers, except Night Repair Facial Oil (04-vanity) and Strong Dark Knuckle Serum (04-sunlight), whose sunlit counter shots lead so every cover shares one setting; ProductComingSoon is the missing-photo fallback. Preserve archived records in src/lib/archived-products.ts and earlier assets without rendering them, so unrelated historical packaging never reappears.
 - ProductGallery uses a native scroll-snap track and aria-pressed thumbnail buttons synchronized on scroll, so keyboard selection and mobile swipe use the same uncropped photographs.

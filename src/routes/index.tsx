@@ -157,6 +157,11 @@ function Index() {
                         ) : item.name}
                       </li>
                     ))}
+                    <li className="pt-2">
+                      <Link to="/shop" search={{ kit: kit.slug }} className="eyebrow text-gold underline underline-offset-4">
+                        See details and how to use
+                      </Link>
+                    </li>
                   </ul>
                 </details>
               ))}

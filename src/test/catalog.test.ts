@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { canAddToBag, products, homepageProducts, featuredProducts, getProduct } from "@/lib/products";
+import { canAddToBag, products, homepageProducts, featuredProducts, getProduct, kits } from "@/lib/products";
+import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 
 describe("PURETÉ catalog", () => {
   it("displays every homepage product in the owner's requested order using shared records", () => {
@@ -90,6 +91,17 @@ describe("PURETÉ catalog", () => {
       expect(product.searchDescription.length).toBeLessThanOrEqual(160);
       expect(product.searchDescription.toLowerCase()).not.toMatch(/whitening|lightening|bleach/);
     }
+  });
+
+  it("keeps the four kit collections visible, each item tied to its catalog record", () => {
+    expect(SHOW_KIT_COLLECTIONS).toBe(true);
+    expect(kits.map((kit) => [kit.title, kit.items.length])).toEqual([
+      ["Glow Travel Vault Kit", 4],
+      ["Lustra 8-Step Brightening Kit", 8],
+      ["PURETÉ Night Glow Kit", 4],
+      ["Bright Start AM Kit", 4],
+    ]);
+    for (const item of kits.flatMap((kit) => kit.items)) expect(item.product).toBe(getProduct(item.slug ?? ""));
   });
 
   it("contains the fifteen catalog products with unique slugs", () => {

@@ -5,6 +5,9 @@
 - [x] Store consent-only interest-list signups securely, notify the project owner, and show newest signups in the existing admin inbox.
 - [x] Verify the complete page, navigation, consent validation and a real test signup on phone and desktop; confirmed storage, owner email and admin-inbox display, then removed only the test record.
 
+## Kit collections restored
+- [x] Show the four kits again on the homepage, in navigation and in the kit view, with each product's own photo, description, how to use and warnings from the shared catalog.
+
 ## Temporary collection visibility
 - [x] Hide the four kit collections on the homepage, in navigation and in kit query views; preserve their records and individual products.
 

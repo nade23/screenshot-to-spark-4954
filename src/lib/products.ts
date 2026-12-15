@@ -587,10 +587,10 @@ export const searchProducts = (query: string) => {
 };
 export const PENDING = "Details forthcoming";
 
-// Kit contents only. Items without a catalog page have no product link or price.
+// Kit contents only; each item carries its shared catalog record so kit views never restate product facts.
 const kitItem = (slug: string, fallback: string, note = "") => {
   const product = getProduct(slug);
-  return { slug: product?.slug, name: (product?.name ?? fallback) + note };
+  return { slug: product?.slug, name: (product?.name ?? fallback) + note, product };
 };
 const gummies = kitItem("glutathione-gummies", "Glutathione Gummies");
 const lotion = kitItem("body-lotion", "Body Lotion");

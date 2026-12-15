@@ -26,6 +26,6 @@ describe("Shopping eligibility", () => {
   it("searches existing names without inventing results", () => {
     expect(searchProducts("knuckle serum").map(p => p.slug)).toEqual(["strong-dark-knuckle-serum"]);
     expect(searchProducts("not-a-product")).toEqual([]);
-    expect(searchProducts("  ")).toHaveLength(13);
+    expect(searchProducts("  ")).toHaveLength(15);
   });
 });
