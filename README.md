@@ -4,7 +4,7 @@ Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://screenshot-to-spark-4954.lovable.app
+**Live app**: https://pureteskin.com
 
 ## Build with Lovable
 

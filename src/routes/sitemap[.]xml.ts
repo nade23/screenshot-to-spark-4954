@@ -1,10 +1,11 @@
 import { products } from "@/lib/products";
+import { SITE_ORIGIN } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
 import { sitemapStaticPaths, sitemapXML, isSitemapRouteIncluded, sitemapPathForLocation, type SitemapEntry } from "@/lib/sitemap";
 
-// TODO: If empty, configure the public site origin before publishing.
-const BASE_URL = "https://screenshot-to-spark-4954.lovable.app";
+// Shares the public origin with canonicals so the sitemap can never point at another host.
+const BASE_URL = SITE_ORIGIN;
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
