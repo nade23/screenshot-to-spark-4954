@@ -83,6 +83,15 @@ describe("PURETÉ catalog", () => {
     expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
     expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
   });
+  it("provides concise, approved search descriptions for every product", () => {
+    expect(products).toHaveLength(15);
+    for (const product of products) {
+      expect(product.searchDescription.length).toBeGreaterThan(50);
+      expect(product.searchDescription.length).toBeLessThanOrEqual(160);
+      expect(product.searchDescription.toLowerCase()).not.toMatch(/whitening|lightening|bleach/);
+    }
+  });
+
   it("contains the fifteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [

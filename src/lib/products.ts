@@ -10,6 +10,7 @@ export type Product = {
   size: string | null;
   price: string | null;
   description: string | null;
+  searchDescription: string;
   ingredients: string | null;
   ingredientsLabel?: string;
   directions: string | null;
@@ -25,6 +26,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "exfoliating-peeling-oil",
+    searchDescription: "Body peeling oil with salicylic acid and a botanical blend. 8 fl oz. Read the directions, aftercare and who it is not suitable for before you buy.",
     price: "$78.99",
     allowBag: true,
     name: "Extra Exfoliating Peeling Oil",
@@ -61,6 +63,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "night-repair-facial-oil",
+    searchDescription: "PURETÉ Night Repair Facial Oil with blue tansy and retinol, for your evening ritual. 4 fl oz.",
     price: "$75.99",
     allowBag: true,
     name: "Night Repair Facial Oil",
@@ -106,6 +109,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "baobab-body-oil",
+    searchDescription: "PURETÉ Baobab Body Oil with vitamin E and hyaluronic acid, for soft, glowing-looking skin. 4 fl oz.",
     price: "$65.99",
     allowBag: true,
     name: "Baobab Body Oil",
@@ -139,6 +143,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "strong-dark-knuckle-serum",
+    searchDescription: "PURETÉ Strong Dark Knuckle Serum, targeted body care for the look of darker knuckles. 4 fl oz.",
     price: "$55.99",
     allowBag: true,
     name: "Strong Dark Knuckle Serum",
@@ -184,6 +189,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "blue-nila-face-scrub",
+    searchDescription: "Exfoliating face scrub with blue nila powder, vitamin E and glutathione. Polishes away dullness for smoother, brighter-looking skin. 250 g.",
     price: "$39.99",
     allowBag: true,
     name: "Blue Nila Face Scrub",
@@ -220,6 +226,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "radiant-day-cream",
+    searchDescription: "Lightweight day moisturizer with glutathione, vitamin C and niacinamide. Hydrates and helps dull, uneven-looking skin appear brighter. Non-greasy.",
     price: "$45.99",
     allowBag: true,
     name: "Radiant Day Cream",
@@ -256,6 +263,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "night-renewal-cream",
+    searchDescription: "Rich night cream with glutathione, niacinamide and peptides. Replenishes moisture and helps dark marks and uneven tone appear less visible.",
     price: "$45.99",
     allowBag: true,
     name: "Night Renewal Cream",
@@ -292,6 +300,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "glutathione-gummies",
+    searchDescription: "Glutathione gummies with S-Acetyl L-Glutathione, collagen, biotin, zinc and vitamins C and E. A daily dietary supplement, 60 gummies.",
     price: "$79.99",
     allowBag: true,
     name: "Glutathione Gummies",
@@ -327,6 +336,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "papaya-glutathione-brightening-foam-body-wash",
+    searchDescription: "Foaming papaya body wash with papaya enzymes and glutathione. Gently exfoliates dull skin for a smooth, radiant finish. Non-drying, for daily use.",
     price: "$25.99",
     allowBag: true,
     name: "Papaya Glutathione Brightening Foam Body Wash",
@@ -362,6 +372,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "face-toner",
+    searchDescription: "Gentle glutathione toner with alpha arbutin, niacinamide and licorice root. Helps dark spots appear less visible and refreshes skin without stripping.",
     price: "$35.99",
     allowBag: true,
     name: "Glutathione Face Toner",
@@ -398,6 +409,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "glow-sunscreen",
+    searchDescription: "SPF 50 broad-spectrum sunscreen with no white cast, invisible on all skin tones. Glowy, non-greasy finish that wears well under makeup.",
     price: "$42.99",
     allowBag: true,
     name: "Glow Sunscreen SPF 50",
@@ -432,6 +444,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "radiance-booster-serum",
+    searchDescription: "Face and body serum with kojic acid and glutathione. Helps dark spots and post-acne marks appear less visible. Lightweight and fast-absorbing.",
     name: "Radiance Booster Serum",
     category: "face",
     price: "$55.00",
@@ -452,6 +465,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "body-lotion",
+    searchDescription: "Brightening body lotion for daily use. Hydrates and helps skin look more even in tone, for a radiant finish. 8 fl oz.",
     name: "Brightening Body Lotion",
     category: "body",
     price: "$110.00",
@@ -471,6 +485,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "even-tone-underarm-body-cream",
+    searchDescription: "Underarm brightening cream with niacinamide, collagen and vitamin C. Helps uneven skin tone look more even on underarms, elbows and knees.",
     name: "Even Tone Underarm & Body Cream",
     category: "body",
     tagline: "Niacinamide + Collagen",
@@ -492,6 +507,7 @@ export const products: Product[] = [
   {
     ...pending,
     slug: "turmeric-kojic-acid-cleansing-pads",
+    searchDescription: "Turmeric kojic acid pads: 50 textured facial cleansing pads pre-soaked with turmeric extract and kojic acid. No cotton rounds needed.",
     name: "Turmeric & Kojic Acid Cleansing Pads",
     category: "face",
     tagline: "Pre-soaked facial cleansing pads",

@@ -23,7 +23,7 @@ export const Route = createFileRoute("/shop/$slug")({
     const p = loaderData ? getProduct(loaderData.slug) : undefined;
     const title = p ? `${p.name} — PURETÉ` : "Unavailable — PURETÉ";
     const productData = p ? productSchema(p, loaderData?.offer) : null;
-    const desc = p ? `${p.name}. ${p.size ?? ""}. Explore the PURETÉ collection.` : "This product could not be found.";
+    const desc = p?.searchDescription ?? "This product could not be found.";
     return {
       links: p ? [{ rel: "canonical", href: pageURL(`/shop/${p.slug}`) }] : [],
       scripts: p ? [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "The Collection", item: pageURL("/shop") }, { "@type": "ListItem", position: 2, name: p.name, item: pageURL(`/shop/${p.slug}`) }] }) }, ...(productData ? [{ type: "application/ld+json", children: jsonLd(productData) }] : [])] : [],
