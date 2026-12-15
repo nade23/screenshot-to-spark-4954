@@ -96,10 +96,10 @@ describe("PURETÉ catalog", () => {
   it("keeps the four kit collections visible, each item tied to its catalog record", () => {
     expect(SHOW_KIT_COLLECTIONS).toBe(true);
     expect(kits.map((kit) => [kit.title, kit.items.length])).toEqual([
-      ["Glow Travel Vault Kit", 4],
-      ["PURETÉ 8-Step Brightening Kit", 8],
-      ["PURETÉ Night Glow Kit", 4],
       ["Bright Start AM Kit", 4],
+      ["PURETÉ Night Glow Kit", 4],
+      ["PURETÉ 8-Step Brightening Kit", 8],
+      ["Glow Travel Vault Kit", 4],
     ]);
     for (const item of kits.flatMap((kit) => kit.items)) expect(item.product).toBe(getProduct(item.slug ?? ""));
   });

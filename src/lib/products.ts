@@ -616,16 +616,28 @@ export type Kit = {
 
 export const kits: Kit[] = [
   {
-    slug: "glow-travel-vault",
-    title: "Glow Travel Vault Kit",
-    label: "Travel",
+    slug: "bright-start-am",
+    title: "Bright Start AM Kit",
+    label: "Morning",
     image: {
-      src: travelVaultKitPhoto.url,
-      alt: "Brightening Body Lotion, Glutathione Gummies, Radiance Booster Serum and Glow Sunscreen SPF 50 grouped on a sunlit stone counter",
+      src: brightStartKitPhoto.url,
+      alt: "Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner and Baobab Body Oil photographed together",
       width: 1254,
       height: 1254,
     },
-    items: [gummies, lotion, booster, sunscreen],
+    items: [kitItem("radiant-day-cream", "Radiant Day Cream"), sunscreen, toner, baobab],
+  },
+  {
+    slug: "purete-night-glow",
+    title: "PURETÉ Night Glow Kit",
+    label: "Night",
+    image: {
+      src: nightGlowKitPhoto.url,
+      alt: "Glutathione Face Toner, Radiance Booster Serum, Night Renewal Cream and Night Repair Facial Oil grouped on a warmly lit stone counter",
+      width: 1254,
+      height: 1254,
+    },
+    items: [toner, booster, kitItem("night-renewal-cream", "Night Renewal Cream"), tansy],
   },
   {
     slug: "purete-8-step-brightening",
@@ -649,27 +661,15 @@ export const kits: Kit[] = [
     ],
   },
   {
-    slug: "purete-night-glow",
-    title: "PURETÉ Night Glow Kit",
-    label: "Night",
+    slug: "glow-travel-vault",
+    title: "Glow Travel Vault Kit",
+    label: "Travel",
     image: {
-      src: nightGlowKitPhoto.url,
-      alt: "Glutathione Face Toner, Radiance Booster Serum, Night Renewal Cream and Night Repair Facial Oil grouped on a warmly lit stone counter",
+      src: travelVaultKitPhoto.url,
+      alt: "Brightening Body Lotion, Glutathione Gummies, Radiance Booster Serum and Glow Sunscreen SPF 50 grouped on a sunlit stone counter",
       width: 1254,
       height: 1254,
     },
-    items: [toner, booster, kitItem("night-renewal-cream", "Night Renewal Cream"), tansy],
-  },
-  {
-    slug: "bright-start-am",
-    title: "Bright Start AM Kit",
-    label: "Morning",
-    image: {
-      src: brightStartKitPhoto.url,
-      alt: "Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner and Baobab Body Oil photographed together",
-      width: 1254,
-      height: 1254,
-    },
-    items: [kitItem("radiant-day-cream", "Radiant Day Cream"), sunscreen, toner, baobab],
+    items: [gummies, lotion, booster, sunscreen],
   },
 ];

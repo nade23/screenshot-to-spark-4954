@@ -1,6 +1,7 @@
 # Homepage refinements
 
 ## Grouped kit main images
+- [x] Arrange kits in the owner's Morning, Night, 8-Step, Travel order across homepage, kit filters and all-kit listings.
 - [x] Use the owner's supplied grouped photographs as the main images for PURETÉ Night Glow and Glow Travel Vault, preserving product details and the other kit images.
 - [x] Replace Bright Start AM's collage with the owner's supplied grouped photograph.
 - [x] Show the three supplied grouped photographs directly above their kit names in the homepage Find your ritual section, visible even when product lists are closed.
