@@ -84,7 +84,6 @@ function Shop() {
             )}
             <div className="grid gap-5 md:grid-cols-[2fr_3fr] md:gap-12">
               <div>
-                <p className="eyebrow text-muted-foreground">{entry.items.length} products</p>
                 <h2 id={entry.slug} className="mt-3 text-3xl leading-tight md:text-4xl">
                   {entry.title}
                 </h2>

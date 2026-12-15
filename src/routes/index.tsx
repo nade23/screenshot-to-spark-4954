@@ -154,7 +154,6 @@ function Index() {
                     )}
                     <span className="flex items-center justify-between gap-4">
                     <span>
-                      <span className="eyebrow text-gold">{kit.label} · {kit.items.length} products</span>
                       <span className="mt-2 block font-serif text-2xl leading-tight md:text-3xl">{kit.title}</span>
                     </span>
                     <span aria-hidden="true" className="text-3xl font-light text-gold transition-transform group-open:rotate-45">+</span>
