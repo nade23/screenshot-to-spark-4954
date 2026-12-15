@@ -104,6 +104,17 @@ describe("PURETÉ catalog", () => {
     for (const item of kits.flatMap((kit) => kit.items)) expect(item.product).toBe(getProduct(item.slug ?? ""));
   });
 
+  it("shows the owner's four-photograph kit picture only on the Bright Start AM Kit", () => {
+    const brightStart = kits.find((kit) => kit.slug === "bright-start-am");
+    expect(brightStart?.image?.src).toBe(
+      "/__l5e/assets-v1/f9cc3d4b-3ca8-4a3b-aea9-d6e0cf6333c6/bright-start-am-kit.webp",
+    );
+    expect(brightStart?.image?.alt).toContain("Radiant Day Cream");
+    expect(brightStart?.image?.width).toBe(2292);
+    expect(brightStart?.image?.height).toBe(2852);
+    for (const kit of kits.filter((kit) => kit.slug !== "bright-start-am")) expect(kit.image).toBeUndefined();
+  });
+
   it("contains the fifteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [

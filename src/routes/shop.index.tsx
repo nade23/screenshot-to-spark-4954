@@ -67,21 +67,34 @@ function Shop() {
           <article
             key={entry.slug}
             aria-labelledby={entry.slug}
-            className="grid gap-5 border-b border-border py-9 md:grid-cols-[2fr_3fr] md:gap-12 md:py-12"
+            className="border-b border-border py-9 md:py-12"
           >
-            <div>
-              <p className="eyebrow text-muted-foreground">{entry.items.length} products</p>
-              <h2 id={entry.slug} className="mt-3 text-3xl leading-tight md:text-4xl">
-                {entry.title}
-              </h2>
+            {entry.image && (
+              <img
+                src={entry.image.src}
+                alt={entry.image.alt}
+                width={entry.image.width}
+                height={entry.image.height}
+                loading="lazy"
+                decoding="async"
+                className="mx-auto w-full max-w-lg rounded-sm bg-background object-cover"
+              />
+            )}
+            <div className="grid gap-5 md:grid-cols-[2fr_3fr] md:gap-12">
+              <div>
+                <p className="eyebrow text-muted-foreground">{entry.items.length} products</p>
+                <h2 id={entry.slug} className="mt-3 text-3xl leading-tight md:text-4xl">
+                  {entry.title}
+                </h2>
+              </div>
+              <ol className="divide-y divide-border">
+                {entry.items.map(({ name, slug, product }, index) => (
+                  <li key={name} className="py-6 first:pt-0">
+                    <KitProduct step={index + 1} name={name} slug={slug} product={product} />
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="divide-y divide-border">
-              {entry.items.map(({ name, slug, product }, index) => (
-                <li key={name} className="py-6 first:pt-0">
-                  <KitProduct step={index + 1} name={name} slug={slug} product={product} />
-                </li>
-              ))}
-            </ol>
           </article>
         ))}
       </div>

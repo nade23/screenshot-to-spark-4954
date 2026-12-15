@@ -1,3 +1,5 @@
+import brightStartKitPhoto from "@/assets/kits/bright-start-am-kit.webp.asset.json";
+
 export type ProductImage = { src: string; alt: string; width: number; height: number };
 
 export type Product = {
@@ -600,7 +602,16 @@ const toner = kitItem("face-toner", "Face Toner");
 const baobab = kitItem("baobab-body-oil", "Baobab Body Oil");
 const tansy = kitItem("night-repair-facial-oil", "Night Repair Facial Oil", " (Blue Tansy)");
 
-export const kits = [
+export type Kit = {
+  slug: string;
+  title: string;
+  label: string;
+  /** Owner-supplied photograph for the kit itself; absent until one is approved. */
+  image?: ProductImage;
+  items: { slug: string | undefined; name: string; product: Product | undefined }[];
+};
+
+export const kits: Kit[] = [
   {
     slug: "glow-travel-vault",
     title: "Glow Travel Vault Kit",
@@ -632,6 +643,12 @@ export const kits = [
     slug: "bright-start-am",
     title: "Bright Start AM Kit",
     label: "Morning",
+    image: {
+      src: brightStartKitPhoto.url,
+      alt: "Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner and Baobab Body Oil photographed together",
+      width: 2292,
+      height: 2852,
+    },
     items: [kitItem("radiant-day-cream", "Radiant Day Cream"), sunscreen, toner, baobab],
   },
 ];

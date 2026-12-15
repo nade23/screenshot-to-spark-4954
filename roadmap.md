@@ -8,6 +8,9 @@
 ## Kit collections restored
 - [x] Show the four kits again on the homepage, in navigation and in the kit view, with each product's own photo, description, how to use and warnings from the shared catalog.
 
+## Bright Start AM Kit photograph
+- [x] Compose the owner's four photographs (Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner, Baobab Body Oil) into one kit picture at the top of the Bright Start AM Kit; verified on phone and desktop, 23 catalog tests pass, build OK, nothing published.
+
 ## Temporary collection visibility
 - [x] Hide the four kit collections on the homepage, in navigation and in kit query views; preserve their records and individual products.
 
