@@ -1,4 +1,6 @@
 import brightStartKitPhoto from "@/assets/kits/bright-start-am-kit.webp.asset.json";
+import nightGlowKitPhoto from "@/assets/kits/purete-night-glow.png.asset.json";
+import travelVaultKitPhoto from "@/assets/kits/glow-travel-vault.png.asset.json";
 
 export type ProductImage = { src: string; alt: string; width: number; height: number };
 
@@ -616,6 +618,12 @@ export const kits: Kit[] = [
     slug: "glow-travel-vault",
     title: "Glow Travel Vault Kit",
     label: "Travel",
+    image: {
+      src: travelVaultKitPhoto.url,
+      alt: "Brightening Body Lotion, Glutathione Gummies, Radiance Booster Serum and Glow Sunscreen SPF 50 grouped on a sunlit stone counter",
+      width: 1254,
+      height: 1254,
+    },
     items: [gummies, lotion, booster, sunscreen],
   },
   {
@@ -637,6 +645,12 @@ export const kits: Kit[] = [
     slug: "purete-night-glow",
     title: "PURETÉ Night Glow Kit",
     label: "Night",
+    image: {
+      src: nightGlowKitPhoto.url,
+      alt: "Glutathione Face Toner, Radiance Booster Serum, Night Renewal Cream and Night Repair Facial Oil grouped on a warmly lit stone counter",
+      width: 1254,
+      height: 1254,
+    },
     items: [toner, booster, kitItem("night-renewal-cream", "Night Renewal Cream"), tansy],
   },
   {

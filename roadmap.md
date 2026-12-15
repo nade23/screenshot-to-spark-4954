@@ -1,5 +1,9 @@
 # Homepage refinements
 
+## Grouped kit main images
+- [x] Use the owner's supplied grouped photographs as the main images for PURETÉ Night Glow and Glow Travel Vault, preserving product details and the other kit images.
+- [ ] Replace Bright Start AM's collage and add Lustra 8-Step's main image when the owner supplies matching grouped photographs.
+
 ## Vitiligo Care education
 - [x] Add the dedicated educational page, authentic photographer-credited portraits, AAD resources, medical disclaimer, FAQs and separate navigation without changing products or checkout.
 - [x] Store consent-only interest-list signups securely, notify the project owner, and show newest signups in the existing admin inbox.

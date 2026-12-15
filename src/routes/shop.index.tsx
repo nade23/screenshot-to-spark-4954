@@ -63,7 +63,7 @@ function Shop() {
         </nav>
       </header>
       <div aria-live="polite">
-        {(selected ? [selected] : kits).map((entry) => (
+        {(selected ? [selected] : kits).map((entry, kitIndex) => (
           <article
             key={entry.slug}
             aria-labelledby={entry.slug}
@@ -75,9 +75,10 @@ function Shop() {
                 alt={entry.image.alt}
                 width={entry.image.width}
                 height={entry.image.height}
-                loading="lazy"
+                loading={kitIndex === 0 ? "eager" : "lazy"}
+                fetchPriority={kitIndex === 0 ? "high" : "auto"}
                 decoding="async"
-                className="mx-auto w-full max-w-lg rounded-sm bg-background object-cover"
+                className="mx-auto mb-8 h-auto w-full max-w-lg rounded-sm bg-background object-contain md:mb-12"
               />
             )}
             <div className="grid gap-5 md:grid-cols-[2fr_3fr] md:gap-12">
