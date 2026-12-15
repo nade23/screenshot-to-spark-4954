@@ -110,3 +110,9 @@
 
 ## Dotted photo product pairing
 - [x] Replace the three dotted-photo products with Papaya Glutathione Brightening Foam Body Wash, Glutathione Face Toner and Turmeric & Kojic Acid Cleansing Pads, resolved by stable slugs so catalog moves cannot change them; the collection film's featured cards stay unchanged.
+
+## Kits for sale and two unbuyable products (15 Dec 2026)
+- [x] Night Repair Facial Oil, Baobab Body Oil and Strong Dark Knuckle Serum descriptions, ingredients and directions added.
+- [ ] Glutathione Face Toner: site says 180 mL, store variant says 200 mL — waits on the owner choosing the true size.
+- [ ] Even Tone Underarm & Body Cream: not offered by the store to the website — waits on the store sign-in being renewed so its status and sales channel can be checked.
+- [ ] Four kits ($169.99 / $179.99 / $429.99 / $239.99, 500 units each): create in the store, Add to bag, In Stock / Sold Out, deduct individual products — waits on the store sign-in and the owner's choice of how kits deduct stock.

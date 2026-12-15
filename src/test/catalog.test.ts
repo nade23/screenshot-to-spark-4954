@@ -89,8 +89,8 @@ describe("PURETÉ catalog", () => {
       "3.4 fl oz / 100 mL",
       "50 pads",
     ]);
-    expect(getProduct("night-repair-facial-oil")?.ingredients).toBe("Blue tansy + retinol");
-    expect(getProduct("baobab-body-oil")?.ingredients).toBe("Vitamin E + hyaluronic acid");
+    expect(getProduct("night-repair-facial-oil")?.ingredients).toContain("Tanacetum Annuum (Blue Tansy) Leaf Oil");
+    expect(getProduct("baobab-body-oil")?.ingredients).toContain("Baobab Oil");
   });
   it("provides concise, approved search descriptions for every product", () => {
     expect(products).toHaveLength(15);
@@ -206,5 +206,15 @@ describe("PURETÉ catalog", () => {
     ["papaya-glutathione-brightening-foam-body-wash", "$25.99"],
   ])("uses the owner's approved price for %s", (slug, price) => {
     expect(getProduct(slug)?.price).toBe(price);
+  });
+});
+
+describe("owner-supplied oil and serum descriptions", () => {
+  it.each(["night-repair-facial-oil", "baobab-body-oil", "strong-dark-knuckle-serum"])("%s has a description, ingredients and directions without banned wording", (slug) => {
+    const product = getProduct(slug);
+    expect(product?.description).toBeTruthy();
+    expect(product?.ingredients).toBeTruthy();
+    expect(product?.directions).toBeTruthy();
+    expect(`${product?.description} ${product?.ingredients} ${product?.directions}`).not.toMatch(/whiten|lighten|bleach/i);
   });
 });
