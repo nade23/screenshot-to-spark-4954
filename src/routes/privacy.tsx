@@ -21,7 +21,7 @@ export const Route = createFileRoute("/privacy")({
 export const privacySections = [
   {
     "t": "Shopping and checkout",
-    "d": "When you shop, we use information about the products in your bag to show your selections and help you check out. Shopify handles checkout. Depending on the order, Shopify and its payment partners process contact information, billing and shipping addresses, payment details and order information. We use order details to process purchases, arrange delivery, assist with problems, prevent fraud and maintain business records."
+    "d": "When you shop, we use information about the products in your bag to show your selections and help you check out. Our secure checkout provider handles checkout. Depending on the order, that provider and its payment partners process contact information, billing and shipping addresses, payment details and order information. We use order details to process purchases, arrange delivery, assist with problems, prevent fraud and maintain business records."
   },
   {
     "t": "Questions and the PURETÉ Concierge",
@@ -29,11 +29,11 @@ export const privacySections = [
   },
   {
     "t": "Cookies, browser storage and analytics",
-    "d": "Your browser can store a cart reference so we can retrieve your bag. Our site and hosting providers may process IP addresses, device and browser information and page requests. We use Google Analytics to understand visits, including product views, searches and whether a question was sent for review. Shopify and its partners may use cookies to operate checkout and help detect fraud.\n\nYou can manage cookies and site data in your browser. Blocking or deleting them may affect your bag and checkout. You can also use the Google Analytics opt-out add-on in supported browsers."
+    "d": "Your browser can store a cart reference so we can retrieve your bag. Our site and hosting providers may process IP addresses, device and browser information and page requests. We use Google Analytics to understand visits, including product views, searches and whether a question was sent for review. There is no advertising tracking or ad-remarketing on this site. Our checkout provider and its partners may use cookies to operate checkout and help detect fraud.\n\nYou can manage cookies and site data in your browser. Blocking or deleting them may affect your bag and checkout. You can also use the Google Analytics opt-out add-on in supported browsers."
   },
   {
     "t": "Who receives information",
-    "d": "Services that help us host the store, process payments, deliver orders, answer questions and measure site use may receive information needed for those tasks. These include Shopify, payment providers, delivery carriers, Google Analytics and our hosting, email, database and AI providers. We may disclose records to meet legal obligations or address fraud and security issues."
+    "d": "Services that help us host the store, process payments, deliver orders, answer questions and measure site use may receive information needed for those tasks. These include our checkout and payment providers, delivery carriers, Google Analytics and our hosting, email, database and AI providers. We may disclose records to meet legal obligations or address fraud and security issues."
   },
   {
     "t": "Retention and security",

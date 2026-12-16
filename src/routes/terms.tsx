@@ -18,14 +18,14 @@ export const Route = createFileRoute("/terms")({
   component: Terms,
 });
 
-const termsSections = [
+export const termsSections = [
   {
     "t": "Using the store",
     "d": "Use the site lawfully and provide accurate information you have permission to share. Please do not interfere with the store, attempt unauthorized access or misuse our contact and Concierge features."
   },
   {
     "t": "Orders and payment",
-    "d": "Adding a product to your bag does not reserve stock or place an order. Review the items, quantities, delivery address, price, shipping charges and taxes shown at Shopify checkout before submitting payment. You authorize the payment provider to charge your selected payment method for the total you approve. International orders may incur separate customs charges."
+    "d": "Adding a product to your bag does not reserve stock or place an order. Review the items, quantities, delivery address, price, shipping charges and taxes shown at secure checkout before submitting payment. You authorize the payment provider to charge your selected payment method for the total you approve. International orders may incur separate customs charges."
   },
   {
     "t": "Shipping and returns",
@@ -37,7 +37,7 @@ const termsSections = [
   },
   {
     "t": "Content and third-party services",
-    "d": "Contact us before using PURETÉ branding, photographs or text commercially. Third-party materials belong to their respective owners. Shopify, payment providers and external websites may have their own terms and privacy policies. See our Privacy Policy for details about data use."
+    "d": "Contact us before using PURETÉ branding, photographs or text commercially. Third-party materials belong to their respective owners. Our checkout provider, payment providers and external websites may have their own terms and privacy policies. See our Privacy Policy for details about data use."
   },
   {
     "t": "Updates and questions",
