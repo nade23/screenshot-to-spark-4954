@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
 import { homepageProducts, featuredProducts, kits } from "@/lib/products";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
+import { KitPurchase } from "@/components/KitPurchase";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { HeroMedia } from "@/components/HeroMedia";
@@ -159,7 +160,8 @@ function Index() {
                     <span aria-hidden="true" className="text-3xl font-light text-gold transition-transform group-open:rotate-45">+</span>
                     </span>
                   </summary>
-                  <ul className="space-y-3 pb-7 text-sm leading-relaxed">
+                  <KitPurchase kit={kit} onDark />
+                  <ul className="space-y-3 pb-7 pt-6 text-sm leading-relaxed">
                     {kit.items.map((item) => (
                       <li key={item.name}>
                         {item.slug ? (

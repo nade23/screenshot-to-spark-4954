@@ -5,6 +5,7 @@ import { kits, homepageProducts, type Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
 import { ProductCard } from "@/components/ProductCard";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
+import { KitPurchase } from "@/components/KitPurchase";
 
 export const Route = createFileRoute("/shop/")({
   validateSearch: (search: Record<string, unknown>): { kit?: string } =>
@@ -87,6 +88,7 @@ function Shop() {
                 <h2 id={entry.slug} className="mt-3 text-3xl leading-tight md:text-4xl">
                   {entry.title}
                 </h2>
+                <KitPurchase kit={entry} />
               </div>
               <ol className="divide-y divide-border">
                 {entry.items.map(({ name, slug, product }, index) => (

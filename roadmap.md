@@ -116,4 +116,5 @@
 - [x] Glutathione Face Toner: owner confirmed 200 mL; website now matches the store.
 - [x] Even Tone Underarm & Body Cream: was not switched on for the website in the store; now published to it.
 - [ ] Four kits ($169.99 / $179.99 / $429.99 / $239.99): the store holds four draft bundles (priced at the sum of their products), but bundles cannot be offered through the website's sales channel — owner chose separate kit listings with 500 units each (individual product stock is not reduced by kit sales).
-- [ ] Create the four kit listings in the store, add Add to bag, In Stock / Sold Out and kit lines in the bag; verify checkout.
+- [x] Four kit listings created in the store (500 units each, stock tracked, owner prices) with Add to bag, In Stock / Sold Out and kit lines in the bag; all four added and taken to checkout in a browser, no payment made.
+- [ ] Owner to delete or keep the four older draft bundles in the store (Bright AM Kit, Night Glow Kit, Glow Travel Vault, PURETÉ 8-Step Brightening Kit draft); the website does not use them.

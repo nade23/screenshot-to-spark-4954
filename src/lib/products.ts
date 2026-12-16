@@ -618,6 +618,8 @@ export type Kit = {
   slug: string;
   title: string;
   label: string;
+  /** Owner-supplied kit price; the store listing must match it before the kit can be bought. */
+  price: string;
   /** Owner-supplied photograph for the kit itself; absent until one is approved. */
   image?: ProductImage;
   items: { slug: string | undefined; name: string; product: Product | undefined }[];
@@ -628,6 +630,7 @@ export const kits: Kit[] = [
     slug: "bright-start-am",
     title: "Bright Start AM Kit",
     label: "Morning",
+    price: "$169.99",
     image: {
       src: brightStartKitPhoto.url,
       alt: "Radiant Day Cream, Glow Sunscreen SPF 50, Glutathione Face Toner and Baobab Body Oil photographed together",
@@ -640,6 +643,7 @@ export const kits: Kit[] = [
     slug: "purete-night-glow",
     title: "PURETÉ Night Glow Kit",
     label: "Night",
+    price: "$179.99",
     image: {
       src: nightGlowKitPhoto.url,
       alt: "Glutathione Face Toner, Radiance Booster Serum, Night Renewal Cream and Night Repair Facial Oil grouped on a warmly lit stone counter",
@@ -652,6 +656,7 @@ export const kits: Kit[] = [
     slug: "purete-8-step-brightening",
     title: "PURETÉ 8-Step Brightening Kit",
     label: "8-Step",
+    price: "$429.99",
     image: {
       src: eightStepKitPhoto.url,
       alt: "The eight PURETÉ Brightening Kit products grouped on sunlit stone steps",
@@ -673,6 +678,7 @@ export const kits: Kit[] = [
     slug: "glow-travel-vault",
     title: "Glow Travel Vault Kit",
     label: "Travel",
+    price: "$239.99",
     image: {
       src: travelVaultKitPhoto.url,
       alt: "Brightening Body Lotion, Glutathione Gummies, Radiance Booster Serum and Glow Sunscreen SPF 50 grouped on a sunlit stone counter",

@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { getProduct } from "./products";
-import { changeShopifyCart, formatCheckoutUrl, purchasableVariant, readShopifyCart, shopifyProductIds, type ShopifyCart, type ShopifyProduct } from "./shopify";
+import { changeShopifyCart, formatCheckoutUrl, purchasableForSlug, readShopifyCart, shopifyKitIds, shopifyProductIds, type ShopifyCart, type ShopifyProduct } from "./shopify";
 
 export type CartItem = { slug: string; lineId: string; variantId: string; quantity: number; amount: string; currencyCode: string };
 type CartState = {
@@ -15,7 +14,7 @@ type CartState = {
 function fromCart(cart: ShopifyCart | null) {
   if (!cart || !cart.lines.nodes.length) return { cartId: null, checkoutUrl: null, items: [], acknowledged: false };
   const items = cart.lines.nodes.map((line) => {
-    const slug = Object.entries(shopifyProductIds).find(([, id]) => id === line.merchandise.product.id)?.[0];
+    const slug = Object.entries({ ...shopifyProductIds, ...shopifyKitIds }).find(([, id]) => id === line.merchandise.product.id)?.[0];
     if (!slug) throw new Error("Your cart contains an unrecognized product. Please contact support.");
     return { slug, lineId: line.id, variantId: line.merchandise.id, quantity: line.quantity, amount: line.merchandise.price.amount, currencyCode: line.merchandise.price.currencyCode };
   });
@@ -26,7 +25,7 @@ const message = (e: unknown) => e instanceof Error ? e.message : "Your bag could
 export const useCartStore = create<CartState>()(persist((set, get) => ({
   cartId: null, checkoutUrl: null, items: [], busy: false, error: "", acknowledged: false,
   add: async (slug, quantity, catalog) => {
-    const variant = purchasableVariant(getProduct(slug), catalog);
+    const variant = purchasableForSlug(slug, catalog);
     if (!variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 99 || get().busy) return false;
     if (!useCartStore.persist?.hasHydrated()) await useCartStore.persist?.rehydrate();
     const { cartId, items } = get();

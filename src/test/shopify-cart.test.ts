@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getProduct } from "@/lib/products";
+import { getProduct, kits } from "@/lib/products";
 import { useCartStore } from "@/lib/cart-store";
-import { changeShopifyCart, formatCheckoutUrl, purchasableVariant, readShopifyCart, shopifyProductIds, SHOPIFY_CHECKOUT_READY, type ShopifyCart, type ShopifyProduct } from "@/lib/shopify";
+import { changeShopifyCart, formatCheckoutUrl, kitOffer, purchasableForSlug, shopifyKitIds, purchasableVariant, readShopifyCart, shopifyProductIds, SHOPIFY_CHECKOUT_READY, type ShopifyCart, type ShopifyProduct } from "@/lib/shopify";
 
 vi.mock("@/lib/shopify", async (original) => ({ ...await original<typeof import("@/lib/shopify")>(), changeShopifyCart: vi.fn(), readShopifyCart: vi.fn() }));
 const product = getProduct("exfoliating-peeling-oil")!;
@@ -65,5 +65,32 @@ describe("Shopify purchase rules", () => {
   it("opens payments only now that the Shopify checkout address is verified", () => {
     expect(SHOPIFY_CHECKOUT_READY).toBe(true);
     expect(new URL(formatCheckoutUrl("https://checkout.pureteskin.com/cart/c/test")).searchParams.get("channel")).toBe("online_store");
+  });
+});
+
+describe("kit purchase rules", () => {
+  const kit = kits.find((entry) => entry.slug === "bright-start-am")!;
+  const stocked = (id: string, price: string, availableForSale = true): ShopifyProduct => ({ id, title: "", variants: { nodes: [{ id: id + "/v", title: "Default Title", availableForSale, price: { amount: price, currencyCode: "USD" } }] } });
+  const components = kit.items.map((item) => stocked(shopifyProductIds[item.slug!]!, "1.00"));
+  const kitListing = stocked(shopifyKitIds[kit.slug]!, "169.99");
+  it("charges the owner's kit prices", () => {
+    expect(kits.map((entry) => [entry.title, entry.price])).toEqual([
+      ["Bright Start AM Kit", "$169.99"],
+      ["PURETÉ Night Glow Kit", "$179.99"],
+      ["PURETÉ 8-Step Brightening Kit", "$429.99"],
+      ["Glow Travel Vault Kit", "$239.99"],
+    ]);
+  });
+  it("is in stock only while the kit and every product inside it are in stock", () => {
+    expect(kitOffer(kit, [kitListing, ...components]).status).toBe("in-stock");
+    expect(kitOffer(kit, [stocked(kitListing.id, "169.99", false), ...components]).status).toBe("sold-out");
+    expect(kitOffer(kit, [kitListing, ...components.slice(1), { ...components[0]!, variants: { nodes: [{ ...components[0]!.variants.nodes[0]!, availableForSale: false }] } }]).status).toBe("sold-out");
+    expect(kitOffer(kit, [kitListing, ...components.slice(1)]).status).toBe("sold-out");
+  });
+  it("cannot be bought when the store price differs or the kit is not listed", () => {
+    expect(kitOffer(kit, [stocked(kitListing.id, "190.96"), ...components]).status).toBe("unavailable");
+    expect(kitOffer(kit, components).status).toBe("unavailable");
+    expect(purchasableForSlug(kit.slug, [stocked(kitListing.id, "190.96"), ...components])).toBeUndefined();
+    expect(purchasableForSlug(kit.slug, [kitListing, ...components])?.id).toBe(kitListing.id + "/v");
   });
 });

@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
-import { searchProducts, getProduct } from "@/lib/products";
+import { searchProducts, getProduct, kits } from "@/lib/products";
 import { useBag } from "@/lib/bag";
 import { ProductImage } from "@/components/ProductImage";
 import { track } from "@/lib/analytics";
@@ -13,14 +13,15 @@ import { SHOPIFY_CHECKOUT_READY } from "@/lib/shopify";
 export function ShoppingPanels() {
   const [query, setQuery] = useState("");
   const [bagOpen, setBagOpen] = useState(false);
-  const { count, remove, busy, error, canAdd } = useBag();
+  const { count, remove, busy, error, canAdd, kitStatus } = useBag();
   const cart = useCartStore();
   const lines = cart.items.flatMap((item) => {
     const product = getProduct(item.slug);
-    if (!product) return [];
-    return [{ product, qty: item.quantity, total: Math.round(Number(item.amount) * 100) * item.quantity, price: "$" + Number(item.amount).toFixed(2) }];
+    const kit = kits.find((entry) => entry.slug === item.slug);
+    if (!product && !kit) return [];
+    return [{ slug: item.slug, name: product?.name ?? kit?.title ?? "", product, kit, ok: product ? canAdd(product) : kitStatus(kit) === "in-stock", qty: item.quantity, total: Math.round(Number(item.amount) * 100) * item.quantity, price: "$" + Number(item.amount).toFixed(2) }];
   });
-  const unavailable = lines.some(({ product }) => !canAdd(product));
+  const unavailable = lines.some(({ ok }) => !ok);
   const money = (cents: number) => "$" + (cents / 100).toFixed(2);
   const results = searchProducts(query);
 
@@ -54,17 +55,17 @@ export function ShoppingPanels() {
         <SheetDescription>{SHOPIFY_CHECKOUT_READY ? "Shipping and taxes are calculated at checkout." : "Your bag is saved. Payments are paused while the checkout address is configured."}</SheetDescription>
         {lines.length ? <div className="min-h-0 flex-1 overflow-y-auto">
           <ul className="divide-y divide-border">
-            {lines.map(({ product, qty, total, price }) => <li key={product.slug} className="flex items-start gap-4 py-5">
-              <div className="w-16 shrink-0"><ProductImage product={product} compact /></div>
+            {lines.map(({ slug, name, product, kit, qty, total, price }) => <li key={slug} className="flex items-start gap-4 py-5">
+              <div className="w-16 shrink-0">{product ? <ProductImage product={product} compact /> : kit?.image && <img src={kit.image.src} alt="" width={kit.image.width} height={kit.image.height} loading="lazy" decoding="async" className="h-auto w-full rounded-sm object-contain" />}</div>
               <div className="min-w-0 flex-1">
-                <SheetClose asChild><Link to="/shop/$slug" params={{ slug: product.slug }} className="font-serif text-xl leading-tight">{product.name}</Link></SheetClose>
+                <SheetClose asChild>{product ? <Link to="/shop/$slug" params={{ slug }} className="font-serif text-xl leading-tight">{name}</Link> : <Link to="/shop" search={{ kit: slug }} className="font-serif text-xl leading-tight">{name}</Link>}</SheetClose>
                 <p className="mt-2 text-sm">{qty} × {price}</p>
                 <div className="mt-2 flex items-center gap-3">
-                  <button type="button" disabled={busy} className="min-h-11 min-w-11 border border-border" aria-label={"Decrease " + product.name + " quantity"} onClick={() => void cart.update(product.slug, qty - 1)}>−</button>
+                  <button type="button" disabled={busy} className="min-h-11 min-w-11 border border-border" aria-label={"Decrease " + name + " quantity"} onClick={() => void cart.update(slug, qty - 1)}>−</button>
                   <span>{qty}</span>
-                  <button type="button" disabled={busy || qty >= 99} className="min-h-11 min-w-11 border border-border" aria-label={"Increase " + product.name + " quantity"} onClick={() => void cart.update(product.slug, qty + 1)}>+</button>
+                  <button type="button" disabled={busy || qty >= 99} className="min-h-11 min-w-11 border border-border" aria-label={"Increase " + name + " quantity"} onClick={() => void cart.update(slug, qty + 1)}>+</button>
                 </div>
-                <button type="button" disabled={busy} className="min-h-11 text-sm underline underline-offset-4" aria-label={"Remove " + product.name} onClick={() => void remove(product.slug)}>Remove</button>
+                <button type="button" disabled={busy} className="min-h-11 text-sm underline underline-offset-4" aria-label={"Remove " + name} onClick={() => void remove(slug)}>Remove</button>
               </div>
               <span className="text-sm">{money(total)}</span>
             </li>)}

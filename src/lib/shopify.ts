@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import type { Product } from "./products";
+import { getProduct, kits, type Kit, type Product } from "./products";
 import type { LiveOffer } from "./product-schema";
 
 // Shopify's public Storefront token: never use an Admin API token here.
@@ -26,6 +26,13 @@ export const shopifyProductIds: Record<string, string> = {
   "body-lotion": "gid://shopify/Product/15581887299899",
   "radiance-booster-serum": "gid://shopify/Product/15581887201595",
   "glow-sunscreen": "gid://shopify/Product/15579433500987",
+};
+// Kits are ordinary store listings with their own stock: the website's sales channel rejects bundle products.
+export const shopifyKitIds: Record<string, string> = {
+  "bright-start-am": "gid://shopify/Product/15584884785467",
+  "purete-night-glow": "gid://shopify/Product/15584884851003",
+  "purete-8-step-brightening": "gid://shopify/Product/15584884916539",
+  "glow-travel-vault": "gid://shopify/Product/15584884982075",
 };
 export const priceConfirmationPending = new Set<string>();
 export type ShopifyVariant = { id: string; title: string; availableForSale: boolean; price: { amount: string; currencyCode: string } };
@@ -63,6 +70,24 @@ export function purchasableVariant(product: Product | undefined, catalog: Shopif
   if (variant.title !== "Default Title" && variant.title !== product.size) return undefined;
   if (product.price !== "$" + Number(variant.price.amount).toFixed(2)) return undefined;
   return variant;
+}
+
+export type KitStatus = "in-stock" | "sold-out" | "unavailable";
+// A kit sells only at the owner's price, and only while the kit itself and every product inside it are in stock.
+export function kitOffer(kit: Kit | undefined, catalog: ShopifyProduct[]): { status: KitStatus; variant?: ShopifyVariant } {
+  const remote = kit && catalog.find((p) => p.id === shopifyKitIds[kit.slug]);
+  const variant = remote?.variants.nodes[0];
+  if (!kit || !remote || !variant || remote.variants.nodes.length !== 1) return { status: "unavailable" };
+  if (variant.price.currencyCode !== "USD" || kit.price !== "$" + Number(variant.price.amount).toFixed(2)) return { status: "unavailable" };
+  const componentsInStock = kit.items.every((item) => {
+    const id = item.slug && shopifyProductIds[item.slug];
+    return Boolean(id && catalog.find((p) => p.id === id)?.variants.nodes.some((v) => v.availableForSale));
+  });
+  return variant.availableForSale && componentsInStock ? { status: "in-stock", variant } : { status: "sold-out" };
+}
+export function purchasableForSlug(slug: string, catalog: ShopifyProduct[]): ShopifyVariant | undefined {
+  const kit = kits.find((entry) => entry.slug === slug);
+  return kit ? kitOffer(kit, catalog).variant : purchasableVariant(getProduct(slug), catalog);
 }
 
 export function formatCheckoutUrl(value: string): string {
