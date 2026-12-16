@@ -118,3 +118,12 @@
 - [ ] Four kits ($169.99 / $179.99 / $429.99 / $239.99): the store holds four draft bundles (priced at the sum of their products), but bundles cannot be offered through the website's sales channel — owner chose separate kit listings with 500 units each (individual product stock is not reduced by kit sales).
 - [x] Four kit listings created in the store (500 units each, stock tracked, owner prices) with Add to bag, In Stock / Sold Out and kit lines in the bag; all four added and taken to checkout in a browser, no payment made.
 - [ ] Owner to delete or keep the four older draft bundles in the store (Bright AM Kit, Night Glow Kit, Glow Travel Vault, PURETÉ 8-Step Brightening Kit draft); the website does not use them.
+
+## Remaining items before selling (16 Dec 2026)
+- [x] Provider name removed from privacy and terms; all checks pass.
+- [ ] Kit purchases reducing individual product stock: cannot be done from the website; needs an automation inside the store. The website already stops selling a kit when any product inside it is out of stock.
+- [ ] Four older kit bundles are now active in the store but not on the website — waiting on the owner's choice to delete or keep.
+- [ ] Our Story portrait: waiting on a photograph the owner has rights to use.
+- [ ] Warnings for Night Repair Facial Oil, Baobab Body Oil and Strong Dark Knuckle Serum: waiting on the owner's label wording.
+- [ ] Legal review of policies: needs a lawyer.
+- [ ] Real paid order: owner will do last.
