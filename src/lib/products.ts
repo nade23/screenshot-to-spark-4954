@@ -390,7 +390,7 @@ export const products: Product[] = [
     images: [
       {
         src: "/products/purete-face-toner-01-bottle.webp",
-        alt: "PURETÉ Glutathione Face Toner in a white 180 mL bottle with gold cap",
+        alt: "PURETÉ Glutathione Face Toner in a white 200 mL bottle with gold cap",
         width: 1122,
         height: 1402
       },
@@ -407,7 +407,7 @@ export const products: Product[] = [
         height: 1402
       }
     ],
-    size: "6 fl oz / 180 mL",
+    size: "6.76 fl oz / 200 mL",
     description: "A lightweight, gentle face toner with glutathione and a botanical brightening complex. It helps dark spots and discoloration appear less visible, refines the look of pores and texture, restores balance after cleansing and leaves dull, tired-looking skin fresh, hydrated and radiant without stripping.",
     ingredientsLabel: "Key ingredients",
     ingredients: "Glutathione; Licorice Root Extract; Alpha Arbutin; Aloe Vera Juice; Witch Hazel Extract; Niacinamide (Vitamin B3).",

@@ -113,6 +113,7 @@
 
 ## Kits for sale and two unbuyable products (15 Dec 2026)
 - [x] Night Repair Facial Oil, Baobab Body Oil and Strong Dark Knuckle Serum descriptions, ingredients and directions added.
-- [ ] Glutathione Face Toner: site says 180 mL, store variant says 200 mL — waits on the owner choosing the true size.
-- [ ] Even Tone Underarm & Body Cream: not offered by the store to the website — waits on the store sign-in being renewed so its status and sales channel can be checked.
-- [ ] Four kits ($169.99 / $179.99 / $429.99 / $239.99, 500 units each): create in the store, Add to bag, In Stock / Sold Out, deduct individual products — waits on the store sign-in and the owner's choice of how kits deduct stock.
+- [x] Glutathione Face Toner: owner confirmed 200 mL; website now matches the store.
+- [x] Even Tone Underarm & Body Cream: was not switched on for the website in the store; now published to it.
+- [ ] Four kits ($169.99 / $179.99 / $429.99 / $239.99): the store holds four draft bundles (priced at the sum of their products), but bundles cannot be offered through the website's sales channel — owner chose separate kit listings with 500 units each (individual product stock is not reduced by kit sales).
+- [ ] Create the four kit listings in the store, add Add to bag, In Stock / Sold Out and kit lines in the bag; verify checkout.

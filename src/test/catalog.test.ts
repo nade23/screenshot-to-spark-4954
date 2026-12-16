@@ -82,7 +82,7 @@ describe("PURETÉ catalog", () => {
       "50 g",
       "60 gummies",
       "8 fl oz / 237 mL",
-      "6 fl oz / 180 mL",
+      "6.76 fl oz / 200 mL",
       "3 fl oz / 90 mL",
       "4 fl oz / 118 mL",
       "8 fl oz / 236 mL",
