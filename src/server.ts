@@ -44,9 +44,30 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Shopify feed links use /products/ while our storefront uses /shop/.
+// Match only verified pages so product photos and unknown paths still pass through.
+const feedPaths = new Map<string, string>([
+  ["/products/extra-exfoliated-peeling-oil-xxl", "/shop/exfoliating-peeling-oil"],
+  ["/products/vitamin-e-hyraluronic-acid", "/shop/baobab-body-oil"],
+  ["/products/night-repair-facial-oil-with-blue-tansy", "/shop/night-repair-facial-oil"],
+  ["/products/even-tone-underarm-body-cream", "/shop/even-tone-underarm-body-cream"],
+  ["/products/strong-dark-knuckle-serum", "/shop/strong-dark-knuckle-serum"],
+  ["/products/radiance-booster-serum", "/shop/radiance-booster-serum"],
+  ["/products/turmeric-kojic-acid-cleansing-pads", "/shop/turmeric-kojic-acid-cleansing-pads"],
+]);
+
+function redirectFeedLink(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return;
+  const url = new URL(request.url);
+  const path = feedPaths.get(url.pathname.replace(/\/$/, ""));
+  if (path) return new Response(null, { status: 301, headers: { Location: path + url.search } });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const redirect = redirectFeedLink(request);
+      if (redirect) return redirect;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
