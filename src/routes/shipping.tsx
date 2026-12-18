@@ -27,7 +27,7 @@ const sections = [
     <table className="w-full text-left text-sm leading-relaxed">
       <caption className="sr-only">Shipping delivery estimates and pre-order processing time</caption>
       <thead><tr className="border-y border-border"><th scope="col" className="py-3 pr-3">Shipping method</th><th scope="col" className="py-3">Estimated delivery</th></tr></thead>
-      <tbody>{[["United States", "3–5"], ["International Economy", "10–25"], ["International Express", "3–8"]].map(([method, days]) => (
+      <tbody>{[["U.S. standard · USPS Ground Advantage ($9.95)", "5–10"], ["International Economy", "10–25"], ["International Express", "3–8"]].map(([method, days]) => (
         <tr key={method} className="border-b border-border"><th scope="row" className="py-3 pr-3 font-normal">{method}</th><td className="py-3">{days} business days</td></tr>
       ))}
         <tr className="border-b border-border"><th scope="row" className="py-3 pr-3 font-normal">Pre-order processing</th><td className="py-3">3–8 business days before shipment</td></tr>
