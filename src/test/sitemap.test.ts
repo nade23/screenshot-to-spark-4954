@@ -13,6 +13,12 @@ describe("Public sitemap", () => {
     expect(paths).toContain("/shop");
     expect(paths).toContain("/returns");
     expect(paths).toContain("/vitiligo");
+    expect(paths).toContain("/journal");
+    expect(paths).toContain("/journal/what-is-body-peeling-oil");
+    expect(paths).toContain("/journal/body-peeling-oil-vs-body-scrub");
+    expect(paths).toContain("/journal/before-using-exfoliating-body-oil");
+    expect(paths).toContain("/journal/salicylic-acid-in-body-care");
+    expect(paths).toContain("/journal/body-care-for-even-looking-skin");
     expect(paths).not.toContain("/inbox");
     expect(isSitemapRouteIncluded(router.routesById["/shop/$slug"])).toBe(true);
   });

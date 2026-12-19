@@ -10,6 +10,7 @@ const nav = [
   { to: "/shop", label: "Shop All" },
   { to: "/shop", label: "Kits" },
   { to: "/vitiligo", label: "Vitiligo Care" },
+  { to: "/journal", label: "Journal" },
   { to: "/story", label: "Our Story" },
 ] as const;
 const visibleNav = nav.filter((entry) => SHOW_KIT_COLLECTIONS || entry.label !== "Kits");
@@ -26,7 +27,7 @@ export function SiteHeader() {
           <div className="min-w-0">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="min-h-11 min-w-11 md:hidden" aria-label="Open menu">
+                <Button variant="ghost" size="icon" className="min-h-11 min-w-11 xl:hidden" aria-label="Open menu">
                   <Menu strokeWidth={1} />
                 </Button>
               </SheetTrigger>
@@ -52,7 +53,7 @@ export function SiteHeader() {
                 <p className="pb-6 font-serif text-lg italic text-muted-foreground">Beauty, in its purest form.</p>
               </SheetContent>
             </Sheet>
-            <nav aria-label="Main navigation" className="hidden items-center gap-4 md:flex lg:gap-9">
+            <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex xl:gap-6">
               {visibleNav.map((n) => (
                 <Link
                   key={n.label}
