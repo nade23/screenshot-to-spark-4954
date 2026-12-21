@@ -23,6 +23,12 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VitiligoRouteImport } from './routes/vitiligo'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
+import { Route as JournalBeforeUsingExfoliatingBodyOilRouteImport } from './routes/journal.before-using-exfoliating-body-oil'
+import { Route as JournalBodyCareForEvenLookingSkinRouteImport } from './routes/journal.body-care-for-even-looking-skin'
+import { Route as JournalBodyPeelingOilVsBodyScrubRouteImport } from './routes/journal.body-peeling-oil-vs-body-scrub'
+import { Route as JournalSalicylicAcidInBodyCareRouteImport } from './routes/journal.salicylic-acid-in-body-care'
+import { Route as JournalWhatIsBodyPeelingOilRouteImport } from './routes/journal.what-is-body-peeling-oil'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
 
@@ -96,6 +102,41 @@ const VitiligoRoute = VitiligoRouteImport.update({
   path: '/vitiligo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalBeforeUsingExfoliatingBodyOilRoute =
+  JournalBeforeUsingExfoliatingBodyOilRouteImport.update({
+    id: '/journal/before-using-exfoliating-body-oil',
+    path: '/journal/before-using-exfoliating-body-oil',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JournalBodyCareForEvenLookingSkinRoute =
+  JournalBodyCareForEvenLookingSkinRouteImport.update({
+    id: '/journal/body-care-for-even-looking-skin',
+    path: '/journal/body-care-for-even-looking-skin',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JournalBodyPeelingOilVsBodyScrubRoute =
+  JournalBodyPeelingOilVsBodyScrubRouteImport.update({
+    id: '/journal/body-peeling-oil-vs-body-scrub',
+    path: '/journal/body-peeling-oil-vs-body-scrub',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JournalSalicylicAcidInBodyCareRoute =
+  JournalSalicylicAcidInBodyCareRouteImport.update({
+    id: '/journal/salicylic-acid-in-body-care',
+    path: '/journal/salicylic-acid-in-body-care',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const JournalWhatIsBodyPeelingOilRoute =
+  JournalWhatIsBodyPeelingOilRouteImport.update({
+    id: '/journal/what-is-body-peeling-oil',
+    path: '/journal/what-is-body-peeling-oil',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/shop/',
   path: '/shop/',
@@ -122,7 +163,13 @@ export interface FileRoutesByFullPath {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/vitiligo': typeof VitiligoRoute
+  '/journal/before-using-exfoliating-body-oil': typeof JournalBeforeUsingExfoliatingBodyOilRoute
+  '/journal/body-care-for-even-looking-skin': typeof JournalBodyCareForEvenLookingSkinRoute
+  '/journal/body-peeling-oil-vs-body-scrub': typeof JournalBodyPeelingOilVsBodyScrubRoute
+  '/journal/salicylic-acid-in-body-care': typeof JournalSalicylicAcidInBodyCareRoute
+  '/journal/what-is-body-peeling-oil': typeof JournalWhatIsBodyPeelingOilRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/journal/': typeof JournalIndexRoute
   '/shop/': typeof ShopIndexRoute
 }
 export interface FileRoutesByTo {
@@ -140,7 +187,13 @@ export interface FileRoutesByTo {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/vitiligo': typeof VitiligoRoute
+  '/journal/before-using-exfoliating-body-oil': typeof JournalBeforeUsingExfoliatingBodyOilRoute
+  '/journal/body-care-for-even-looking-skin': typeof JournalBodyCareForEvenLookingSkinRoute
+  '/journal/body-peeling-oil-vs-body-scrub': typeof JournalBodyPeelingOilVsBodyScrubRoute
+  '/journal/salicylic-acid-in-body-care': typeof JournalSalicylicAcidInBodyCareRoute
+  '/journal/what-is-body-peeling-oil': typeof JournalWhatIsBodyPeelingOilRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/journal': typeof JournalIndexRoute
   '/shop': typeof ShopIndexRoute
 }
 export interface FileRoutesById {
@@ -159,7 +212,13 @@ export interface FileRoutesById {
   '/story': typeof StoryRoute
   '/terms': typeof TermsRoute
   '/vitiligo': typeof VitiligoRoute
+  '/journal/before-using-exfoliating-body-oil': typeof JournalBeforeUsingExfoliatingBodyOilRoute
+  '/journal/body-care-for-even-looking-skin': typeof JournalBodyCareForEvenLookingSkinRoute
+  '/journal/body-peeling-oil-vs-body-scrub': typeof JournalBodyPeelingOilVsBodyScrubRoute
+  '/journal/salicylic-acid-in-body-care': typeof JournalSalicylicAcidInBodyCareRoute
+  '/journal/what-is-body-peeling-oil': typeof JournalWhatIsBodyPeelingOilRoute
   '/shop/$slug': typeof ShopSlugRoute
+  '/journal/': typeof JournalIndexRoute
   '/shop/': typeof ShopIndexRoute
 }
 export interface FileRouteTypes {
@@ -179,7 +238,13 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/vitiligo'
+    | '/journal/before-using-exfoliating-body-oil'
+    | '/journal/body-care-for-even-looking-skin'
+    | '/journal/body-peeling-oil-vs-body-scrub'
+    | '/journal/salicylic-acid-in-body-care'
+    | '/journal/what-is-body-peeling-oil'
     | '/shop/$slug'
+    | '/journal/'
     | '/shop/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -197,7 +262,13 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/vitiligo'
+    | '/journal/before-using-exfoliating-body-oil'
+    | '/journal/body-care-for-even-looking-skin'
+    | '/journal/body-peeling-oil-vs-body-scrub'
+    | '/journal/salicylic-acid-in-body-care'
+    | '/journal/what-is-body-peeling-oil'
     | '/shop/$slug'
+    | '/journal'
     | '/shop'
   id:
     | '__root__'
@@ -215,7 +286,13 @@ export interface FileRouteTypes {
     | '/story'
     | '/terms'
     | '/vitiligo'
+    | '/journal/before-using-exfoliating-body-oil'
+    | '/journal/body-care-for-even-looking-skin'
+    | '/journal/body-peeling-oil-vs-body-scrub'
+    | '/journal/salicylic-acid-in-body-care'
+    | '/journal/what-is-body-peeling-oil'
     | '/shop/$slug'
+    | '/journal/'
     | '/shop/'
   fileRoutesById: FileRoutesById
 }
@@ -234,7 +311,13 @@ export interface RootRouteChildren {
   StoryRoute: typeof StoryRoute
   TermsRoute: typeof TermsRoute
   VitiligoRoute: typeof VitiligoRoute
+  JournalBeforeUsingExfoliatingBodyOilRoute: typeof JournalBeforeUsingExfoliatingBodyOilRoute
+  JournalBodyCareForEvenLookingSkinRoute: typeof JournalBodyCareForEvenLookingSkinRoute
+  JournalBodyPeelingOilVsBodyScrubRoute: typeof JournalBodyPeelingOilVsBodyScrubRoute
+  JournalSalicylicAcidInBodyCareRoute: typeof JournalSalicylicAcidInBodyCareRoute
+  JournalWhatIsBodyPeelingOilRoute: typeof JournalWhatIsBodyPeelingOilRoute
   ShopSlugRoute: typeof ShopSlugRoute
+  JournalIndexRoute: typeof JournalIndexRoute
   ShopIndexRoute: typeof ShopIndexRoute
 }
 
@@ -338,6 +421,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VitiligoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/before-using-exfoliating-body-oil': {
+      id: '/journal/before-using-exfoliating-body-oil'
+      path: '/journal/before-using-exfoliating-body-oil'
+      fullPath: '/journal/before-using-exfoliating-body-oil'
+      preLoaderRoute: typeof JournalBeforeUsingExfoliatingBodyOilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/body-care-for-even-looking-skin': {
+      id: '/journal/body-care-for-even-looking-skin'
+      path: '/journal/body-care-for-even-looking-skin'
+      fullPath: '/journal/body-care-for-even-looking-skin'
+      preLoaderRoute: typeof JournalBodyCareForEvenLookingSkinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/body-peeling-oil-vs-body-scrub': {
+      id: '/journal/body-peeling-oil-vs-body-scrub'
+      path: '/journal/body-peeling-oil-vs-body-scrub'
+      fullPath: '/journal/body-peeling-oil-vs-body-scrub'
+      preLoaderRoute: typeof JournalBodyPeelingOilVsBodyScrubRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/salicylic-acid-in-body-care': {
+      id: '/journal/salicylic-acid-in-body-care'
+      path: '/journal/salicylic-acid-in-body-care'
+      fullPath: '/journal/salicylic-acid-in-body-care'
+      preLoaderRoute: typeof JournalSalicylicAcidInBodyCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/what-is-body-peeling-oil': {
+      id: '/journal/what-is-body-peeling-oil'
+      path: '/journal/what-is-body-peeling-oil'
+      fullPath: '/journal/what-is-body-peeling-oil'
+      preLoaderRoute: typeof JournalWhatIsBodyPeelingOilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/': {
       id: '/shop/'
       path: '/shop'
@@ -370,7 +495,15 @@ const rootRouteChildren: RootRouteChildren = {
   StoryRoute: StoryRoute,
   TermsRoute: TermsRoute,
   VitiligoRoute: VitiligoRoute,
+  JournalBeforeUsingExfoliatingBodyOilRoute:
+    JournalBeforeUsingExfoliatingBodyOilRoute,
+  JournalBodyCareForEvenLookingSkinRoute:
+    JournalBodyCareForEvenLookingSkinRoute,
+  JournalBodyPeelingOilVsBodyScrubRoute: JournalBodyPeelingOilVsBodyScrubRoute,
+  JournalSalicylicAcidInBodyCareRoute: JournalSalicylicAcidInBodyCareRoute,
+  JournalWhatIsBodyPeelingOilRoute: JournalWhatIsBodyPeelingOilRoute,
   ShopSlugRoute: ShopSlugRoute,
+  JournalIndexRoute: JournalIndexRoute,
   ShopIndexRoute: ShopIndexRoute,
 }
 export const routeTree = rootRouteImport
