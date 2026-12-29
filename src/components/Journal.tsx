@@ -46,7 +46,7 @@ export function JournalIndex() {
 export function JournalArticle({ index }: { index: 0 | 1 | 2 | 3 | 4 }) {
   const post = posts[index];
   const product = products.find(p => p.slug === post.product);
-  const next = posts[(index + 1) % posts.length];
+  const next = posts[(index + 1) % posts.length]!;
   return (
     <article className="pj pj-story">
       <Link to="/journal">← The PURETÉ Journal</Link>

@@ -26,6 +26,7 @@ export const shopifyProductIds: Record<string, string> = {
   "body-lotion": "gid://shopify/Product/15581887299899",
   "radiance-booster-serum": "gid://shopify/Product/15581887201595",
   "glow-sunscreen": "gid://shopify/Product/15579433500987",
+  "purete-botanical-elixir": "gid://shopify/Product/15582147445051",
 };
 // Kits are ordinary store listings with their own stock: the website's sales channel rejects bundle products.
 export const shopifyKitIds: Record<string, string> = {
@@ -33,6 +34,10 @@ export const shopifyKitIds: Record<string, string> = {
   "purete-night-glow": "gid://shopify/Product/15584884851003",
   "purete-8-step-brightening": "gid://shopify/Product/15584884916539",
   "glow-travel-vault": "gid://shopify/Product/15584884982075",
+};
+// Explicit variants are allowed only where the owner supplied the exact store variant ID.
+export const shopifyVariantIds: Record<string, string> = {
+  "purete-botanical-elixir": "gid://shopify/ProductVariant/68214759588155",
 };
 export const priceConfirmationPending = new Set<string>();
 export type ShopifyVariant = { id: string; title: string; availableForSale: boolean; price: { amount: string; currencyCode: string } };
@@ -63,9 +68,12 @@ export const shopifyProductsOptions = () => queryOptions({
 export function purchasableVariant(product: Product | undefined, catalog: ShopifyProduct[]): ShopifyVariant | undefined {
   if (!product || !product.size || !product.images.length || priceConfirmationPending.has(product.slug)) return undefined;
   const remote = catalog.find((p) => p.id === shopifyProductIds[product.slug]);
-  // Ambiguous multi-variant products need a deliberate selection, never a guessed variant.
-  if (!remote || remote.variants.nodes.length !== 1) return undefined;
-  const variant = remote.variants.nodes[0];
+  if (!remote) return undefined;
+  // Use an owner-supplied exact variant where present; otherwise ambiguity disables purchasing.
+  const variantId = shopifyVariantIds[product.slug];
+  const variant = variantId
+    ? remote.variants.nodes.find((entry) => entry.id === variantId)
+    : remote.variants.nodes.length === 1 ? remote.variants.nodes[0] : undefined;
   if (!variant?.availableForSale || variant.price.currencyCode !== "USD" || !Number.isFinite(Number(variant.price.amount)) || Number(variant.price.amount) <= 0) return undefined;
   if (variant.title !== "Default Title" && variant.title !== product.size) return undefined;
   if (product.price !== "$" + Number(variant.price.amount).toFixed(2)) return undefined;
@@ -124,8 +132,10 @@ export async function changeShopifyCart(operation: "cartCreate" | "cartLinesAdd"
 // so search engines see what the store sells now. Null when the store can't be reached or its
 // price differs from the price shown on the page, so the markup never contradicts the page.
 export function liveOffer(product: Product, variants: (ShopifyVariant & { sku?: string | null })[]): LiveOffer | null {
-  if (variants.length !== 1) return null;
-  const variant = variants[0];
+  const variantId = shopifyVariantIds[product.slug];
+  const variant = variantId
+    ? variants.find((entry) => entry.id === variantId)
+    : variants.length === 1 ? variants[0] : undefined;
   const amount = Number(variant?.price.amount);
   if (!variant || !Number.isFinite(amount) || amount <= 0 || product.price !== "$" + amount.toFixed(2)) return null;
   return { price: amount.toFixed(2), currency: variant.price.currencyCode, available: variant.availableForSale, sku: variant.sku?.trim() || null };

@@ -32,7 +32,7 @@ describe("Public sitemap", () => {
     expect(websiteSchema.url).toBe("https://pureteskin.com");
     expect(pageURL("/shop")).toBe("https://pureteskin.com/shop");
     const xml = sitemapXML(SITE_ORIGIN, products.map((product) => ({ path: `/shop/${product.slug}` })));
-    expect(xml.match(/<loc>https:\/\/pureteskin\.com\/shop\//g)).toHaveLength(15);
+    expect(xml.match(/<loc>https:\/\/pureteskin\.com\/shop\//g)).toHaveLength(16);
     expect(xml).not.toContain("lovable.app");
     expect(readFileSync("src/routes/sitemap[.]xml.ts", "utf8")).not.toContain("lovable.app");
   });

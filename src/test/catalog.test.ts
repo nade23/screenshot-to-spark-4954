@@ -20,6 +20,7 @@ describe("PURETÉ catalog", () => {
       "Blue Nila Face Scrub",
       "Even Tone Underarm & Body Cream",
       "Turmeric & Kojic Acid Cleansing Pads",
+      "PURETÉ Botanical Elixir",
     ]);
     expect(new Set(homepageProducts).size).toBe(products.length);
     for (const product of homepageProducts) expect(product).toBe(getProduct(product.slug));
@@ -47,10 +48,10 @@ describe("PURETÉ catalog", () => {
       "/products/purete-extra-exfoliating-peeling-oil-03-texture-champagne.webp",
     ]);
   });
-  it("uses all 51 local originals, with matching covers and the rest in filename order", () => {
-    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4]);
+  it("uses all 52 owner-approved local originals, with matching covers and the rest in filename order", () => {
+    expect(products.map((p) => p.images.length)).toEqual([3, 5, 3, 5, 3, 3, 3, 3, 3, 3, 3, 3, 4, 3, 4, 1]);
     const photos = products.flatMap((p) => p.images.map((image) => image.src));
-    expect(new Set(photos).size).toBe(51);
+    expect(new Set(photos).size).toBe(52);
     const covers: Record<string, string> = {
       "exfoliating-peeling-oil": "-01-bottle-champagne.webp",
       "night-repair-facial-oil": "-04-vanity.webp",
@@ -61,6 +62,7 @@ describe("PURETÉ catalog", () => {
       expect(product.image).toBe(product.images[0]?.src);
       const cover = covers[product.slug];
       if (cover) expect(product.image.endsWith(cover)).toBe(true);
+      else if (product.slug === "purete-botanical-elixir") expect(product.image).toBe("/purete-elixir.png");
       else expect(product.image).toMatch(/-01-(bottle|jar|tube)\.webp$/);
       const rest = product.images.slice(1).map((image) => image.src);
       expect(rest).toEqual([...rest].sort());
@@ -68,7 +70,7 @@ describe("PURETÉ catalog", () => {
   });
   it("separates supplements from face and body and retains supplied packaging facts", () => {
     expect(products.filter((p) => p.category === "face")).toHaveLength(8);
-    expect(products.filter((p) => p.category === "body")).toHaveLength(6);
+    expect(products.filter((p) => p.category === "body")).toHaveLength(7);
     expect(products.filter((p) => p.category === "supplement").map((p) => p.name)).toEqual([
       "Glutathione Gummies",
     ]);
@@ -84,16 +86,17 @@ describe("PURETÉ catalog", () => {
       "8 fl oz / 237 mL",
       "6.76 fl oz / 200 mL",
       "3 fl oz / 90 mL",
-      "4 fl oz / 118 mL",
+      "100 mL",
       "8 fl oz / 236 mL",
       "3.4 fl oz / 100 mL",
       "50 pads",
+      "4 fl oz (118 mL)",
     ]);
     expect(getProduct("night-repair-facial-oil")?.ingredients).toContain("Tanacetum Annuum (Blue Tansy) Leaf Oil");
     expect(getProduct("baobab-body-oil")?.ingredients).toContain("Baobab Oil");
   });
   it("provides concise, approved search descriptions for every product", () => {
-    expect(products).toHaveLength(15);
+    expect(products).toHaveLength(16);
     for (const product of products) {
       expect(product.searchDescription.length).toBeGreaterThan(50);
       expect(product.searchDescription.length).toBeLessThanOrEqual(160);
@@ -122,7 +125,7 @@ describe("PURETÉ catalog", () => {
     expect(brightStart?.image?.height).toBe(1254);
   });
 
-  it("contains the fifteen catalog products with unique slugs", () => {
+  it("contains the sixteen catalog products with unique slugs", () => {
     expect(products.map((p) => p.name).sort()).toEqual(
       [
         "Extra Exfoliating Peeling Oil",
@@ -140,9 +143,10 @@ describe("PURETÉ catalog", () => {
         "Brightening Body Lotion",
         "Even Tone Underarm & Body Cream",
         "Turmeric & Kojic Acid Cleansing Pads",
+        "PURETÉ Botanical Elixir",
       ].sort(),
     );
-    expect(new Set(products.map((p) => p.slug)).size).toBe(15);
+    expect(new Set(products.map((p) => p.slug)).size).toBe(16);
   });
 
   it("allows the 100 mL Even Tone cream in the shopping bag", () => {
@@ -188,11 +192,14 @@ describe("PURETÉ catalog", () => {
     expect(product?.directions).toBeNull();
     expect(`${product?.description} ${product?.ingredients}`.toLowerCase()).not.toMatch(/whitening|lightening|bleach/);
   });
-  it("preserves prelaunch availability even with approved prices", () => {
-    for (const p of products) {
+  it("marks only Botanical Elixir ready without letting local flags bypass live availability", () => {
+    for (const p of products.filter((product) => product.slug !== "purete-botanical-elixir")) {
       expect(p.comingSoon).toBe(true);
       expect(p.available).toBe(false);
     }
+    const elixir = getProduct("purete-botanical-elixir");
+    expect(elixir).toMatchObject({ comingSoon: false, available: true, price: "$99.99", size: "4 fl oz (118 mL)" });
+    expect(canAddToBag(elixir)).toBe(true);
   });
   it.each([
     ["exfoliating-peeling-oil", "$78.99"],

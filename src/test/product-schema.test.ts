@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getProduct, products } from "@/lib/products";
 import { productSchema } from "@/lib/product-schema";
-import { liveOffer, readLiveOffer, shopifyProductIds } from "@/lib/shopify";
+import { liveOffer, readLiveOffer, shopifyProductIds, shopifyVariantIds } from "@/lib/shopify";
 
 const variant = (amount: string, availableForSale = true, sku: string | null = null) => ({ id: "v", title: "Default Title", availableForSale, sku, price: { amount, currencyCode: "USD" } });
 
@@ -19,6 +19,14 @@ describe("product structured data", () => {
     expect(data.offers).toMatchObject({ price: "78.99", priceCurrency: "USD", availability: "https://schema.org/InStock", url: data.url });
   });
 
+  it("uses Botanical Elixir's exact variant when the store also returns an inactive one", () => {
+    const elixir = getProduct("purete-botanical-elixir")!;
+    const selected = { ...variant("99.99"), id: shopifyVariantIds[elixir.slug]! };
+    const inactive = { ...variant("99.99", false), id: "gid://shopify/ProductVariant/68438674112827", title: "Regular" };
+    expect(liveOffer(elixir, [selected, inactive])).toEqual({ price: "99.99", currency: "USD", available: true, sku: null });
+    expect(liveOffer(elixir, [{ ...selected, availableForSale: false }, inactive])?.available).toBe(false);
+  });
+
   it("reports sold-out stock as out of stock", () => {
     expect(productSchema(oil, liveOffer(oil, [variant("78.99", false)]))!.offers.availability).toBe("https://schema.org/OutOfStock");
   });
@@ -31,7 +39,8 @@ describe("product structured data", () => {
 
   it("never invents ratings, reviews, a SKU or a description", () => {
     for (const product of products) {
-      const data = productSchema(product, liveOffer(product, [variant(product.price!.slice(1))]))!;
+      const liveVariant = { ...variant(product.price!.slice(1)), id: shopifyVariantIds[product.slug] ?? "v" };
+      const data = productSchema(product, liveOffer(product, [liveVariant]))!;
       expect(data).not.toHaveProperty("aggregateRating");
       expect(data).not.toHaveProperty("review");
       expect(data).not.toHaveProperty("sku");

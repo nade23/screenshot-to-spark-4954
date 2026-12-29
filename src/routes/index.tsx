@@ -1,7 +1,11 @@
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { websiteSchema, pageURL } from "@/lib/seo";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
-import { homepageProducts, featuredProducts, kits } from "@/lib/products";
+import { homepageProducts, featuredProducts, getProduct, kits } from "@/lib/products";
+import { useBag } from "@/lib/bag";
+import { shopifyProductIds, shopifyProductsOptions, shopifyVariantIds } from "@/lib/shopify";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 import { KitPurchase } from "@/components/KitPurchase";
 import { ProductCard } from "@/components/ProductCard";
@@ -39,6 +43,52 @@ const pillars = [
   { n: "III", t: "Even tone", d: "Care for the appearance of dark spots and uneven skin tone." },
 ];
 
+const botanicalElixir = getProduct("purete-botanical-elixir");
+
+function BotanicalElixirFeature() {
+  const { add, canAdd, busy, error } = useBag();
+  const catalog = useQuery(shopifyProductsOptions());
+  const hydrated = useHydrated();
+  const [added, setAdded] = useState(false);
+  if (!botanicalElixir) return null;
+
+  const remote = catalog.data?.find((item) => item.id === shopifyProductIds[botanicalElixir.slug]);
+  const variant = remote?.variants.nodes.find((entry) => entry.id === shopifyVariantIds[botanicalElixir.slug]);
+  const amount = Number(variant?.price.amount);
+  const livePrice = hydrated && variant?.price.currencyCode === "USD" && Number.isFinite(amount) && amount > 0
+    ? `$${amount.toFixed(2)}`
+    : null;
+  const purchasable = canAdd(botanicalElixir);
+
+  async function addToBag() {
+    if (!botanicalElixir || !canAdd(botanicalElixir)) return;
+    if (await add(botanicalElixir.slug, 1)) setAdded(true);
+  }
+
+  return (
+    <section id="botanical-elixir" aria-labelledby="elixir-title" className="relative isolate mt-10 overflow-hidden bg-[#f6eadf] text-[#183523] md:mt-16">
+      <img src="/purete-elixir.png" alt="PURETÉ Botanical Elixir in a frosted glass dropper bottle" width="1536" height="1024" loading="lazy" className="aspect-square w-full object-cover object-right lg:absolute lg:inset-0 lg:-z-10 lg:h-full lg:object-cover lg:object-center lg:aspect-auto" />
+      <div className="flex flex-col items-start px-7 py-10 lg:min-h-[66.67vw] lg:w-[56%] md:justify-center md:px-[6vw]">
+        <p className="text-xs uppercase tracking-[0.22em]">PURETÉ body care</p>
+        <h2 id="elixir-title" className="mt-4 font-serif text-4xl lg:text-6xl">Botanical Elixir</h2>
+        <p className="mt-4 max-w-md leading-relaxed">Four botanicals in one body oil. Discover a blend of coconut oil, babchi, barberry root bark and black seed.</p>
+        <p className="mt-5">4 fl oz (118 mL) · {livePrice ?? (!hydrated || catalog.isPending ? "Loading price…" : "Price unavailable")}</p>
+        <Button
+          variant="luxury"
+          size="luxury"
+          className="mt-6"
+          disabled={!purchasable || busy}
+          aria-label="Add PURETÉ Botanical Elixir to bag"
+          onClick={() => void addToBag()}
+        >
+          {busy ? "Updating bag…" : added ? "Added to your bag" : purchasable ? "Add to bag" : "Not available yet"}
+        </Button>
+        {error && <p role="alert" className="mt-4 max-w-md text-sm leading-relaxed">{error}</p>}
+      </div>
+    </section>
+  );
+}
+
 function Index() {
   return (
     <>
@@ -64,21 +114,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="botanical-elixir" aria-labelledby="elixir-title" className="relative isolate mt-10 overflow-hidden bg-[#f6eadf] text-[#183523] md:mt-16">
-        <img src="/purete-elixir.png" alt="PURETÉ Botanical Elixir in a frosted glass dropper bottle" width="1536" height="1024" loading="lazy" className="aspect-square w-full object-cover object-right lg:absolute lg:inset-0 lg:-z-10 lg:h-full lg:object-cover lg:object-center lg:aspect-auto" />
-        <div className="flex flex-col items-start px-7 py-10 lg:min-h-[66.67vw] lg:w-[56%] md:justify-center md:px-[6vw]">
-          <p className="text-xs uppercase tracking-[0.22em]">Coming soon · Early access</p>
-          <h2 id="elixir-title" className="mt-4 font-serif text-4xl lg:text-6xl">Botanical Elixir</h2>
-          <p className="mt-4 max-w-md leading-relaxed">Four botanicals in one body oil. Discover a blend of coconut oil, babchi, barberry root bark and black seed.</p>
-          <p className="mt-5">4 fl oz (118 mL) · $99.99</p>
-          <p className="mt-2 font-medium">Planned introductory price $89.99 for the first 50 bottles.</p>
-          <Button asChild variant="luxury" size="luxury" className="mt-6">
-            <a href="mailto:support@pureteskin.com?subject=Botanical%20Elixir%20reservation&amp;body=Please%20reserve%20one%20Botanical%20Elixir%20for%20me%20and%20email%20me%20when%20it%20is%20available.">Reserve by email</a>
-          </Button>
-          <p className="mt-4 max-w-md text-sm leading-relaxed">Free to request. No payment or purchase required. Send the email to request a spot. Your reservation is confirmed only when we reply.</p>
-          <p className="mt-2 text-sm">Or email support@pureteskin.com</p>
-        </div>
-      </section>
+      <BotanicalElixirFeature />
 
       {/* PILLARS */}
       <section className="mt-10 border-y border-border bg-paper md:mt-16">

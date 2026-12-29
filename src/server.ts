@@ -57,10 +57,11 @@ const feedPaths = new Map<string, string>([
 ]);
 
 function redirectFeedLink(request: Request): Response | undefined {
-  if (request.method !== "GET" && request.method !== "HEAD") return;
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
   const url = new URL(request.url);
   const path = feedPaths.get(url.pathname.replace(/\/$/, ""));
   if (path) return new Response(null, { status: 301, headers: { Location: path + url.search } });
+  return undefined;
 }
 
 export default {

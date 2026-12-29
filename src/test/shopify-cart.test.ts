@@ -24,6 +24,20 @@ describe("Shopify purchase rules", () => {
     expect(purchasableVariant(toner, [store])?.id).toBe(storeVariant.id);
     expect(purchasableVariant(toner, [{ ...store, variants: { nodes: [{ ...storeVariant, title: "6 fl oz / 180 mL" }] } }])).toBeUndefined();
   });
+  it("adds one Botanical Elixir using its exact live variant and price", async () => {
+    const elixir = getProduct("purete-botanical-elixir")!;
+    const elixirVariant = { id: "gid://shopify/ProductVariant/68214759588155", title: "Default Title", availableForSale: true, price: { amount: "99.99", currencyCode: "USD" } };
+    const inactiveVariant = { ...elixirVariant, id: "gid://shopify/ProductVariant/68438674112827", title: "Regular", availableForSale: false };
+    const listing: ShopifyProduct = { id: shopifyProductIds[elixir.slug]!, title: elixir.name, variants: { nodes: [elixirVariant, inactiveVariant] } };
+    const elixirCart: ShopifyCart = { id: "gid://shopify/Cart/elixir-test", checkoutUrl: "https://checkout.pureteskin.com/cart/c/elixir-test", attributes: [], lines: { nodes: [{ id: "elixir-line", quantity: 1, merchandise: { ...elixirVariant, product: { id: listing.id } } }] } };
+    vi.mocked(changeShopifyCart).mockResolvedValueOnce(elixirCart);
+
+    expect(purchasableForSlug(elixir.slug, [listing])?.id).toBe(elixirVariant.id);
+    expect(purchasableForSlug(elixir.slug, [{ ...listing, variants: { nodes: [{ ...elixirVariant, availableForSale: false }, inactiveVariant] } }])).toBeUndefined();
+    expect(await useCartStore.getState().add(elixir.slug, 1, [listing])).toBe(true);
+    expect(changeShopifyCart).toHaveBeenCalledWith("cartCreate", { input: { lines: [{ merchandiseId: elixirVariant.id, quantity: 1 }] } });
+    expect(useCartStore.getState().items).toEqual([{ slug: elixir.slug, lineId: "elixir-line", variantId: elixirVariant.id, quantity: 1, amount: "99.99", currencyCode: "USD" }]);
+  });
   it("creates an API cart then updates the same line, never a manual checkout permalink", async () => {
     vi.mocked(changeShopifyCart).mockResolvedValueOnce(cart()).mockResolvedValueOnce(cart(2));
     expect(await useCartStore.getState().add(product.slug, 1, [remote])).toBe(true);

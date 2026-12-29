@@ -658,6 +658,33 @@ export const products: Product[] = [
     ingredientsLabel: "Selected ingredients",
     ingredients: "Turmeric extract and kojic acid.",
   },
+  {
+    ...pending,
+    slug: "purete-botanical-elixir",
+    searchDescription:
+      "PURETÉ Botanical Elixir body oil with coconut oil, babchi, barberry root bark and black seed. 4 fl oz (118 mL).",
+    name: "PURETÉ Botanical Elixir",
+    category: "body",
+    tagline: "Four botanicals in one body oil",
+    price: "$99.99",
+    size: "4 fl oz (118 mL)",
+    allowBag: true,
+    available: true,
+    comingSoon: false,
+    image: "/purete-elixir.png",
+    images: [
+      {
+        src: "/purete-elixir.png",
+        alt: "PURETÉ Botanical Elixir in a frosted glass dropper bottle",
+        width: 1536,
+        height: 1024,
+      },
+    ],
+    description:
+      "Four botanicals in one body oil. Discover a blend of coconut oil, babchi, barberry root bark and black seed.",
+    ingredientsLabel: "Botanical blend",
+    ingredients: "Coconut oil, babchi, barberry root bark and black seed.",
+  },
 ];
 
 export const featuredProducts = [products[4], products[1], products[6]].filter((p): p is Product => Boolean(p));
@@ -679,6 +706,7 @@ export const homepageProducts = [
   "blue-nila-face-scrub",
   "even-tone-underarm-body-cream",
   "turmeric-kojic-acid-cleansing-pads",
+  "purete-botanical-elixir",
 ]
   .map(getProduct)
   .filter((p): p is Product => Boolean(p));
