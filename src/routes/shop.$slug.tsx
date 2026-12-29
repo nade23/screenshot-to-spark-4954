@@ -1,3 +1,4 @@
+import { CollectionPrice } from "@/components/CollectionPrice";
 import { pageURL } from "@/lib/seo";
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -107,7 +108,7 @@ function ProductPage() {
 
           {(product.price || product.size) && (
             <div className="mt-8 flex items-baseline gap-4">
-              {product.price && <span className="text-lg">{product.price}</span>}
+              {product.price && <span className="text-lg"><CollectionPrice product={product} /></span>}
               {product.size && <span className="eyebrow text-muted-foreground">{product.size}</span>}
             </div>
           )}
@@ -152,7 +153,7 @@ function ProductPage() {
       <div className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-border bg-background/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         <div className="min-w-0 flex-1">
           <p className="break-words font-serif text-base leading-snug">{product.name}</p>
-          {product.price && <p className="text-xs text-muted-foreground">{product.price}</p>}
+          {product.price && <p className="text-xs text-muted-foreground"><CollectionPrice product={product} /></p>}
         </div>
         <Button variant="luxury" size="luxury" disabled={!purchasable || busy} className="shrink-0 px-3 py-3.5 disabled:opacity-100" onClick={() => void addToBag()}>
           {!purchasable ? "Not available" : busy ? "Updating…" : added ? "Added" : "Add to Cart"}

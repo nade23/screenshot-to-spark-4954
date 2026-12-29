@@ -1,3 +1,4 @@
+import { CollectionPrice } from "@/components/CollectionPrice";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Search, ShoppingBag } from "lucide-react";
@@ -44,7 +45,7 @@ export function ShoppingPanels() {
         <input id="product-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search oil, cream, gummies…" className="mt-2 min-h-11 w-full border border-input bg-paper px-3 text-base placeholder:text-muted-foreground" />
         <p role="status" className="mt-5 text-sm text-muted-foreground">{results.length ? `${results.length} products${query.trim() ? " found" : " in the collection"}` : "No products found. Try oil, cream, or gummies."}</p>
         <ul className="mt-3 divide-y divide-border">
-          {results.map((product) => <li key={product.slug}><SheetClose asChild><Link to="/shop/$slug" params={{ slug: product.slug }} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-4 py-4"><span aria-hidden="true"><ProductImage product={product} compact /></span><span className="min-w-0"><span className="block font-serif text-xl leading-snug">{product.name}</span><span className="mt-1 block text-sm text-muted-foreground">{product.price ?? "Details to follow"}</span></span></Link></SheetClose></li>)}
+          {results.map((product) => <li key={product.slug}><SheetClose asChild><Link to="/shop/$slug" params={{ slug: product.slug }} className="grid grid-cols-[4rem_minmax(0,1fr)] items-center gap-4 py-4"><span aria-hidden="true"><ProductImage product={product} compact /></span><span className="min-w-0"><span className="block font-serif text-xl leading-snug">{product.name}</span><span className="mt-1 block text-sm text-muted-foreground"><CollectionPrice product={product} /></span></span></Link></SheetClose></li>)}
         </ul>
       </SheetContent>
     </Sheet>

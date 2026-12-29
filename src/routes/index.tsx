@@ -5,7 +5,7 @@ import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import philosophyPortrait from "@/assets/philosophy-portrait.jpg.asset.json";
 import { homepageProducts, featuredProducts, getProduct, kits } from "@/lib/products";
 import { useBag } from "@/lib/bag";
-import { shopifyProductIds, shopifyProductsOptions, shopifyVariantIds } from "@/lib/shopify";
+import { shopifyProductIds, shopifyProductsOptions, elixirVariant } from "@/lib/shopify";
 import { SHOW_KIT_COLLECTIONS } from "@/lib/storefront";
 import { KitPurchase } from "@/components/KitPurchase";
 import { ProductCard } from "@/components/ProductCard";
@@ -53,7 +53,7 @@ function BotanicalElixirFeature() {
   if (!botanicalElixir) return null;
 
   const remote = catalog.data?.find((item) => item.id === shopifyProductIds[botanicalElixir.slug]);
-  const variant = remote?.variants.nodes.find((entry) => entry.id === shopifyVariantIds[botanicalElixir.slug]);
+  const variant = elixirVariant(remote?.variants.nodes ?? []);
   const amount = Number(variant?.price.amount);
   const livePrice = hydrated && variant?.price.currencyCode === "USD" && Number.isFinite(amount) && amount > 0
     ? `$${amount.toFixed(2)}`
@@ -73,6 +73,7 @@ function BotanicalElixirFeature() {
         <h2 id="elixir-title" className="mt-4 font-serif text-4xl lg:text-6xl">Botanical Elixir</h2>
         <p className="mt-4 max-w-md leading-relaxed">Four botanicals in one body oil. Discover a blend of coconut oil, babchi, barberry root bark and black seed.</p>
         <p className="mt-5">4 fl oz (118 mL) · {livePrice ?? (!hydrated || catalog.isPending ? "Loading price…" : "Price unavailable")}</p>
+        {livePrice === "$89.99" && <p className="mt-2 text-sm">Introductory price for the first 50 bottles · Regular $99.99</p>}
         <Button
           variant="luxury"
           size="luxury"

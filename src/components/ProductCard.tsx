@@ -1,3 +1,4 @@
+import { CollectionPrice } from "@/components/CollectionPrice";
 import { Link } from "@tanstack/react-router";
 import { type Product } from "@/lib/products";
 import { ProductImage } from "@/components/ProductImage";
@@ -19,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
       </div>
       <div className="mt-5 flex flex-1 flex-col text-center">
         <h2 className="font-serif text-lg leading-tight [overflow-wrap:anywhere] sm:text-xl md:text-2xl">{product.name}</h2>
-        {product.price && <p className="mt-auto pt-2 text-sm tabular-nums">{product.price}</p>}
+        {product.price && <p className="mt-auto pt-2 text-sm tabular-nums"><CollectionPrice product={product} /></p>}
       </div>
       </Link>
       {product.price && (

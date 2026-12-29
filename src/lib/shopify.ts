@@ -65,10 +65,23 @@ export const shopifyProductsOptions = () => queryOptions({
   retry: false,
 });
 
+export function elixirVariant<T extends ShopifyVariant>(variants: T[]) {
+  const intro = variants.find(v => v.id === shopifyVariantIds["purete-botanical-elixir"]);
+  const regular = variants.find(v => v.id === "gid://shopify/ProductVariant/68438674112827");
+  const selected = intro?.availableForSale ? intro : regular ?? intro;
+  if (!selected || selected.price.currencyCode !== "USD") return undefined;
+  const amount = Number(selected.price.amount);
+  return amount === 99.99 || (selected === intro && amount === 89.99) ? selected : undefined;
+}
+
 export function purchasableVariant(product: Product | undefined, catalog: ShopifyProduct[]): ShopifyVariant | undefined {
   if (!product || !product.size || !product.images.length || priceConfirmationPending.has(product.slug)) return undefined;
   const remote = catalog.find((p) => p.id === shopifyProductIds[product.slug]);
   if (!remote) return undefined;
+  if (product.slug === "purete-botanical-elixir") {
+    const selected = elixirVariant(remote.variants.nodes);
+    return selected?.availableForSale ? selected : undefined;
+  }
   // Use an owner-supplied exact variant where present; otherwise ambiguity disables purchasing.
   const variantId = shopifyVariantIds[product.slug];
   const variant = variantId
@@ -133,11 +146,11 @@ export async function changeShopifyCart(operation: "cartCreate" | "cartLinesAdd"
 // price differs from the price shown on the page, so the markup never contradicts the page.
 export function liveOffer(product: Product, variants: (ShopifyVariant & { sku?: string | null })[]): LiveOffer | null {
   const variantId = shopifyVariantIds[product.slug];
-  const variant = variantId
+  const variant = product.slug === "purete-botanical-elixir" ? elixirVariant(variants) : variantId
     ? variants.find((entry) => entry.id === variantId)
     : variants.length === 1 ? variants[0] : undefined;
   const amount = Number(variant?.price.amount);
-  if (!variant || !Number.isFinite(amount) || amount <= 0 || product.price !== "$" + amount.toFixed(2)) return null;
+  if (!variant || !Number.isFinite(amount) || amount <= 0 || (product.slug !== "purete-botanical-elixir" && product.price !== "$" + amount.toFixed(2))) return null;
   return { price: amount.toFixed(2), currency: variant.price.currencyCode, available: variant.availableForSale, sku: variant.sku?.trim() || null };
 }
 export async function readLiveOffer(product: Product, request: typeof storefrontApiRequest = storefrontApiRequest): Promise<LiveOffer | null> {
